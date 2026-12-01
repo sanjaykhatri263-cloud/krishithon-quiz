@@ -678,9 +678,7 @@ window.KBC_AUDIO=(function(){
         const payload={
           contents:[{
             parts:[{
-              text:"Speak only the following Marathi text in a deep, resonant, dignified, warm, witty, and authoritative game-show host baritone voice with natural dramatic pauses. Do not read these instructions aloud:
-
-"+cl
+              text:"Speak only the following Marathi text in a deep, resonant, dignified, warm, witty, and authoritative game-show host baritone voice with natural dramatic pauses. Do not read these instructions aloud:\n\n"+cl
             }]
           }],
           generationConfig:{
@@ -781,9 +779,7 @@ window.KBC_AUDIO=(function(){
     function splitSentences(txt){
       const raw=String(txt||"").trim();
       if(!raw)return[];
-      const parts=raw.replace(/([।.!?]+)\s+/g,"$1
-").split("
-").map(s=>s.trim()).filter(s=>s&&!/^[।.!?,]+$/.test(s));
+      const parts=raw.replace(/([।.!?]+)\s+/g,"$1\n").split("\n").map(s=>s.trim()).filter(s=>s&&!/^[।.!?,]+$/.test(s));
       const chunks=[];
       let cur="";
       for(const p of parts){
@@ -1944,8 +1940,7 @@ window.KBC_QUESTIONS=(function(){
   $("btn-lock-records").onclick=()=>{SAFE_STORE.set("kk_locked","1");$("records-action-bar").dataset.auth="";$("records-action-bar").style.display="none";$("records-body").innerHTML="";$("records-modal").classList.remove("open")};
   $("btn-export-csv").onclick=()=>{
     const r=loadRecords();
-    const csv=["Date,Name,Mobile,Village,Occupation,Firm,Crop,Gender,Score,Result",...r.map(x=>[x.date||"",x.name||"",x.mobile||"",x.village||"",x.occupation||"",x.firm||"",x.crop||"",x.gender||"",x.score||0,x.result||""].map(v=>`"${String(v).replace(/"/g,'""')}"`).join(","))].join("
-");
+    const csv=["Date,Name,Mobile,Village,Occupation,Firm,Crop,Gender,Score,Result",...r.map(x=>[x.date||"",x.name||"",x.mobile||"",x.village||"",x.occupation||"",x.firm||"",x.crop||"",x.gender||"",x.score||0,x.result||""].map(v=>`"${String(v).replace(/"/g,'""')}"`).join(","))].join("\n");
     const blob=new Blob(["﻿"+csv],{type:"text/csv;charset=utf-8"});
     const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="krishithon_records.csv";a.click();
   };

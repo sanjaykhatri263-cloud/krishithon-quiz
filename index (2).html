@@ -1,0 +1,1988 @@
+<!DOCTYPE html>
+<html lang="mr" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#070918" />
+<title>Krishithon Pro Quiz — कोण बनेल प्रगतशील शेतकरी? (Final)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#070918;--surface:#0f1429;--surface-2:#161d3a;--surface-hover:#1e284f;
+  --glass:rgba(10,14,32,.92);--border:rgba(148,163,184,.2);--border-gold:rgba(251,191,36,.58);--border-cyan:rgba(34,211,238,.45);
+  --text:#f8fafc;--text-soft:#cbd5e1;--text-muted:#94a3b8;
+  --gold:#fbbf24;--gold-2:#f59e0b;--gold-bg:rgba(251,191,36,.14);
+  --cyan:#22d3ee;--cyan-bg:rgba(34,211,238,.13);--violet:#a855f7;--violet-bg:rgba(168,85,247,.15);
+  --emerald:#10b981;--emerald-bg:rgba(16,185,129,.16);--rose:#f43f5e;--rose-bg:rgba(244,63,94,.16);
+  --shadow:0 18px 44px rgba(2,4,16,.65);--radius-xl:22px;--radius-lg:16px;
+  --font-sans:"Inter","Noto Sans Devanagari",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;min-height:100vh;background:
+  radial-gradient(circle at 18% 8%,rgba(34,211,238,.16),transparent 36%),
+  radial-gradient(circle at 82% 12%,rgba(251,191,36,.16),transparent 38%),
+  radial-gradient(circle at 50% 92%,rgba(16,185,129,.15),transparent 44%),#070918;
+  background-attachment:fixed;color:var(--text);font-family:var(--font-sans);line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+button,select,input{font-family:inherit}button{cursor:pointer}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes lockPulse{0%,100%{box-shadow:0 0 0 0 rgba(251,191,36,.78);transform:scale(1)}50%{box-shadow:0 0 28px 6px rgba(251,191,36,.5);transform:scale(1.015)}}
+@keyframes correctFlash{0%{transform:scale(.98)}45%{transform:scale(1.03);box-shadow:0 0 32px rgba(16,185,129,.65)}100%{transform:scale(1)}}
+@keyframes wrongShake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+@keyframes shineSweep{0%{transform:translateX(-140%) skewX(-24deg)}100%{transform:translateX(260%) skewX(-24deg)}}
+@keyframes plasmaAura{0%,100%{box-shadow:0 0 22px rgba(34,211,238,.25),0 0 42px rgba(168,85,247,.16),inset 0 0 45px rgba(251,191,36,.06)}50%{box-shadow:0 0 34px rgba(16,185,129,.36),0 0 60px rgba(251,191,36,.22),inset 0 0 60px rgba(34,211,238,.11)}}
+@keyframes neonBorderFlow{0%,100%{border-color:rgba(251,191,36,.9);box-shadow:0 0 26px rgba(251,191,36,.28),0 0 42px rgba(34,211,238,.18)}50%{border-color:rgba(34,211,238,.95);box-shadow:0 0 32px rgba(34,211,238,.35),0 0 54px rgba(16,185,129,.25)}}
+@keyframes beamIn{0%{opacity:0;transform:translateY(12px) scale(.96)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes glowPulse{0%,100%{opacity:.7}50%{opacity:1}}
+#bg-canvas{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:0;opacity:.75}
+#confetti-canvas{position:fixed;inset:0;pointer-events:none;z-index:120}
+.vfx-flash{position:fixed;inset:0;pointer-events:none;z-index:115;opacity:0;transition:opacity .35s ease}
+.vfx-flash.burst-correct{opacity:1;background:radial-gradient(circle at center,rgba(16,185,129,.28),transparent 74%)}
+.vfx-flash.burst-wrong{opacity:1;background:radial-gradient(circle at center,rgba(244,63,94,.26),transparent 72%)}
+.vfx-flash.burst-lock{opacity:1;background:radial-gradient(circle at center,rgba(251,191,36,.22),transparent 72%)}
+.vfx-flash.burst-lifeline{opacity:1;background:radial-gradient(circle at center,rgba(34,211,238,.26),transparent 74%)}
+.topbar{position:sticky;top:0;z-index:60;min-height:58px;padding:6px 14px;background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border-gold);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.brand-lockup{display:flex;align-items:center;gap:10px}
+.brand-logo-card{position:relative;overflow:hidden;background:#fff;border:1.5px solid rgba(251,191,36,.78);border-right:4px solid #7ca830;border-radius:11px;padding:3px 9px 3px 6px;display:flex;align-items:center;gap:7px;box-shadow:0 2px 12px rgba(251,191,36,.25);flex-shrink:0}
+.brand-logo-card::after{content:"";position:absolute;inset:0;width:45%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);animation:shineSweep 4s infinite;pointer-events:none}
+.brand-mini-text{display:flex;flex-direction:column;line-height:1.05}
+.brand-mini-en{font-family:Georgia,serif;font-size:.92rem;font-weight:900;color:#2d6e44;letter-spacing:-.02em}
+.brand-mini-en sup{font-size:.52em;color:#475569;margin-left:1px;font-family:var(--font-sans)}
+.brand-mini-mr{font-size:.74rem;font-weight:900;color:#c1272d}
+.brand-title{font-size:.92rem;font-weight:900;line-height:1.15}
+.brand-title span{color:var(--gold)}
+.brand-sub{font-size:.7rem;color:var(--cyan);font-weight:700;letter-spacing:.02em}
+.topbar-right{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.hud-chip{height:34px;display:inline-flex;align-items:center;gap:5px;padding:0 11px;border-radius:999px;font-size:.76rem;font-weight:800;border:1px solid var(--border-gold);background:var(--gold-bg);color:var(--gold);line-height:1}
+.ctrl-select{height:34px;padding:0 10px;border-radius:10px;border:1px solid var(--border-cyan);background:var(--surface-2);color:var(--text);font-size:.78rem;font-weight:800;outline:none;line-height:1}
+.icon-pill{height:34px;min-width:34px;padding:0 10px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-size:.84rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:5px;line-height:1;transition:all .15s ease}
+.icon-pill:hover{border-color:var(--cyan);background:var(--surface-hover)}
+.icon-pill.muted{opacity:.48}
+.icon-pill.speaking{border-color:var(--gold);color:var(--gold);box-shadow:0 0 14px rgba(251,191,36,.55);animation:lockPulse 1s ease infinite}
+.hero-title-block{text-align:center;margin:14px auto 6px;max-width:920px;padding:0 12px}
+.hero-title-mr{font-family:"Noto Sans Devanagari",sans-serif;font-size:clamp(2.1rem,7.5vw,4.2rem);font-weight:900;line-height:1.08;letter-spacing:-.01em;background:linear-gradient(135deg,#fbbf24 0%,#f59e0b 35%,#22d3ee 70%,#10b981 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:0 6px 30px rgba(251,191,36,.28);margin:0;animation:fadeSlide .6s ease}
+.hero-title-mr .qmark{color:#f43f5e;-webkit-text-fill-color:#f43f5e;text-shadow:0 0 24px rgba(244,63,94,.55)}
+.hero-subline{margin-top:8px;font-size:clamp(.78rem,2.6vw,1rem);font-weight:800;color:var(--cyan);letter-spacing:.05em;text-transform:uppercase}
+.hero-tagline{margin-top:4px;font-size:clamp(.7rem,2.2vw,.84rem);font-weight:700;color:var(--text-muted)}
+.fun-disclaimer-banner{max-width:680px;margin:14px auto 12px;padding:9px 14px;border-radius:12px;background:linear-gradient(135deg,rgba(251,191,36,.14),rgba(244,63,94,.14));border:1.5px solid rgba(251,191,36,.62);color:var(--text);font-size:.82rem;font-weight:700;line-height:1.45;text-align:center;box-shadow:0 4px 16px rgba(251,191,36,.12)}
+.fun-disclaimer-banner strong{color:var(--gold)}
+.workspace{position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:16px 16px 36px}
+.kbc-grid{display:grid;grid-template-columns:1fr 278px;gap:18px;align-items:start}
+.kbc-stage{background:linear-gradient(180deg,rgba(11,16,38,.95),rgba(7,10,28,.98));border:1.5px solid var(--border-gold);border-radius:var(--radius-xl);padding:22px;box-shadow:var(--shadow);position:relative;overflow:hidden;animation:plasmaAura 5.5s ease-in-out infinite}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:.74rem;font-weight:800}
+.b-gold{background:var(--gold-bg);color:var(--gold);border:1px solid rgba(251,191,36,.38)}
+.b-cyan{background:var(--cyan-bg);color:var(--cyan);border:1px solid rgba(34,211,238,.38)}
+.b-emerald{background:var(--emerald-bg);color:var(--emerald);border:1px solid rgba(16,185,129,.38)}
+.b-rose{background:var(--rose-bg);color:var(--rose);border:1px solid rgba(244,63,94,.38)}
+.b-violet{background:var(--violet-bg);color:var(--violet);border:1px solid rgba(168,85,247,.38)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:11px 18px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-size:.9rem;font-weight:800;transition:all .15s ease}
+.btn:hover:not(:disabled){background:var(--surface-hover);transform:translateY(-1px)}
+.btn:disabled{opacity:.42;cursor:not-allowed}
+.btn-gold{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#070918;border:none;box-shadow:0 6px 20px rgba(251,191,36,.35)}
+.btn-cyan{background:linear-gradient(135deg,#22d3ee,#10b981);color:#070918;border:none;box-shadow:0 6px 18px rgba(34,211,238,.28)}
+.btn-rose{background:var(--rose-bg);color:var(--rose);border-color:rgba(244,63,94,.45)}
+.input-ctrl{width:100%;padding:10px 13px;border-radius:12px;border:1px solid var(--border-cyan);background:var(--surface-2);color:var(--text);font-size:.9rem;font-weight:700;outline:none}
+.input-ctrl:focus{border-color:var(--gold);box-shadow:0 0 0 2px rgba(251,191,36,.2)}
+.reg-card{max-width:680px;margin:0 auto 10px;padding:16px;border-radius:16px;background:rgba(15,20,41,.86);border:1px solid rgba(34,211,238,.32);text-align:left}
+.reg-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.reg-field{display:flex;flex-direction:column;gap:4px}
+.reg-field.full{grid-column:1/-1}
+.reg-label{font-size:.74rem;font-weight:800;color:var(--cyan);letter-spacing:.02em;padding-left:2px}
+.gender-toggle{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.gender-btn{padding:9px 8px;border-radius:11px;border:1.5px solid var(--border);background:var(--surface-2);color:var(--text-soft);font-size:.82rem;font-weight:800;transition:all .15s ease;display:flex;align-items:center;justify-content:center;gap:4px}
+.gender-btn:hover{border-color:var(--gold);color:var(--text)}
+.gender-btn.active-male{background:rgba(34,211,238,.18);border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 12px rgba(34,211,238,.22)}
+.gender-btn.active-female{background:rgba(244,63,94,.18);border-color:#f472b6;color:#f9a8d4;box-shadow:0 0 12px rgba(244,114,182,.22)}
+.kbc-top-strip{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.lifeline-bar{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.lifeline-btn{padding:7px 12px;border-radius:999px;border:1.5px solid var(--border-cyan);background:var(--cyan-bg);color:var(--cyan);font-size:.78rem;font-weight:800;transition:all .16s ease}
+.lifeline-btn:hover:not(:disabled){border-color:var(--gold);background:var(--gold-bg);color:var(--gold)}
+.lifeline-btn.used,.lifeline-btn:disabled{opacity:.36;text-decoration:line-through;border-color:var(--border);background:var(--surface-2);color:var(--text-muted);cursor:not-allowed}
+.voice-eq{display:inline-flex;align-items:center;gap:3px;height:34px;padding:0 10px;border-radius:999px;background:rgba(15,23,42,.75);border:1px solid rgba(34,211,238,.45)}
+.voice-eq.live{border-color:var(--gold);box-shadow:0 0 16px rgba(251,191,36,.45)}
+.voice-eq .eq-bar{width:3px;height:5px;border-radius:999px;background:linear-gradient(180deg,#22d3ee,#10b981,#fbbf24);transition:height .06s linear}
+.timer-ring{width:52px;height:52px;position:relative;display:grid;place-items:center}
+.timer-ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.timer-num{font-size:.94rem;font-weight:900;color:var(--gold)}
+.timer-num.danger{color:var(--rose);animation:glowPulse .6s infinite}
+.kbc-q-box{background:linear-gradient(135deg,rgba(16,24,54,.94),rgba(10,15,36,.98));border:2px solid var(--gold);border-radius:18px;padding:20px 22px;margin-bottom:18px;text-align:center;animation:neonBorderFlow 4.2s ease-in-out infinite}
+.kbc-q-meta{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.kbc-q-text{font-size:1.2rem;font-weight:800;line-height:1.55;color:var(--text)}
+.kbc-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kbc-opt{width:100%;padding:14px 16px;border-radius:14px;border:1.5px solid var(--border-cyan);background:var(--surface-2);color:var(--text);font-size:.96rem;font-weight:700;text-align:left;display:flex;align-items:center;gap:12px;transition:all .18s ease;animation:beamIn .3s ease both}
+.kbc-opt:hover:not(:disabled){border-color:var(--gold);background:var(--surface-hover);transform:translateY(-2px);box-shadow:0 6px 20px rgba(34,211,238,.22)}
+.kbc-opt .opt-letter{width:32px;height:32px;border-radius:9px;background:var(--gold-bg);color:var(--gold);border:1px solid rgba(251,191,36,.45);display:grid;place-items:center;font-size:.88rem;font-weight:900;flex-shrink:0}
+.kbc-opt.locked{background:var(--gold-bg);border-color:var(--gold);color:var(--gold);animation:lockPulse .9s ease infinite}
+.kbc-opt.locked .opt-letter{background:var(--gold);color:#070918;border-color:transparent}
+.kbc-opt.correct{background:var(--emerald-bg);border-color:var(--emerald);color:var(--emerald);animation:correctFlash .5s ease}
+.kbc-opt.correct .opt-letter{background:var(--emerald);color:#070918;border-color:transparent}
+.kbc-opt.wrong{background:var(--rose-bg);border-color:var(--rose);color:var(--rose);animation:wrongShake .4s ease}
+.kbc-opt.wrong .opt-letter{background:var(--rose);color:#fff;border-color:transparent}
+.kbc-opt.eliminated{opacity:.15;pointer-events:none;transform:scale(.96)}
+.lock-banner{margin-top:14px;padding:12px 16px;border-radius:14px;background:linear-gradient(135deg,rgba(251,191,36,.20),rgba(168,85,247,.18));border:1.5px solid var(--gold);text-align:center;font-size:.96rem;font-weight:900;color:var(--gold);animation:fadeSlide .2s ease}
+.intel-panel{margin-top:16px;padding:16px;border-radius:16px;background:var(--surface-2);border:1.5px solid var(--border-cyan);animation:fadeSlide .25s ease}
+.intel-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.callout{padding:11px 13px;border-radius:12px;font-size:.86rem;line-height:1.5;border:1px solid var(--border)}
+.callout-title{font-size:.72rem;font-weight:900;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.c-trap{background:var(--rose-bg);border-color:rgba(244,63,94,.35)}
+.c-trap .callout-title{color:var(--rose)}
+.c-tip{background:var(--emerald-bg);border-color:rgba(16,185,129,.35)}
+.c-tip .callout-title{color:var(--emerald)}
+.c-gold{background:var(--gold-bg);border-color:rgba(251,191,36,.38)}
+.c-gold .callout-title{color:var(--gold)}
+.poll-box{margin-top:14px;padding:14px;border-radius:14px;background:var(--surface-2);border:1.5px solid var(--violet);animation:fadeSlide .25s ease}
+.poll-bars{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:end;height:110px;margin-top:10px}
+.poll-col{display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.poll-bar{width:36px;border-radius:8px 8px 0 0;background:linear-gradient(180deg,var(--cyan),var(--violet));transition:height .55s ease}
+.kbc-ladder{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius-xl);padding:14px;box-shadow:var(--shadow)}
+.ladder-title{font-size:.8rem;font-weight:900;text-transform:uppercase;letter-spacing:.05em;color:var(--gold);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.ladder-list{display:flex;flex-direction:column-reverse;gap:4px}
+.ladder-step{display:flex;justify-content:space-between;align-items:center;padding:5px 10px;border-radius:8px;font-size:.8rem;font-weight:700;color:var(--text-muted)}
+.ladder-step.safe{color:var(--text);font-weight:900;border:1px dashed rgba(251,191,36,.42)}
+.ladder-step.passed{color:var(--emerald);background:var(--emerald-bg)}
+.ladder-step.current{background:linear-gradient(90deg,var(--gold),var(--gold-2));color:#070918;font-weight:900;transform:scale(1.03);box-shadow:0 4px 14px rgba(251,191,36,.35)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(24px);background:var(--surface-2);color:var(--text);border:1.5px solid var(--gold);padding:11px 18px;border-radius:14px;font-size:.86rem;font-weight:800;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:all .25s ease;z-index:110;text-align:center;max-width:92vw}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.modal-backdrop{position:fixed;inset:0;z-index:130;background:rgba(2,6,23,.82);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:16px}
+.modal-backdrop.open{display:flex;animation:fadeSlide .2s ease}
+.modal-card{width:100%;max-width:1060px;max-height:88vh;overflow:hidden;background:var(--surface);border:1.5px solid var(--border-gold);border-radius:var(--radius-xl);box-shadow:var(--shadow);display:flex;flex-direction:column}
+.modal-head{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.modal-body{padding:16px 18px;overflow-y:auto;flex:1}
+.auth-gate{max-width:420px;margin:24px auto;padding:24px 20px;background:var(--surface-2);border:1.5px solid var(--border-gold);border-radius:18px;text-align:center}
+.rec-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.rec-stat-box{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:10px 12px;text-align:center}
+.rec-stat-lbl{font-size:.72rem;color:var(--text-muted);font-weight:700;text-transform:uppercase}
+.rec-stat-val{font-size:1.15rem;font-weight:900;color:var(--gold);margin-top:2px}
+.rec-table-wrap{width:100%;overflow-x:auto;border-radius:12px;border:1px solid var(--border)}
+.rec-table{width:100%;border-collapse:collapse;font-size:.81rem}
+.rec-table th,.rec-table td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
+.rec-table th{background:var(--surface-2);color:var(--cyan);font-weight:800;position:sticky;top:0}
+.rec-table tr:hover td{background:rgba(34,211,238,.06)}
+.form-err{color:var(--rose);font-size:.82rem;font-weight:800;margin-top:6px;min-height:18px;text-align:center}
+#print-cert{display:none}
+@media (max-width:920px){.kbc-grid{grid-template-columns:1fr}.kbc-ladder{order:2}}
+@media (max-width:680px){.kbc-opts,.intel-grid,.rec-stats,.reg-grid{grid-template-columns:1fr}.kbc-q-text{font-size:1.06rem}}
+@media print{body{background:#fff!important;color:#000!important}.topbar,.workspace,.toast,.modal-backdrop,#bg-canvas,#confetti-canvas,.vfx-flash{display:none!important}#print-cert{display:block!important;padding:32px;border:6px double #b45309;border-radius:14px;text-align:center;font-family:Georgia,"Noto Sans Devanagari",serif}}
+</style>
+</head>
+<body>
+<canvas id="bg-canvas"></canvas>
+<div id="vfx-flash" class="vfx-flash"></div>
+<canvas id="confetti-canvas"></canvas>
+<div id="toast" class="toast" aria-live="polite"></div>
+
+<header class="topbar">
+  <div class="brand-lockup">
+    <div class="brand-logo-card" title="Krishithon — India's Premier Agriculture Expo">
+      <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M32 7 C35 13 37 17 37 21 C37 24.5 34.8 27 32 27 C29.2 27 27 24.5 27 21 C27 17 29 13 32 7 Z" fill="#c1272d"/>
+        <path d="M18 11 C17 20 22 25 29 29 L29 34 C19 29 13 22 15 11 Z" fill="#c1272d"/>
+        <path d="M46 11 C47 20 42 25 35 29 L35 34 C45 29 51 22 49 11 Z" fill="#c1272d"/>
+        <path d="M12 19 C11 29 18 35 28 39 L28 45 C16 40 9 32 10 19 Z" fill="#a83232"/>
+        <path d="M52 19 C53 29 46 35 36 39 L36 45 C48 40 55 32 54 19 Z" fill="#a83232"/>
+        <path d="M9 29 C10 40 18 46 27 49 L27 57 L23 57 L23 51 C14 47 7 40 7 29 Z" fill="#2d6e44"/>
+        <path d="M55 29 C54 40 46 46 37 49 L37 57 L41 57 L41 51 C50 47 57 40 57 29 Z" fill="#2d6e44"/>
+        <rect x="29" y="34" width="2.4" height="23" rx="1" fill="#2d6e44"/>
+        <rect x="32.6" y="34" width="2.4" height="23" rx="1" fill="#2d6e44"/>
+      </svg>
+      <div class="brand-mini-text">
+        <span class="brand-mini-en">Krishithon<sup>®</sup></span>
+        <span class="brand-mini-mr" id="ui-brand-mini">कृषीथॉन</span>
+      </div>
+    </div>
+    <div>
+      <div class="brand-title" id="ui-brand-title">कोण बनेल <span>प्रगतशील शेतकरी?</span></div>
+      <div class="brand-sub" id="ui-brand-sub">India's Premier Agriculture Expo • उत्तर महाराष्ट्र</div>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <span class="hud-chip" id="hud-best">🏆 Best: ₹0</span>
+    <button type="button" class="icon-pill" id="btn-home" title="Home / Registration">🏠</button>
+    <button type="button" class="icon-pill" id="btn-records" title="Records">🔒 <span id="rec-count-badge">0</span></button>
+    <select id="sel-speed" class="ctrl-select" title="Speed">
+      <option value="0.85">0.85x</option>
+      <option value="1.0" selected>1.0x</option>
+      <option value="1.15">1.15x</option>
+      <option value="1.3">1.3x</option>
+      <option value="1.45">1.45x</option>
+    </select>
+    <div class="voice-eq" id="voice-eq" title="Anchor Audio Monitor">
+      <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+    </div>
+    <button type="button" class="icon-pill" id="btn-voice" title="Anchor Voice">🎙️</button>
+    <button type="button" class="icon-pill" id="btn-voice-cfg" title="Anchor Voice & Studio Key Setup">⚙️</button>
+    <button type="button" class="icon-pill muted" id="btn-sound" title="Optional Short FX (Music Off)">🔇</button>
+  </div>
+</header>
+
+<div class="modal-backdrop" id="records-modal" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div>
+        <strong style="font-size:1.02rem;color:var(--gold);">🔒 Krishithon Participants Registry</strong>
+        <div style="font-size:.74rem;color:var(--text-muted);" id="storage-engine-subtitle">Password-Protected Local Storage</div>
+      </div>
+      <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;">
+        <div id="records-action-bar" style="display:none;gap:7px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-cyan" id="btn-export-csv" style="padding:7px 12px;font-size:.78rem;">⬇️ Export CSV</button>
+          <button type="button" class="btn" id="btn-copy-records" style="padding:7px 12px;font-size:.78rem;">📋 Copy</button>
+          <button type="button" class="btn btn-rose" id="btn-clear-records" style="padding:7px 12px;font-size:.78rem;">🗑️ Clear</button>
+          <button type="button" class="btn" id="btn-lock-records" style="padding:7px 12px;font-size:.78rem;">🔒 Lock</button>
+        </div>
+        <button type="button" class="icon-pill" id="btn-close-records">✕</button>
+      </div>
+    </div>
+    <div class="modal-body" id="records-body"></div>
+  </div>
+</div>
+<div class="modal-backdrop" id="voice-modal" role="dialog" aria-modal="true">
+  <div class="modal-card" style="max-width:560px;">
+    <div class="modal-head">
+      <div>
+        <strong style="font-size:1rem;color:var(--gold);">🎙️ Anchor Voice &amp; Studio Baritone Setup</strong>
+        <div style="font-size:.74rem;color:var(--text-muted);" id="voice-status-sub">Checking available voice engines...</div>
+      </div>
+      <button type="button" class="icon-pill" id="btn-close-voice">✕</button>
+    </div>
+    <div class="modal-body" style="display:flex;flex-direction:column;gap:14px;">
+      <div class="callout c-gold">
+        <div class="callout-title">🎬 स्टुडिओ बॅरिटोन मराठी आवाज (Algenib — सर्वोत्तम दर्जा)</div>
+        <div style="font-size:.82rem;margin-bottom:8px;">अस्सल गंभीर पुरुष मराठी अँकर आवाजासाठी तुमची Gemini API Key एकदाच पेस्ट करा (किंवा Netlify सर्व्हर Key आपोआप चालेल):</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <input class="input-ctrl" id="in-tts-key" type="password" placeholder="Paste Gemini API Key (AIza...)" style="flex:1;min-width:200px;" />
+          <button type="button" class="btn btn-gold" id="btn-save-tts-key" style="padding:9px 14px;font-size:.82rem;">💾 Save Key</button>
+          <button type="button" class="btn btn-rose" id="btn-clear-tts-key" style="padding:9px 12px;font-size:.82rem;">Clear</button>
+        </div>
+      </div>
+      <div class="callout" style="background:var(--surface-2);border-color:var(--border-cyan);">
+        <div class="callout-title" style="color:var(--cyan);">📱 ऑफलाइन ब्राउझर मराठी आवाज (API Key शिवाय)</div>
+        <div style="font-size:.82rem;margin-bottom:8px;" id="browser-voice-info">Loading installed voices...</div>
+        <select class="input-ctrl" id="sel-device-voice" style="margin-bottom:8px;"></select>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-cyan" id="btn-test-voice" style="padding:9px 14px;font-size:.82rem;">🔊 अँकर आवाज तपासा</button>
+          <button type="button" class="btn" id="btn-refresh-voices" style="padding:9px 12px;font-size:.82rem;">🔄 आवाज रिफ्रेश करा</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<main class="workspace">
+  <div class="hero-title-block">
+    <h1 class="hero-title-mr" id="ui-hero-title">कोण बनेल प्रगतशील शेतकरी<span class="qmark">?</span></h1>
+    <div class="hero-subline">Krishithon® • India's Premier Agriculture Expo</div>
+    <div class="hero-tagline" id="ui-hero-tagline">उत्तर महाराष्ट्र — नाशिक · जळगाव · धुळे · नंदुरबार · अहिल्यानगर</div>
+  </div>
+  <div class="fun-disclaimer-banner" id="ui-disclaimer">
+    🎉 <strong>कृषी ज्ञानाचा उत्सव!</strong> हा एक शैक्षणिक व मनोरंजक क्विझ खेळ आहे. कोणतेही रोख बक्षीस नाही — फक्त शेतीचे विज्ञान, सराव आणि मज्जा!
+  </div>
+  <div class="kbc-grid">
+    <section class="kbc-stage" id="kbc-stage"><div class="reg-card" id="static-reg-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+        <span class="badge b-gold">🎙️ हॉटसीट नोंदणी (Hot-Seat Registration)</span>
+        <button type="button" class="btn" id="btn-prelude" onclick="window.__kbcPrelude&&window.__kbcPrelude()" style="padding:6px 12px;font-size:.78rem;">🔊 स्वागत परिचय ऐका</button>
+      </div>
+      <div class="reg-grid">
+        <div class="reg-field">
+          <label class="reg-label">स्पर्धकाचे पूर्ण नाव *</label>
+          <input class="input-ctrl" id="in-name" placeholder="उदा. राहुल पाटील" />
+        </div>
+        <div class="reg-field">
+          <label class="reg-label">मोबाईल क्रमांक (१० अंकी) *</label>
+          <input class="input-ctrl" id="in-mobile" type="tel" inputmode="numeric" maxlength="10" placeholder="98XXXXXXXX" />
+        </div>
+        <div class="reg-field">
+          <label class="reg-label">गाव / शहर / जिल्हा *</label>
+          <input class="input-ctrl" id="in-village" placeholder="उदा. निफाड, नाशिक" />
+        </div>
+        <div class="reg-field">
+          <label class="reg-label">कृषी व्यवसाय / भूमिका *</label>
+          <select class="input-ctrl" id="in-occ">
+            <option value="farmer">शेतकरी / बागायतदार (Farmer / Horticulturist)</option>
+            <option value="dairy_poultry">दुग्ध व्यवसाय / कुक्कुटपालन / मत्स्यपालन</option>
+            <option value="fpo_director">FPO / FPC संचालक व चेअरमन</option>
+            <option value="fpo_member">FPO / FPC सभासद शेतकरी</option>
+            <option value="dealer">कृषी निविष्ठा विक्रेते (खते / बियाणे / औषधे)</option>
+            <option value="distributor">कृषी वितरक / स्टॉकिस्ट (Distributor / Stockist)</option>
+            <option value="exporter">कृषी निर्यातदार (Agri Exporter — Grapes/Onion/Banana)</option>
+            <option value="trader">व्यापारी / आडतदार / मंडई खरेदीदार</option>
+            <option value="processing">अन्न प्रक्रिया उद्योजक / पॅकहाऊस संचालक</option>
+            <option value="agronomist">कृषी तज्ञ / सल्लागार (Agronomist / Consultant)</option>
+            <option value="agri_officer">कृषी अधिकारी / विस्तार कार्यकर्ता (Extension Officer)</option>
+            <option value="student">कृषी विद्यार्थी / पदवीधर (B.Sc./M.Sc. Agri)</option>
+            <option value="researcher">संशोधक / KVK / विद्यापीठ प्रतिनिधी</option>
+            <option value="startup">अ‍ॅग्रीटेक स्टार्टअप / ड्रोन / AI / सिंचन कंपनी</option>
+            <option value="banking_coop">सहकारी बँक / पतसंस्था / कृषी वित्त प्रतिनिधी</option>
+            <option value="other_agri">इतर कृषी संबंधित व्यवसाय (Other Agri Role)</option>
+          </select>
+        </div>
+        <div class="reg-field">
+          <label class="reg-label">फर्म / FPO / कंपनीचे नाव</label>
+          <input class="input-ctrl" id="in-firm" placeholder="ऐच्छिक (Optional)" />
+        </div>
+        <div class="reg-field">
+          <label class="reg-label">लिंग / Gender</label>
+          <div class="gender-toggle">
+            <button type="button" class="gender-btn active-male" data-gender="male">👨 पुरुष</button>
+            <button type="button" class="gender-btn" data-gender="female">👩 स्त्री</button>
+          </div>
+        </div>
+        <div class="reg-field full">
+          <label class="reg-label">🌱 आवडते पीक / विषय निवडा (Crop Selection)</label>
+          <select class="input-ctrl" id="in-crop">
+            <option value="all">सर्व पिके / सामान्य कृषी</option>
+            <option value="grape">द्राक्ष (Grapes)</option>
+            <option value="onion">कांदा (Onion)</option>
+            <option value="pomegranate">डाळिंब (Pomegranate)</option>
+            <option value="banana">केळी (Banana)</option>
+            <option value="cotton">कापूस (Cotton)</option>
+            <option value="maize">मका (Maize)</option>
+            <option value="soybean">सोयाबीन (Soybean)</option>
+            <option value="chilli">मिरची (Chilli)</option>
+            <option value="papaya">पपई (Papaya)</option>
+          </select>
+        </div>
+        <div class="reg-field full"><div class="form-err" id="reg-err"></div></div>
+        <div class="reg-field full" style="margin-top:2px;">
+          <button type="button" class="btn btn-gold" id="btn-start" onclick="window.__kbcStart&&window.__kbcStart(event)" style="width:100%;font-size:1rem;padding:13px 18px;">🎯 हॉटसीटवर बसा — खेळ सुरू करा</button>
+        </div>
+      </div>
+    </div></section>
+    <aside class="kbc-ladder">
+      <div class="ladder-title">
+        <span id="ui-ladder-title">💰 ₹7 CRORE • कृषी रत्न</span>
+        <span id="ladder-safe-tag" style="color:var(--cyan);">Safe: ₹0</span>
+      </div>
+      <div class="ladder-list" id="ladder-list"><div class="ladder-step current"><span>1</span><span>₹1K</span></div>
+<div class="ladder-step "><span>2</span><span>₹2K</span></div>
+<div class="ladder-step "><span>3</span><span>₹5K</span></div>
+<div class="ladder-step "><span>4</span><span>₹10K</span></div>
+<div class="ladder-step safe"><span>5 ★</span><span>₹20K</span></div>
+<div class="ladder-step "><span>6</span><span>₹40K</span></div>
+<div class="ladder-step "><span>7</span><span>₹80K</span></div>
+<div class="ladder-step "><span>8</span><span>₹1.6 L</span></div>
+<div class="ladder-step "><span>9</span><span>₹3.2 L</span></div>
+<div class="ladder-step safe"><span>10 ★</span><span>₹6.4 L</span></div>
+<div class="ladder-step "><span>11</span><span>₹12.5 L</span></div>
+<div class="ladder-step "><span>12</span><span>₹25 L</span></div>
+<div class="ladder-step "><span>13</span><span>₹50 L</span></div>
+<div class="ladder-step "><span>14</span><span>₹1 Cr</span></div>
+<div class="ladder-step "><span>15</span><span>₹7 Cr</span></div></div>
+    </aside>
+  </div>
+</main>
+
+<div id="print-cert"></div>
+
+<div style="position:relative;z-index:2;max-width:1240px;margin:0 auto 18px;padding:0 16px;text-align:center;color:var(--text-muted);font-size:.75rem;line-height:1.8;">
+  <div style="font-weight:800;color:var(--gold);">Designed by Sanjay Khatri, Pune</div>
+  <div id="ui-footer-ref"><span id="ui-ref-lbl">कृषी संदर्भ:</span> <a href="https://mpkv.ac.in/" target="_blank" rel="noopener">MPKV Rahuri</a> · <a href="https://www.nrcgrapes.in/" target="_blank" rel="noopener">ICAR-NRCG</a> · <a href="https://apeda.gov.in/" target="_blank" rel="noopener">APEDA</a> · <a href="https://icar.gov.in/" target="_blank" rel="noopener">ICAR</a> · <a href="https://aiaic.maharashtra.gov.in/" target="_blank" rel="noopener">MahaAgri-AI</a></div>
+</div>
+
+<script>
+const SAFE_STORE=(function(){const mem={};return{
+  get(k,f){try{const v=window.localStorage?window.localStorage.getItem(k):mem[k];return v!==null&&v!==undefined?v:f}catch(e){return mem[k]!==undefined?mem[k]:f}},
+  set(k,v){mem[k]=String(v);try{if(window.localStorage)window.localStorage.setItem(k,String(v))}catch(e){}},
+  remove(k){delete mem[k];try{if(window.localStorage)window.localStorage.removeItem(k)}catch(e){}}
+}})();
+
+
+window.KBC_AUDIO=(function(){
+  "use strict";
+  const SFX=(function(){
+    let ctx=null,sfxBus=null;
+    let enabled=false; // संगीत बंद — अँकरची कॉमेंट्री १००% स्पष्ट ऐकू येण्यासाठी
+    let activeSfxNodes=[];
+    function getCtx(){
+      if(!enabled)return null;
+      const AC=window.AudioContext||window.webkitAudioContext;
+      if(!AC)return null;
+      if(!ctx){
+        ctx=new AC();
+        sfxBus=ctx.createGain();
+        sfxBus.gain.setValueAtTime(0.32,ctx.currentTime);
+        sfxBus.connect(ctx.destination);
+      }
+      if(ctx.state==="suspended")ctx.resume().catch(()=>{});
+      return ctx;
+    }
+    function stopList(l){while(l.length){const n=l.pop();try{n.stop()}catch(e){}try{n.disconnect()}catch(e){}}}
+    function tone(freq,dur,type,vol,delay){
+      const c=getCtx();if(!c)return;
+      try{
+        const t=c.currentTime+(delay||0);
+        const o=c.createOscillator(),g=c.createGain();
+        activeSfxNodes.push(o);
+        o.type=type||"sine";
+        o.frequency.setValueAtTime(freq,t);
+        g.gain.setValueAtTime(vol||0.09,t);
+        g.gain.exponentialRampToValueAtTime(0.0008,t+dur);
+        o.connect(g);g.connect(sfxBus);
+        o.start(t);o.stop(t+dur+0.02);
+      }catch(e){}
+    }
+    function stopAll(){stopList(activeSfxNodes)}
+    return{
+      unlock:getCtx,
+      setEnabled(v){enabled=!!v;if(!enabled)stopAll()},
+      isEnabled(){return enabled},
+      stopAll,
+      correct(){if(!enabled)return;stopAll();[523.25,659.25,783.99].forEach((f,i)=>tone(f,0.14,"triangle",0.10,i*0.07))},
+      wrong(){if(!enabled)return;stopAll();tone(240,0.18,"sine",0.09,0);tone(185,0.24,"sine",0.09,0.12)},
+      tick(u){if(!enabled)return;tone(u?880:660,0.035,"sine",u?0.05:0.025,0)},
+      lifeline(){if(!enabled)return;[440,587.33,783.99].forEach((f,i)=>tone(f,0.12,"sine",0.08,i*0.05))}
+    };
+  })();
+
+  const VOICE=(function(){
+    const synth=window.speechSynthesis||null;
+    const apiKey=""; // Runtime-provided Gemini API key (किंवा ⚙️ मधून सेव्ह केलेली Key)
+    const getApiKey=()=>String(apiKey||SAFE_STORE.get("kk_tts_key","")||"").trim();
+    const getTtsUrl=()=>"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key="+encodeURIComponent(getApiKey());
+
+    let enabled=true,speedMultiplier=1.0,audioCtx=null,analyser=null,freqData=null,activeSource=null;
+    let playToken=0,queueList=[],isProcessing=false,isSpeakingNow=false,activeUtterances=[];
+    let studioFailed=false;
+    let proxyMissing=!(location&&/^https?:$/i.test(location.protocol));
+    let proxyVerified=false;
+    let lastTtsError="";
+    let lastErrorToastTs=0;
+    let keepAliveTimer=null;
+    let lastCancelTs=0;
+    let forcedVoiceURI=SAFE_STORE.get("kk_voice_uri","");
+    const pcmCache=new Map(),inflightFetches=new Map();
+    let cachedVoices=[];
+
+    function showTtsNotice(msg){
+      const now=performance.now();
+      if(now-lastErrorToastTs<4000)return;
+      lastErrorToastTs=now;
+      const t=document.getElementById("toast");
+      if(t){
+        t.textContent=msg;
+        t.classList.add("show");
+        clearTimeout(t._h);
+        t._h=setTimeout(()=>t.classList.remove("show"),3400);
+      }
+    }
+
+    function loadVoices(){
+      if(!synth)return[];
+      try{const v=synth.getVoices();if(v&&v.length)cachedVoices=v}catch(e){}
+      return cachedVoices;
+    }
+    loadVoices();
+    if(synth&&typeof synth.onvoiceschanged!=="undefined"){
+      try{synth.onvoiceschanged=loadVoices}catch(e){}
+    }
+
+    function waitForVoices(){
+      const v=loadVoices();
+      if(v.length||!synth)return Promise.resolve(v);
+      return new Promise(res=>{
+        let done=false;
+        const fin=()=>{if(!done){done=true;res(loadVoices())}};
+        const t=setTimeout(fin,350);
+        try{
+          const prev=synth.onvoiceschanged;
+          synth.onvoiceschanged=()=>{try{if(prev)prev()}catch(e){}clearTimeout(t);fin()};
+        }catch(e){clearTimeout(t);fin()}
+      });
+    }
+
+    function unlock(){
+      loadVoices();
+      const AC=window.AudioContext||window.webkitAudioContext;
+      if(AC){
+        if(!audioCtx){
+          audioCtx=new AC();
+          analyser=audioCtx.createAnalyser();
+          analyser.fftSize=64;
+          analyser.smoothingTimeConstant=0.72;
+          freqData=new Uint8Array(analyser.frequencyBinCount);
+          analyser.connect(audioCtx.destination);
+        }
+        if(audioCtx.state==="suspended")audioCtx.resume().catch(()=>{});
+      }
+      if(synth){try{if(synth.paused)synth.resume()}catch(e){}}
+      return audioCtx;
+    }
+
+    function safeCancelSynth(){
+      if(!synth)return;
+      try{
+        if(synth.speaking||synth.pending){
+          synth.cancel();
+          lastCancelTs=performance.now();
+        }
+      }catch(e){}
+    }
+
+    function waitAfterCancel(){
+      const elapsed=performance.now()-lastCancelTs;
+      if(lastCancelTs>0&&elapsed<70){
+        return new Promise(r=>setTimeout(r,Math.ceil(70-elapsed)));
+      }
+      return null;
+    }
+
+    function getLevel(){
+      if(!enabled||!isSpeakingNow)return 0;
+      if(analyser&&freqData&&activeSource){
+        analyser.getByteFrequencyData(freqData);
+        let s=0;for(let i=0;i<12;i++)s+=freqData[i];
+        return Math.min(1,s/(12*155));
+      }
+      return 0.35+Math.abs(Math.sin(performance.now()*0.015))*0.45;
+    }
+
+    function optLetterSpoken(letter){
+      return {A:"ए",B:"बी",C:"सी",D:"डी"}[String(letter||"").toUpperCase()]||letter;
+    }
+
+    function cleanMarathi(s){
+      return String(s||"")
+        .replace(/<[^>]*>/g," ")
+        .replace(/\(\s*[A-Za-z0-9\s\-\/&.,°:+'%]+?\s*\)/g," ")
+        .replace(/किग्रॅ\/हे/g,"किलोग्रॅम प्रति हेक्टर")
+        .replace(/सें\.मी\./g,"सेंटीमीटर")
+        .replace(/(^|\s)मी\./g,"$1मीटर")
+        .replace(/(\d|[०-९])%/g,"$1 टक्के")
+        .replace(/×/g," गुणिले ")
+        .replace(/CRORE/gi,"कोटी")
+        .replace(/Krishithon/gi,"कृषीथॉन")
+        .replace(/ICAR-NRCG/gi,"आय सी ए आर एन आर सी जी")
+        .replace(/e-NAM/gi,"ई नाम")
+        .replace(/N:P:K/gi,"एन पी के")
+        .replace(/Ca-B/gi,"कॅल्शियम बोरॉन")
+        .replace(/Zn,\s*B,\s*Mg/gi,"झिंक, बोरॉन, मॅग्नेशियम")
+        .replace(/Deudorix\s+isocrates/gi,"ड्युडोरिक्स आयसोक्रॅटिस")
+        .replace(/Fall\s+Armyworm/gi,"फॉल आर्मीवर्म")
+        .replace(/Papaya\s+Ring\s+Spot\s+Virus/gi,"पपई रिंग स्पॉट विषाणू")
+        .replace(/Leaf\s+Curl/gi,"लीफ कर्ल")
+        .replace(/Collar\s+Rot/gi,"कॉलर रॉट")
+        .replace(/Raised\s+Bed/gi,"गादीवाफा")
+        .replace(/Pre-cooling/gi,"प्री कूलिंग")
+        .replace(/FPO/g,"एफ पी ओ")
+        .replace(/FPC/g,"एफ पी सी")
+        .replace(/APEDA/gi,"अपेडा")
+        .replace(/GrapeNet/gi,"ग्रेपनेट")
+        .replace(/AnarNet/gi,"अनारनेट")
+        .replace(/MRL/g,"एम आर एल")
+        .replace(/PHI/g,"पी एच आय")
+        .replace(/pH/g,"पी एच")
+        .replace(/EC/g,"ई सी")
+        .replace(/AI/g,"ए आय")
+        .replace(/BT/g,"बी टी")
+        .replace(/TC/g,"टी सी")
+        .replace(/GAP/g,"जी ए पी")
+        .replace(/GST/g,"जी एस टी")
+        .replace(/FSSAI/g,"एफ एस एस ए आय")
+        .replace(/PSB/g,"पी एस बी")
+        .replace(/PGS/g,"पी जी एस")
+        .replace(/NPOP/g,"एन पी ओ पी")
+        .replace(/DGCA/g,"डी जी सी ए")
+        .replace(/NABL/g,"एन ए बी एल")
+        .replace(/KVK/g,"के व्ही के")
+        .replace(/IPM/g,"आय पी एम")
+        .replace(/NDVI/g,"एन डी व्ही आय")
+        .replace(/GIS/g,"जी आय एस")
+        .replace(/GPS/g,"जी पी एस")
+        .replace(/Brix/gi,"ब्रिक्स")
+        .replace(/°C/g,"अंश सेल्सिअस")
+        .replace(/₹/g," रुपये ")
+        .replace(/\//g," किंवा ")
+        .replace(/→/g,", ")
+        .replace(/[•|—–]/g," , ")
+        .replace(/\s+/g," ")
+        .trim();
+    }
+
+    function setSpeakingUI(s){
+      isSpeakingNow=!!(s&&enabled);
+      const b=document.getElementById("btn-voice");
+      if(b)b.classList.toggle("speaking",isSpeakingNow);
+      const eq=document.getElementById("voice-eq");
+      if(eq)eq.classList.toggle("live",isSpeakingNow);
+      if(isSpeakingNow&&synth&&!keepAliveTimer){
+        keepAliveTimer=setInterval(()=>{try{if(synth.paused)synth.resume()}catch(e){}},3500);
+      }else if(!isSpeakingNow&&keepAliveTimer){
+        clearInterval(keepAliveTimer);keepAliveTimer=null;
+      }
+    }
+
+    function base64ToArrayBuffer(b64){
+      const bin=atob(b64),len=bin.length,bytes=new Uint8Array(len);
+      for(let i=0;i<len;i++)bytes[i]=bin.charCodeAt(i);
+      return bytes.buffer;
+    }
+
+    // KBC Amitabh Male Marathi Baritone Engine (Algenib — Netlify Proxy + Direct Key Support)
+    async function fetchStudioAudio(text){
+      const cl=cleanMarathi(text);
+      if(!cl)return null;
+      const directKey=getApiKey();
+      if(pcmCache.has(cl))return pcmCache.get(cl);
+      if(inflightFetches.has(cl))return inflightFetches.get(cl);
+
+      const fetchPromise=(async()=>{
+        // 1) Netlify Serverless Function Proxy (/.netlify/functions/tts) — uses server GEMINI_API_KEY
+        if(!proxyMissing&&!directKey){
+          const pDelays=[700,1500];
+          for(let attempt=0;attempt<=pDelays.length;attempt++){
+            try{
+              const res=await fetch("/.netlify/functions/tts",{
+                method:"POST",
+                headers:{"Content-Type":"application/json"},
+                body:JSON.stringify({text:cl,lang:"mr",voice:"Algenib"})
+              });
+              if(res.ok){
+                const json=await res.json();
+                const audioData=json&&json.data;
+                const mimeType=json&&json.mimeType;
+                if(audioData&&mimeType&&mimeType.indexOf("audio/")===0){
+                  proxyVerified=true;
+                  lastTtsError="";
+                  const rm=mimeType.match(/rate=(\d+)/);
+                  const sr=rm?parseInt(rm[1],10):24000;
+                  const pcm16=new Int16Array(base64ToArrayBuffer(audioData));
+                  const clip={pcm16,sampleRate:sr};
+                  if(pcmCache.size>55)pcmCache.delete(pcmCache.keys().next().value);
+                  pcmCache.set(cl,clip);
+                  return clip;
+                }
+              }
+              const errBody=await res.json().catch(()=>({}));
+              lastTtsError=`HTTP ${res.status}${errBody.error?": "+errBody.error:""}`;
+              console.warn("[Krishithon TTS Proxy]",lastTtsError,errBody);
+              if(res.status===404||res.status===405){
+                proxyMissing=true;
+                break;
+              }
+              if(res.status!==429&&res.status<500)break;
+            }catch(e){
+              lastTtsError="Network error reaching /.netlify/functions/tts";
+              console.warn("[Krishithon TTS Proxy]",e);
+            }
+            if(attempt<pDelays.length)await new Promise(r=>setTimeout(r,pDelays[attempt]));
+          }
+        }
+
+        // 2) Direct Gemini API fallback (only when user saved a key in ⚙️ or running inside AI Studio Canvas)
+        if(studioFailed)return null;
+        if(!directKey&&!/googleusercontent|aistudio|gemini/i.test(location.hostname)){
+          return null;
+        }
+        const payload={
+          contents:[{
+            parts:[{
+              text:"Speak only the following Marathi text in a deep, resonant, dignified, warm, witty, and authoritative game-show host baritone voice with natural dramatic pauses. Do not read these instructions aloud:\n\n"+cl
+            }]
+          }],
+          generationConfig:{
+            responseModalities:["AUDIO"],
+            speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:"Algenib"}}}
+          }
+        };
+        const delays=[1000,2000,4000];
+        for(let attempt=0;attempt<=delays.length;attempt++){
+          try{
+            const res=await fetch(getTtsUrl(),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+            if(res.ok){
+              const json=await res.json();
+              const part=json&&json.candidates&&json.candidates[0]&&json.candidates[0].content&&json.candidates[0].content.parts&&json.candidates[0].content.parts[0];
+              const audioData=part&&part.inlineData&&part.inlineData.data;
+              const mimeType=part&&part.inlineData&&part.inlineData.mimeType;
+              if(audioData&&mimeType&&mimeType.indexOf("audio/")===0){
+                lastTtsError="";
+                const rm=mimeType.match(/rate=(\d+)/);
+                const sr=rm?parseInt(rm[1],10):24000;
+                const pcm16=new Int16Array(base64ToArrayBuffer(audioData));
+                const clip={pcm16,sampleRate:sr};
+                if(pcmCache.size>55)pcmCache.delete(pcmCache.keys().next().value);
+                pcmCache.set(cl,clip);
+                return clip;
+              }
+            }
+            lastTtsError=`Gemini API HTTP ${res.status}`;
+            if(res.status===400||res.status===401||res.status===403){studioFailed=true;break}
+            if(res.status!==429&&res.status<500)break;
+          }catch(e){studioFailed=true;break}
+          if(attempt<delays.length)await new Promise(r=>setTimeout(r,delays[attempt]));
+        }
+        return null;
+      })();
+
+      inflightFetches.set(cl,fetchPromise);
+      const res=await fetchPromise;
+      inflightFetches.delete(cl);
+      return res;
+    }
+
+    function playPCM(clip,tok){
+      return new Promise(resolve=>{
+        if(!enabled||tok!==playToken){resolve(false);return}
+        const c=unlock();
+        if(!c){resolve(false);return}
+        try{
+          const n=clip.pcm16.length,buf=c.createBuffer(1,n,clip.sampleRate),ch=buf.getChannelData(0);
+          for(let i=0;i<n;i++)ch[i]=clip.pcm16[i]/32768.0;
+          const src=c.createBufferSource();
+          src.buffer=buf;
+          src.playbackRate.value=speedMultiplier;
+          if(analyser)src.connect(analyser);else src.connect(c.destination);
+          activeSource=src;
+          setSpeakingUI(true);
+          src.onended=()=>{if(activeSource===src)activeSource=null;resolve(true)};
+          src.start(0);
+        }catch(e){activeSource=null;resolve(false)}
+      });
+    }
+
+    function isFemaleVoice(v){
+      const n=((v&&v.name)||"").toLowerCase();
+      return /female|aarohi|swara|kalpana|lekha|heera|neerja|mrf|hif|hia|zira|samantha|aria|jenny/i.test(n);
+    }
+
+    function pickBestMarathiVoice(){
+      const voices=loadVoices();
+      if(forcedVoiceURI){
+        const fv=voices.find(v=>v.voiceURI===forcedVoiceURI);
+        if(fv){
+          const isDeva=/^(mr|hi)([-_]|$)/i.test(fv.lang||"")||/(marathi|hindi)/i.test(fv.name||"");
+          if(isDeva)return{voice:fv,lang:fv.lang,isDeva:true,female:isFemaleVoice(fv)};
+        }
+      }
+      const score=v=>{
+        const n=(v.name||"").toLowerCase();
+        let s=0;
+        if(v.localService)s+=40;
+        if(/google|natural|neural|microsoft|samsung/i.test(n))s+=30;
+        if(/male|manohar|hemant|madhur|prabhat|ravi|aarav|amit|mrd|mrb|hid|hie/i.test(n))s+=65;
+        if(isFemaleVoice(v))s-=50;
+        return s;
+      };
+      const bestOf=list=>list.length?list.slice().sort((a,b)=>score(b)-score(a))[0]:null;
+      const mrList=voices.filter(v=>/^mr([-_]|$)/i.test(v.lang||"")||/marathi/i.test(v.name||""));
+      const hiList=voices.filter(v=>/^hi([-_]|$)/i.test(v.lang||"")||/hindi/i.test(v.name||""));
+
+      // Strictly only Devanagari (Marathi / Hindi) voices — never fall back to English voices!
+      const devaPick=bestOf(mrList)||bestOf(hiList);
+      if(devaPick){
+        return{voice:devaPick,lang:devaPick.lang,isDeva:true,female:isFemaleVoice(devaPick)};
+      }
+      return{voice:null,lang:"mr-IN",isDeva:false,female:false};
+    }
+
+    function splitSentences(txt){
+      const raw=String(txt||"").trim();
+      if(!raw)return[];
+      const parts=raw.replace(/([।.!?]+)\s+/g,"$1\n").split("\n").map(s=>s.trim()).filter(s=>s&&!/^[।.!?,]+$/.test(s));
+      const chunks=[];
+      let cur="";
+      for(const p of parts){
+        if(!cur)cur=p;
+        else if((cur+" "+p).length<=115)cur+=" "+p;
+        else{chunks.push(cur);cur=p}
+      }
+      if(cur)chunks.push(cur);
+      return chunks.length?chunks:[raw];
+    }
+
+    function speakOneUtterance(chunkText,langCode,voiceObj,isFem,tok){
+      return new Promise(resolve=>{
+        if(!synth||!enabled||tok!==playToken||!chunkText){resolve(true);return}
+        let settled=false,started=false,startWd=null,endWd=null;
+        const done=ok=>{
+          if(settled)return;
+          settled=true;
+          if(startWd)clearTimeout(startWd);
+          if(endWd)clearTimeout(endWd);
+          resolve(ok);
+        };
+        try{
+          if(synth.paused)synth.resume();
+          const u=new SpeechSynthesisUtterance(chunkText);
+          u.lang=langCode;
+          if(voiceObj)u.voice=voiceObj;
+          u.pitch=isFem?0.68:0.74;
+          u.rate=Math.max(0.74,Math.min(1.45,0.92*speedMultiplier));
+          u.volume=1.0;
+          activeUtterances.push(u);
+          startWd=setTimeout(()=>{
+            if(!started){
+              activeUtterances=activeUtterances.filter(x=>x!==u);
+              done(false);
+            }
+          },4500);
+          u.onstart=()=>{
+            started=true;
+            if(startWd){clearTimeout(startWd);startWd=null}
+            setSpeakingUI(true);
+            const generousMs=Math.min(32000,Math.max(7000,Math.round((chunkText.length*205)/speedMultiplier)+2500));
+            endWd=setTimeout(()=>{
+              activeUtterances=activeUtterances.filter(x=>x!==u);
+              done(true);
+            },generousMs);
+          };
+          u.onend=()=>{
+            activeUtterances=activeUtterances.filter(x=>x!==u);
+            done(true);
+          };
+          u.onerror=ev=>{
+            activeUtterances=activeUtterances.filter(x=>x!==u);
+            const err=ev&&ev.error;
+            done(err==="canceled"||err==="interrupted");
+          };
+          synth.speak(u);
+        }catch(e){done(false)}
+      });
+    }
+
+    async function playBrowserFallback(text,tok){
+      if(!synth||!enabled||tok!==playToken)return;
+      const waitP=waitAfterCancel();
+      if(waitP)await waitP;
+      if(!enabled||tok!==playToken)return;
+      if(!cachedVoices.length)await waitForVoices();
+      if(!enabled||tok!==playToken)return;
+      const pick=pickBestMarathiVoice();
+      // Never speak Marathi through an English voice!
+      if(!pick.isDeva||!pick.voice){
+        showTtsNotice(lastTtsError
+          ?`⚠️ स्टुडिओ मराठी आवाज त्रुटी (${lastTtsError}) — कृपया ⚙️ तपासा`
+          :"⚠️ डिव्हाइसवर मराठी आवाज नाही — कृपया ⚙️ मधून Gemini Key तपासा");
+        return;
+      }
+      const cleaned=cleanMarathi(text);
+      const chunks=splitSentences(cleaned);
+      for(const ch of chunks){
+        if(!enabled||tok!==playToken)break;
+        await speakOneUtterance(ch,pick.lang,pick.voice,pick.female,tok);
+      }
+    }
+
+    async function processQueue(tok){
+      if(isProcessing)return;
+      isProcessing=true;
+      while(queueList.length>0&&enabled&&tok===playToken){
+        const item=queueList.shift();
+        setSpeakingUI(true);
+        let played=false;
+        const clip=await fetchStudioAudio(item.text);
+        if(!enabled||tok!==playToken){if(item.onDone)item.onDone();break}
+        if(item.onStart)item.onStart();
+        if(clip)played=await playPCM(clip,tok);
+        if(!played&&enabled&&tok===playToken)await playBrowserFallback(item.text,tok);
+        if(item.onDone)item.onDone();
+      }
+      isProcessing=false;
+      if(tok===playToken)setSpeakingUI(false);
+    }
+
+    function stop(){
+      playToken++;
+      queueList.forEach(i=>{if(i.onDone)i.onDone()});
+      queueList=[];
+      isProcessing=false;
+      if(activeSource){try{activeSource.onended=null;activeSource.stop()}catch(e){}activeSource=null}
+      safeCancelSynth();
+      activeUtterances=[];
+      setSpeakingUI(false);
+    }
+
+    function speak(text,opts){
+      opts=opts||{};
+      return new Promise(resolve=>{
+        if(!enabled||!text){if(opts.onDone)opts.onDone();resolve();return}
+        unlock();
+        if(!opts.queue)stop();
+        const tok=playToken;
+        queueList.push({
+          text,
+          onStart:opts.onStart,
+          onDone:()=>{if(opts.onDone)opts.onDone();resolve()}
+        });
+        processQueue(tok);
+      });
+    }
+
+    function prefetch(text){
+      if(!enabled||!text)return;
+      fetchStudioAudio(text).catch(()=>{});
+    }
+
+    function setApiKey(k){
+      const v=String(k||"").trim();
+      if(v)SAFE_STORE.set("kk_tts_key",v);else SAFE_STORE.remove("kk_tts_key");
+      studioFailed=false;
+      lastTtsError="";
+      pcmCache.clear();
+    }
+
+    function setForcedVoice(uri){
+      forcedVoiceURI=uri||"";
+      if(forcedVoiceURI)SAFE_STORE.set("kk_voice_uri",forcedVoiceURI);
+      else SAFE_STORE.remove("kk_voice_uri");
+    }
+
+    function getDiagnostics(){
+      const voices=loadVoices();
+      const pick=pickBestMarathiVoice();
+      const hasKey=proxyVerified||(!studioFailed&&(Boolean(getApiKey())||pcmCache.size>0));
+      return{
+        hasStudioKey:hasKey,
+        usingProxy:proxyVerified||(!proxyMissing&&!getApiKey()),
+        lastTtsError,
+        keyStored:Boolean(SAFE_STORE.get("kk_tts_key","")),
+        voices,
+        pick,
+        forcedVoiceURI
+      };
+    }
+
+    function getRate(){return speedMultiplier}
+    function isBusy(){return Boolean(isProcessing||activeSource||queueList.length>0)}
+
+    return{
+      setEnabled(v){enabled=!!v;if(!enabled)stop()},
+      isEnabled(){return enabled},
+      isSpeaking(){return isSpeakingNow},
+      isBusy,
+      optLetterSpoken,
+      unlock,
+      setRate(v){speedMultiplier=Math.max(0.8,Math.min(1.6,Number(v)||1))},
+      getRate,
+      setApiKey,
+      setForcedVoice,
+      getDiagnostics,
+      loadVoices,
+      getLevel,
+      prefetch,
+      speak,
+      stop
+    };
+  })();
+
+  const SCRIPTS={
+    honorific(p){
+      const n=(p&&p.name)?p.name.trim():"";
+      const f=p&&p.gender==="female";
+      if(!n)return "शेतकरी मित्रांनो";
+      return f?`${n} ताई`:`${n} साहेब`;
+    },
+    prizeWords(lvl){
+      const mr=[
+        "एक हजार रुपये","दोन हजार रुपये","पाच हजार रुपये","दहा हजार रुपये","वीस हजार रुपये",
+        "चाळीस हजार रुपये","ऐंशी हजार रुपये","एक लाख साठ हजार रुपये","तीन लाख वीस हजार रुपये","सहा लाख चाळीस हजार रुपये",
+        "बारा लाख पन्नास हजार रुपये","पंचवीस लाख रुपये","पन्नास लाख रुपये","एक कोटी रुपये","सात कोटी रुपये"
+      ];
+      const i=Math.max(0,Math.min(14,(Number(lvl)||1)-1));
+      return mr[i];
+    },
+    welcome(){
+      return "नमस्कार मंडळी! सुस्वागतम! कृषीथॉनच्या या भव्य ज्ञानमंचावर आपल्या सर्वांचे मनःपूर्वक स्वागत आहे — कोण बनेल प्रगतशील शेतकरी! आज कोणतीही काळजी नको, कारण आज होणार आहे शेतीतील अनुभव, विज्ञान आणि बुद्धिमत्तेचा उत्सव! चला तर मग, हॉटसीटवर विराजमान होण्यासाठी खाली आपली माहिती भरा आणि खेळाला सुरुवात करा.";
+    },
+    hotSeatIntro(p,crop){
+      const who=this.honorific(p);
+      const v=p&&p.village?`${p.village} येथून आलेले `:"";
+      const f=p&&p.firm?` आणि ${p.firm} चे प्रतिनिधित्व करणारे `:"";
+      const p1=this.prizeWords(1);
+      return `नमस्कार मंडळी, जोरदार टाळ्यांचा कडकडाट झाला पाहिजे! आज आपल्यासोबत हॉटसीटवर विराजमान आहेत ${v}${f}आपले सन्माननीय ${who}! ${who}, तुम्ही ${crop} या विषयाची निवड केली आहे. अजिबात दडपण घेऊ नका, मी आणि संगणक महोदय तुमच्या सोबत आहोत आणि मदतीसाठी चार लाईफलाईन्सही सज्ज आहेत. चला तर मग, सादर करत आहोत पहिला प्रश्न, ${p1} साठी!`;
+    },
+    preQuestion(lvl,p,topicTag){
+      const who=this.honorific(p);
+      const pw=this.prizeWords(lvl);
+      if(lvl===15){
+        return `सन्माननीय प्रेक्षकहो, ऐतिहासिक क्षण! ${who}, आपण पोहोचलो आहोत अंतिम शिखरावर — पंधरावा आणि निर्णायक प्रश्न, तब्बल ${pw} आणि कृषी रत्न सन्मानासाठी! शांत चित्ताने ऐका.`;
+      }
+      if(lvl===5||lvl===10){
+        return `अप्रतिम खेळ ${who}! आपण पोहोचलो आहोत सुरक्षित टप्प्यावर — महत्त्वाचा ${lvl} वा प्रश्न, ${pw} साठी! पूर्ण आत्मविश्वासाने उत्तर द्या.`;
+      }
+      if(lvl>=11){
+        const mrHi=[
+          `अद्भुत वाटचाल ${who}! आता खेळ पोहोचला आहे मोठ्या टप्प्यावर — ${topicTag} विषयातील प्रश्न क्रमांक ${lvl}, ${pw} साठी.`,
+          `वाह ${who}, संपूर्ण सभागृह तुमचे कौतुक करत आहे! लक्ष देऊन ऐका प्रश्न क्रमांक ${lvl}, तब्बल ${pw} साठी.`,
+          `खूप संयमाने खेळत आहात ${who}! मोठा टप्पा समोर आहे — प्रश्न क्रमांक ${lvl}, ${pw} साठी.`
+        ];
+        return mrHi[(lvl-11)%3];
+      }
+      const mrMid=[
+        `शाब्बास ${who}! अगदी दिमाखात पुढे सरकत आहात. ${topicTag} मधून पुढचा प्रश्न क्रमांक ${lvl}, ${pw} साठी.`,
+        `खूप छान खेळत आहात ${who}! तुमचा शेतीचा अनुभव आज चमकून दिसतोय. सादर आहे प्रश्न क्रमांक ${lvl}, ${pw} साठी.`,
+        `जरा जपून ${who}! या प्रश्नात एक छोटासा गुगली लपलेला आहे, पण तुमची चाणाक्ष नजर त्याला नक्की ओळखेल. प्रश्न ${lvl}, ${pw} साठी.`,
+        `वाह ${who}, काय आत्मविश्वास आहे! संगणक महोदय, ${topicTag} मधून सादर करा प्रश्न क्रमांक ${lvl}, ${pw} साठी.`,
+        `कमाल केलीत ${who}! आता पाहूया पुढचे आव्हान — प्रश्न क्रमांक ${lvl}, ${pw} साठी.`,
+        `अतिशय सुरेख वाटचाल ${who}! मन शांत ठेवा आणि ऐका प्रश्न क्रमांक ${lvl}, ${pw} साठी.`
+      ];
+      return mrMid[(lvl-2+6)%6];
+    },
+    questionWithOptions(q){
+      const qClean=String(q.q||"").trim().replace(/[?.!।]+$/,"");
+      const L=["ऑप्शन ए","ऑप्शन बी","ऑप्शन सी","ऑप्शन डी"];
+      return `${qClean}? ${L[0]}, ${q.opts[0]}. ${L[1]}, ${q.opts[1]}. ${L[2]}, ${q.opts[2]}. ${L[3]}, ${q.opts[3]}.`;
+    },
+    lockPrompt(letter,p){
+      const who=this.honorific(p);
+      const sp=VOICE.optLetterSpoken(letter);
+      const lines=[
+        `संगणक महोदय, ${who} यांच्या आत्मविश्वासावर विश्वास ठेवून ऑप्शन ${sp} ला पक्के कुलूप लावले जावे!`,
+        `तर मग ${who}, ऑप्शन ${sp} पक्का करायचा का? संगणक महोदय, ऑप्शन ${sp} ला कुलूप लावा!`,
+        `खूप छान ${who}! संगणक महोदय, वेळ न दवडता ऑप्शन ${sp} ला पक्के कुलूप ठोका!`
+      ];
+      return lines[Math.floor(Math.random()*lines.length)];
+    },
+    postCorrect(lvl,isSafe,isGrand,tip,p){
+      const who=this.honorific(p);
+      const pw=this.prizeWords(lvl);
+      const insight=tip?` यामागचे शेतीशास्त्र लक्षात ठेवा: ${tip}`:"";
+      if(isGrand){
+        return `अद्भुत! अकल्पनीय! ${pw}! ${who}, तुम्ही जिंकलात कृषी रत्न सन्मान! तुमच्या ज्ञानाने आणि अनुभवाने संपूर्ण उत्तर महाराष्ट्राची मने जिंकली आहेत! मनापासून अभिनंदन!${insight}`;
+      }
+      if(isSafe){
+        return `अप्रतिम उत्तर ${who}! टाळ्यांचा कडकडाट झाला पाहिजे! तुम्ही पार केला आहे ${pw} चा सुरक्षित टप्पा! आता येथून तुम्ही रिकाम्या हाताने परत जाणार नाही.${insight}`;
+      }
+      const cheers=[
+        `अद्भुत! अगदी अचूक उत्तर ${who}! तुम्ही जिंकले आहेत ${pw}!${insight}`,
+        `वाह ${who}, अप्रतिम! बिनचूक निशाणा साधून तुम्ही ${pw} जिंकले आहेत!${insight}`,
+        `शाब्बास ${who}! अगदी योग्य उत्तर! ${pw} तुमच्या खात्यात जमा झाले आहेत!${insight}`,
+        `कमाल केलीत ${who}! तुमचा अभ्यास खरोखर कौतुकास्पद आहे — तुम्ही जिंकले ${pw}!${insight}`
+      ];
+      return cheers[lvl%4];
+    },
+    postWrong(cl,co,tip,p,isTimeout){
+      const who=this.honorific(p);
+      const sp=VOICE.optLetterSpoken(cl);
+      const insight=tip?` लक्षात ठेवा: ${tip}`:"";
+      const lead=isTimeout
+        ?`अरेरे, वेळ संपली ${who}! पण अजिबात काळजी करू नका.`
+        :`अरेरे, काही हरकत नाही ${who}! अजिबात निराश होऊ नका — प्रत्येक अनुभवातूनच आपण अधिक प्रगतशील बनतो.`;
+      return `${lead} योग्य उत्तर आहे ऑप्शन ${sp}, ${co}.${insight} काळजी नको, संगणक महोदय तुम्हाला पुन्हा एक संधी देत आहेत!`;
+    },
+    twentySec(){
+      return "शांतपणे विचार करा! काही शंका असेल तर मदतीसाठी लाईफलाईन सज्ज आहे.";
+    },
+    tenSec(){
+      return "फक्त दहा सेकंद उरले आहेत! पूर्ण आत्मविश्वासाने आपला पर्याय निवडा.";
+    },
+    quit(lvl,p){
+      const who=this.honorific(p);
+      const pw=lvl>0?this.prizeWords(lvl):"शून्य रुपये";
+      return `अतिशय समंजस निर्णय ${who}! तुम्ही खूप छान खेळलात आणि ${pw} सन्मानाने जिंकले आहेत. कृषीथॉन मंचावर आल्याबद्दल मनःपूर्वक धन्यवाद!`;
+    },
+    lifelineUsed(type,extra,p){
+      const who=this.honorific(p);
+      if(type==="5050")return `चाणाक्ष निर्णय ${who}! संगणक महोदय, पन्नास-पन्नास लाईफलाईन वापरून दोन चुकीचे पर्याय स्क्रीनवरून हटवले जावेत.`;
+      if(type==="poll")return `अगदी योग्य वेळी लाईफलाईन घेतलीत ${who}! पाहूया सभागृहातील शेतकरी बांधव कोणत्या पर्यायासोबत आहेत.`;
+      if(type==="expert")return `उत्तम निर्णय ${who}! जाणून घेऊया कृषी तज्ञांचा सल्ला — ${extra}`;
+      return `काही हरकत नाही ${who}! संगणक महोदय, हा प्रश्न बदलून नवीन प्रश्न सादर केला जावा.`;
+    }
+  };
+
+  let seqToken=0,timers=[];
+  function clearFlow(){seqToken++;while(timers.length)clearTimeout(timers.pop());SFX.stopAll();VOICE.stop()}
+  return{SFX,VOICE,SCRIPTS,clearFlow,
+    prewarm(){
+      if(!VOICE.isEnabled())return;
+      const batch=[
+        SCRIPTS.welcome(),
+        SCRIPTS.tenSec(),
+        SCRIPTS.twentySec(),
+        "संगणक महोदय, ऑप्शन ए ला पक्के कुलूप लावले जावे!",
+        "संगणक महोदय, ऑप्शन बी ला पक्के कुलूप लावले जावे!",
+        "संगणक महोदय, ऑप्शन सी ला पक्के कुलूप लावले जावे!",
+        "संगणक महोदय, ऑप्शन डी ला पक्के कुलूप लावले जावे!"
+      ];
+      batch.forEach((t,i)=>setTimeout(()=>VOICE.prefetch(t),350+i*420));
+    },
+    prefetchQuestion(q,lvl,player){
+      if(!VOICE.isEnabled()||!q)return;
+      VOICE.prefetch(SCRIPTS.preQuestion(lvl,player,q.tag));
+      VOICE.prefetch(SCRIPTS.questionWithOptions(q));
+    },
+    async playOpeningPrelude(){
+      clearFlow();VOICE.unlock();
+      await VOICE.speak(SCRIPTS.welcome(),{queue:true});
+    },
+    async playQuestionSequence({lvl,player,cropLabel,questionObj,isFirstQuestion,onReadyForTimer}){
+      clearFlow();const my=seqToken;VOICE.unlock();
+      const qTxt=SCRIPTS.questionWithOptions(questionObj);
+      VOICE.prefetch(qTxt);
+      if(isFirstQuestion){
+        await VOICE.speak(SCRIPTS.hotSeatIntro(player,cropLabel),{queue:true});
+        if(my!==seqToken)return;
+      }else{
+        await VOICE.speak(SCRIPTS.preQuestion(lvl,player,questionObj.tag),{queue:true});
+        if(my!==seqToken)return;
+      }
+      await VOICE.speak(qTxt,{queue:true});
+      if(my!==seqToken)return;
+      if(typeof onReadyForTimer==="function")onReadyForTimer();
+    },
+    async playLockSequence({letter,player,onReveal}){
+      clearFlow();const my=seqToken;VOICE.unlock();
+      let revealed=false;
+      const doReveal=()=>{if(!revealed&&my===seqToken){revealed=true;if(typeof onReveal==="function")onReveal()}};
+      if(VOICE.isEnabled()){
+        const lk=SCRIPTS.lockPrompt(letter,player);
+        const ceilMs=Math.round(7500/VOICE.getRate());
+        const ceil=setTimeout(doReveal,ceilMs);timers.push(ceil);
+        await VOICE.speak(lk,{queue:true,onDone:()=>{clearTimeout(ceil);const t2=setTimeout(doReveal,160);timers.push(t2)}});
+      }else{
+        const t1=setTimeout(doReveal,850);timers.push(t1);
+      }
+    },
+    async playResultSequence({isCorrect,isTimeout,lvl,isSafe,isGrandWin,correctLetter,correctOpt,expertTip,player}){
+      clearFlow();VOICE.unlock();
+      if(isCorrect){
+        SFX.correct();
+        await VOICE.speak(SCRIPTS.postCorrect(lvl,isSafe,isGrandWin,expertTip,player),{queue:true});
+      }else{
+        SFX.wrong();
+        await VOICE.speak(SCRIPTS.postWrong(correctLetter,correctOpt,expertTip,player,Boolean(isTimeout)),{queue:true});
+      }
+    },
+    async playLifeline({type,extraText,player}){
+      VOICE.unlock();
+      SFX.lifeline();
+      await VOICE.speak(SCRIPTS.lifelineUsed(type,extraText,player),{queue:false});
+    },
+    playUrgent(kind){
+      if(kind==="20"){
+        if(VOICE.isBusy())return;
+        VOICE.speak(SCRIPTS.twentySec(),{queue:false});
+      }else if(kind==="10"){
+        VOICE.speak(SCRIPTS.tenSec(),{queue:false});
+      }
+    },
+    playQuit(lvl,player){
+      clearFlow();VOICE.unlock();
+      VOICE.speak(SCRIPTS.quit(lvl,player),{queue:true});
+    }
+  };
+})();
+
+window.KBC_QUESTIONS=(function(){
+  "use strict";
+  const CROPS=[
+    {id:"all",label:"सर्व पिके / सामान्य कृषी"},
+    {id:"grape",label:"द्राक्ष (Grapes)"},
+    {id:"onion",label:"कांदा (Onion)"},
+    {id:"pomegranate",label:"डाळिंब (Pomegranate)"},
+    {id:"banana",label:"केळी (Banana)"},
+    {id:"cotton",label:"कापूस (Cotton)"},
+    {id:"maize",label:"मका (Maize)"},
+    {id:"soybean",label:"सोयाबीन (Soybean)"},
+    {id:"chilli",label:"मिरची (Chilli)"},
+    {id:"papaya",label:"पपई (Papaya)"}
+  ];
+  const OCCUPATIONS=[
+    {id:"farmer",label:"शेतकरी / बागायतदार (Farmer / Horticulturist)"},
+    {id:"dairy_poultry",label:"दुग्ध व्यवसाय / कुक्कुटपालन / मत्स्यपालन"},
+    {id:"fpo_director",label:"FPO / FPC संचालक व चेअरमन"},
+    {id:"fpo_member",label:"FPO / FPC सभासद शेतकरी"},
+    {id:"dealer",label:"कृषी निविष्ठा विक्रेते (खते / बियाणे / औषधे)"},
+    {id:"distributor",label:"कृषी वितरक / स्टॉकिस्ट (Distributor / Stockist)"},
+    {id:"exporter",label:"कृषी निर्यातदार (Agri Exporter — Grapes/Onion/Banana)"},
+    {id:"trader",label:"व्यापारी / आडतदार / मंडई खरेदीदार"},
+    {id:"processing",label:"अन्न प्रक्रिया उद्योजक / पॅकहाऊस संचालक"},
+    {id:"agronomist",label:"कृषी तज्ञ / सल्लागार (Agronomist / Consultant)"},
+    {id:"agri_officer",label:"कृषी अधिकारी / विस्तार कार्यकर्ता (Extension Officer)"},
+    {id:"student",label:"कृषी विद्यार्थी / पदवीधर (B.Sc./M.Sc. Agri)"},
+    {id:"researcher",label:"संशोधक / KVK / विद्यापीठ प्रतिनिधी"},
+    {id:"startup",label:"अ‍ॅग्रीटेक स्टार्टअप / ड्रोन / AI / सिंचन कंपनी"},
+    {id:"banking_coop",label:"सहकारी बँक / पतसंस्था / कृषी वित्त प्रतिनिधी"},
+    {id:"other_agri",label:"इतर कृषी संबंधित व्यवसाय (Other Agri Role)"}
+  ];
+  const BANK=[
+    {id:"grp01",crop:"grape",tier:1,tag:"द्राक्ष छाटणी",
+      q:"नाशिकच्या द्राक्ष बागेत घड निर्मितीसाठी एप्रिलमध्ये केल्या जाणाऱ्या छाटणीला काय म्हणतात?",opts:["खरड छाटणी","फळ छाटणी","थिनिंग","गर्डलिंग"],expert:"एप्रिलची खरड छाटणी काडीत घड निर्मिती करते, तर ऑक्टोबरची फळ छाटणी उत्पादन देते.",trap:"एप्रिलमध्ये पाण्याचा ताण व सब-केन नीट न केल्यास ऑक्टोबरमध्ये वांझ काड्या निघतात.",tip:"खरड छाटणीनंतर ४० ते ६० दिवसांत स्फुरद व पालाश संतुलित द्या.",ans:0},
+    {id:"grp02",crop:"grape",tier:1,tag:"द्राक्ष वाण",
+      q:"निफाड, दिंडोरी व पिंपळगाव बसवंत पट्ट्यात निर्यातीसाठी सर्वाधिक लावला जाणारा बिनबियांचा हिरवा द्राक्ष वाण कोणता?",opts:["थॉमसन सीडलेस / सुधाकर","बेंगलोर ब्लू","अनाब-ए-शाही","दिलखुश"],expert:"थॉमसन सीडलेस आणि सुधाकर क्लोन उत्कृष्ट मणी आकार व साखरेसाठी निर्यातीत आघाडीवर आहेत.",trap:"क्षारयुक्त जमिनीत डोग्रिज रूटस्टॉकशिवाय लागवड केल्यास उत्पादन झपाट्याने घटते.",tip:"क्षार व चुनखडीच्या जमिनीत कलम करण्यासाठी डोग्रिज रूटस्टॉक वापरा.",ans:0},
+    {id:"grp03",crop:"grape",tier:1,tag:"द्राक्ष साधन स्वच्छता",
+      q:"द्राक्ष छाटणीदरम्यान कात्री व साधनांचे निर्जंतुकीकरण करणे का आवश्यक असते?",opts:["एका वेलीवरून दुसरीकडे रोग जाण्याचा धोका कमी करण्यासाठी","वेलीचा रंग बदलण्यासाठी","साखर त्वरित वाढवण्यासाठी","मातीचा पोत बदलण्यासाठी"],expert:"स्वच्छ कात्रीमुळे जिवाणूजन्य करपा व विषाणूजन्य रोगांचा प्रसार थांबतो.",trap:"रोगग्रस्त वेलीची छाटणी केल्यानंतर कात्री न धुता निरोगी वेलीवर वापरणे.",tip:"प्रत्येक ओळीनंतर छाटणीची कात्री शिफारस केलेल्या जंतुनाशक द्रावणात बुडवून स्वच्छ करा.",ans:0},
+    {id:"grp04",crop:"grape",tier:1,tag:"द्राक्ष काढणी",
+      q:"द्राक्षाचे घड काढणीनंतर प्रतवारी व पॅकिंगपूर्वी कसे हाताळावेत?",opts:["सावलीत व कमी दाबाने स्वच्छ क्रेटमध्ये ठेवावेत","उन्हात ढीग करावा","ओल्या जमिनीवर ठेवावेत","दाणे हाताने दाबून तपासावेत"],expert:"सावलीत व कमी हाताळणी केल्यास मण्यांवरील नैसर्गिक लव टिकून राहते व देठ हिरवे राहतात.",trap:"उन्हात घड ठेवल्याने देठ सुकतात व बाजारभाव कमी मिळतो.",tip:"सकाळच्या थंड वेळी काढणी करून घड तात्काळ सावलीतील पॅकहाऊसमध्ये न्यावेत.",ans:0},
+    {id:"grp05",crop:"grape",tier:1,tag:"द्राक्ष सब-केन",
+      q:"खरड छाटणीनंतर सुदृढ व एकसमान घड निर्मितीसाठी द्राक्ष काडीवर कोणते तंत्र वापरले जाते?",opts:["सब-केन व्यवस्थापन","खोदकाम","मुळछाटणी","पाटपाणी भरणे"],expert:"सब-केन पद्धतीमुळे काडीतील अन्नसाठा वाढतो आणि डोळ्यांमध्ये सशक्त घड तयार होतात.",trap:"काडीची अवास्तव वाढ होऊ दिल्यास अन्नद्रव्ये शेंड्याकडे जातात व डोळे वांझ राहतात.",tip:"काडीच्या वाढीनुसार योग्य पानांवर शेंडा खुडून बगलफुटींचे अचूक व्यवस्थापन करा.",ans:0},
+    {id:"grp06",crop:"grape",tier:2,tag:"द्राक्ष डाऊनी",
+      q:"द्राक्ष बागेत डाऊनी मिल्ड्यू रोगाचा प्रादुर्भाव कोणत्या हवामानात झपाट्याने वाढतो?",opts:["पानांवर दीर्घकाळ दव व ढगाळ दमट हवामानात","कोरडी हवा व स्वच्छ सूर्यप्रकाशात","काढणीनंतर शीतगृहात","उन्हाळ्याच्या कोरड्या वाऱ्यात"],expert:"पानांवरील सततचा ओलावा आणि मध्यम तापमान डाऊनी बुरशीच्या बीजाणूंच्या उगवणीस पोषक ठरते.",trap:"डाऊनी व भुरी या दोन्ही रोगांसाठी एकच बुरशीनाशक वापरणे चुकीचे ठरते.",tip:"कॅनोपी हवेशीर ठेवा आणि पानांवर तेलकट ठिपके दिसताच शिफारस केलेले उपाय करा.",ans:0},
+    {id:"grp07",crop:"grape",tier:2,tag:"द्राक्ष भुरी",
+      q:"द्राक्षातील भुरी रोगाची सुरुवातीची मुख्य खूण कोणती?",opts:["पानांवर व घडांवर पांढरी-राखाडी भुकटीसारखी वाढ","मुळांवर निळ्या गाठी","खोडात मोठी पोकळी","पानांवर पिवळे पट्टे"],expert:"पाने, देठ आणि कोवळ्या मण्यांवर पांढरी पावडरी वाढ दिसणे हे भुरी रोगाचे प्राथमिक लक्षण आहे.",trap:"उशिरा नियंत्रण केल्यास मण्यांवर काळे डाग पडून साल तडकते व घड विक्रीयोग्य राहत नाहीत.",tip:"सूर्यप्रकाश व हवा वेलीच्या आत पोहोचण्यासाठी अनावश्यक पाने काढून कॅनोपी मोकळी ठेवा.",ans:0},
+    {id:"grp08",crop:"grape",tier:2,tag:"द्राक्ष घड विरळणी",
+      q:"निर्यातक्षम द्राक्ष उत्पादनात घड विरळणी करण्याचा प्रमुख उद्देश कोणता?",opts:["उरलेल्या मण्यांना वाढीसाठी पुरेशी जागा, हवा व एकसमान आकार देणे","सर्व मणी काढून टाकणे","वेलीची मुळे कमकुवत करणे","पानांचा आकार कमी करणे"],expert:"योग्य विरळणीमुळे घड घट्ट होत नाही, मण्यांचा व्यास वाढतो आणि घडाच्या आत बुरशी लागत नाही.",trap:"खूप उशिरा विरळणी केल्यास उरलेल्या मण्यांना कात्रीचे ओरखडे पडून डाग पडतात.",tip:"मणी वाटाणा आकारात असतानाच नियोजित प्रमाणात विरळणी पूर्ण करा.",ans:0},
+    {id:"grp09",crop:"grape",tier:2,tag:"द्राक्ष मणी तडकणे",
+      q:"द्राक्ष मणी पक्वतेच्या अवस्थेत अचानक जास्त पाणी मिळाल्यास मणी का तडकतात?",opts:["मण्यांमध्ये पाणी वेगाने शिरून सालीवर ताण येतो","मण्यांतील साखर नष्ट होते","परागीभवन थांबते","मुळांचे तापमान शून्य होते"],expert:"पाण्याच्या ताणानंतर अचानक जास्त ओलावा मिळाल्यास मण्यातील पेशी वेगाने फुगतात व नाजूक साल तडकते.",trap:"फळ पक्वतेच्या काळात सिंचनात मोठी अनियमितता ठेवणे.",tip:"मणी मऊ पडण्याच्या अवस्थेत ठिबकद्वारे नियमित ओलावा राखा.",ans:0},
+    {id:"grp10",crop:"grape",tier:2,tag:"द्राक्ष पिंक बेरी",
+      q:"हिरव्या द्राक्ष वाणांमध्ये काढणीपूर्वी मण्यांवर गुलाबी छटा येण्याचे मुख्य कारण काय असते?",opts:["तापमानातील मोठी तफावत आणि थेट प्रखर सूर्यप्रकाश","मातीतील लोह वाढणे","जास्त सेंद्रिय खत","मुळांवर गाठी येणे"],expert:"रात्रीची थंडी आणि दिवसा कडक ऊन तसेच घड थेट उन्हात उघडे पडल्यास पिंक बेरी येते.",trap:"घडावरील सावली देणारी पाने पूर्ण काढून घड थेट उन्हात उघडे ठेवणे.",tip:"पक्वतेच्या काळात घडांवर पानांची नैसर्गिक सावली राखा.",ans:0},
+    {id:"grp11",crop:"grape",tier:3,tag:"GrapeNet निर्यात",
+      q:"युरोपियन युनियनला द्राक्षे निर्यात करण्यासाठी APEDA च्या कोणत्या ऑनलाइन ट्रेसिबिलिटी प्रणालीवर बागेची नोंदणी अनिवार्य आहे?",opts:["ग्रेपनेट","रेशननेट","रेलनेट","पासपोर्टनेट"],expert:"GrapeNet द्वारे शेतापासून ते परदेशी बाजारापर्यंत MRL व गुणवत्ता चाचणीची नोंद ठेवली जाते.",trap:"PHI न पाळता काढणी केल्यास MRL चाचणी फेल होऊन संपूर्ण कंटेनर नाकारला जाऊ शकतो.",tip:"निर्यात बागेसाठी केवळ ICAR-NRCG च्या शिफारस यादीतीलच औषधे व PHI पाळा.",ans:0},
+    {id:"grp12",crop:"grape",tier:3,tag:"द्राक्ष Brix मानक",
+      q:"निर्यातक्षम द्राक्षांसाठी साखरेची अचूक आवश्यकता कशी ठरवावी?",opts:["खरेदीदार व गंतव्य बाजाराच्या चालू करार मानकांनुसार","प्रत्येक देशासाठी एकच कायम आकडा मानून","फक्त मण्यांचा रंग पाहून","फक्त घडाच्या लांबीवरून"],expert:"गंतव्य देश व निर्यात करारानुसार Brix आणि आम्लतेचे निकष बदलू शकतात; काढणीपूर्वी ते तपासावेत.",trap:"Brix न मोजता घाईघाईने काढणी केल्यास आंबट चवीमुळे माल परत येऊ शकतो.",tip:"काढणीपूर्वी बागेतील प्रातिनिधिक घडांचे रिफ्रॅक्टोमीटरने Brix तपासूनच तोडणी सुरू करा.",ans:0},
+    {id:"grp13",crop:"grape",tier:3,tag:"द्राक्ष पूर्वशीतकरण",
+      q:"पॅकहाऊसमध्ये द्राक्ष पेट्यांचे पूर्व-शीतकरण तात्काळ करण्याचा मुख्य उद्देश कोणता?",opts:["फळांची शेतातील उष्णता काढून श्वसन व गुणवत्ता घसरणीचा वेग कमी करणे","द्राक्षांना गोठवून कडक करणे","मण्यांतील सर्व पाणी बाहेर काढणे","मण्यांचा आकार वाढवणे"],expert:"पूर्व-शीतकरणामुळे काढणीनंतरची उष्णता वेगाने कमी होते, देठ हिरवे राहतात व साठवण क्षमता वाढते.",trap:"उष्ण द्राक्ष पेट्या पूर्व-शीतकरण न करता थेट रीफर कंटेनरमध्ये भरल्यास आतील तापमान लवकर कमी होत नाही.",tip:"काढणीनंतर ४ ते ६ तासांच्या आत द्राक्ष पेट्या फोर्स्ड-एअर प्री-कूलरमध्ये न्या.",ans:0},
+    {id:"grp14",crop:"grape",tier:3,tag:"मनुका प्रक्रिया",
+      q:"द्राक्षापासून उच्च दर्जाचे हिरवे मनुके तयार करताना द्राक्षांमध्ये किमान किती Brix साखर असणे फायदेशीर ठरते?",opts:["२२ ते २४ Brix पेक्षा जास्त","१० ते १२ Brix","१४ ते १५ Brix","फक्त ८ Brix"],expert:"जास्त Brix असलेल्या द्राक्षांपासून मनुक्यांचा उतारा जास्त मिळतो आणि मनुके मऊ व गोड तयार होतात.",trap:"कमी Brix असलेल्या द्राक्षांचे मनुके केल्यास वजन घटून सुरकुतलेले मनुके तयार होतात.",tip:"मनुका निर्मितीसाठी द्राक्षे वेलीवर पूर्ण पक्व होऊ द्या व स्वच्छ रॅकवर सावलीत वाळवा.",ans:0},
+    {id:"grp15",crop:"grape",tier:3,tag:"द्राक्ष MRL",
+      q:"निर्यातक्षम द्राक्ष बागेत औषध फवारणीचे वेळापत्रक ठरवताना MRL चाचणी पास होण्यासाठी काय तपासणे बंधनकारक आहे?",opts:["प्रत्येक औषधाचा काढणीपूर्व प्रतीक्षा कालावधी व कमाल अवशेष मर्यादा","फक्त फवारणीची वेळ","फक्त औषधाचा रंग","फक्त बाटलीचा आकार"],expert:"PHI (काढणीपूर्व प्रतीक्षा) व MRL (कमाल अवशेष मर्यादा) दोन्ही पाळल्यासच निर्यातक्षम द्राक्ष MRL चाचणीत उत्तीर्ण होतात.",trap:"शेवटची फवारणी व काढणी यात पुरेसे अंतर न ठेवता औषध फवारणी करणे.",tip:"निर्यातीपूर्वी प्रत्येक तुकडीची NABL मान्यताप्राप्त प्रयोगशाळेत MRL तपासणी करून घ्या.",ans:0}
+  ];
+
+  const EXTRA=[
+    ["on01", "onion", 1, "कांदा लागवड", "खरीप हंगामात कांदा लागवडीसाठी योग्य वेळ?", "मे ते जून|नोव्हेंबर|फेब्रुवारी|ऑगस्ट", "मे-जूनमध्ये लागवड केल्यास सप्टेंबर-ऑक्टोबरमध्ये काढणी होते.|उशिरा लागवडीने पोटऱ्या वाढतात.|खरीपसाठी ४५ दिवसांची निरोगी रोपे वापरा.", 0],
+    ["on02", "onion", 1, "कांदा वाण", "खरीपसाठी सर्वाधिक लोकप्रिय लाल कांदा वाण?", "भीमा सुपर / न-५३|पुणा फौगाड|लाइट रेड|व्हाईट ग्लोब", "भीमा सुपर व न-५३ साठवण क्षमतेसाठी प्रसिद्ध.|रंगीत कांद्याची जागा पांढऱ्याने घेतल्यास भाव कमी.|खरीपसाठी रोगप्रतिकारक वाण निवडा.", 0],
+    ["on03", "onion", 1, "कांदा रोपण", "कांदा लागवडीसाठी योग्य रोप वय?", "४० ते ४५ दिवस|१५ ते २० दिवस|६० दिवस|९० दिवस", "४०-४५ दिवसांची ३-४ पानांची रोपे आदर्श.|जास्त वाढलेल्या रोपांनी कांदा लहान राहतो.|मुळे जंतुनाशकात बुडवून लावा.", 0],
+    ["on04", "onion", 1, "कांदा अंतर", "कांदा लागवडीत रोपांमधील अंतर?", "१० ते १५ सें.मी.|३० सें.मी.|५० सें.मी.|५ सें.मी.", "१०-१५ सें.मी. अंतराने कांद्याचा आकार चांगला वाढतो.|जवळ लागवडीने कांदे लहान राहतात.|ओळी १५ सें.मी., रोपे १० सें.मी. ठेवा.", 0],
+    ["on05", "onion", 1, "कांदा खत", "कांद्याच्या पोषणात सर्वाधिक महत्त्वाचे?", "N:P:K संतुलित मिश्रण|फक्त नत्र|फक्त युरिया|फक्त सेंद्रिय", "N:P:K संतुलित दिल्यास रंग, आकार व साठवण सुधारते.|फक्त नत्राने कांदा कमजोर.|१००:५०:५० किग्रॅ/हे + २० टन शेणखत.", 0],
+    ["on06", "onion", 2, "कांदा जांभळा डाग", "जांभळा डाग रोगाचे लक्षण?", "पानांवर जांभळे पाण्यासारखे डाग|मुळांवर गाठी|पाने पिवळी|कांदे फुटणे", "अल्टरनेरिया बुरशीमुळे पानांवर डाग पडतात.|रोगग्रस्त अवशेष शेतात सोडल्यास पुन्हा रोग.|बियाणे प्रक्रिया + बुरशीनाशक फवारणी.", 0],
+    ["on07", "onion", 2, "कांदा काढणी", "कांदा काढणीचे लक्षण?", "५०% पाने गळणे|१००% पाने हिरवी|फुलोरा येणे|कांदा तडकणे", "५०% पाने गळल्यावर काढणीने साठवण चांगली.|पूर्ण पाने वाळण्यापूर्वी काढणीने कांदा सडतो.|काढणीनंतर १०-१५ दिवस सावलीत वाळवा.", 0],
+    ["on08", "onion", 2, "कांदा साठवण", "कांदा साठवणीची आर्द्रता?", "६५ ते ७०%|९०%|३०%|५०%", "६५-७०% आर्द्रता व ०-५°C तापमानात ६-८ महिने टिकतो.|जास्त आर्द्रतेत सड व मुळ्या फुटणे.|वाळवून जाळीदार पिशवीत ठेवा.", 0],
+    ["on09", "onion", 2, "कांदा थ्रिप्स", "थ्रिप्स नुकसानाचे लक्षण?", "पानांवर चांदीचे पट्टे|मुळांवर गाठी|कांदे फुटणे|फक्त फुलांवर", "थ्रिप्स रस शोषल्याने पानांवर चांदीचे पट्टे.|फक्त पिवळे सापळे पुरेसे नाहीत.|निळे चिकट सापळे + शिफारस केलेले औषध.", 0],
+    ["on10", "onion", 2, "कांदा डाऊनी", "डाऊनीचे लक्षण?", "पानांवर पिवळे डाग व खाली जांभळी बुरशी|मुळांवर गाठी|फक्त पाने पिवळी|फुलांवर डाग", "खालच्या बाजूला जांभळी बुरशी हे लक्षण.|फक्त वरच्या बाजूला फवारणी पुरेशी नाही.|हवामान दमट असताना प्रतिबंधात्मक फवारणी.", 0],
+    ["on11", "onion", 3, "कांदा निर्यात", "कांदा निर्यातीसाठी गुणवत्ता?", "एकसमान आकार, घट्टपणा, रोगमुक्त|फक्त मोठा आकार|फक्त रंग|फक्त वजन", "एकसमान आकार, घट्ट, रोगमुक्त व सुकलेले आवरण आवश्यक.|अपुरे सुकलेले कांदे वाहतुकीत सडतात.|प्रतवारी करून निरोगी कांदेच पॅक करा.", 0],
+    ["on12", "onion", 3, "कांदा भाव", "e-NAM चा फायदा?", "अनेक मंडईंचे भाव एकत्र|फक्त रोख|फक्त सरकारी खरेदी|फक्त स्थानिक", "e-NAM वर अनेक मंडईंचे भाव पाहून सर्वोत्तम भाव मिळतो.|नोंदणी न केल्यास स्थानिक बाजारात कमी भाव.|नोंदणी करून प्रतवारी नोंदवा.", 0],
+    ["on13", "onion", 3, "कांदा पोटॅशियम", "साठवण क्षमतेसाठी महत्त्वाचे अन्नद्रव्य?", "पालाश (पोटॅशियम)|फक्त नत्र|फक्त कॅल्शियम|फक्त सल्फर", "पालाश साल घट्ट करते व साठवण वाढवते.|फक्त नत्राने कांदा मऊ.|५० किग्रॅ/हे पालाश शेवटच्या टप्प्यात.", 0],
+    ["on14", "onion", 3, "कांदा बियाणे", "बियाण्याची उगवण क्षमता?", "७०% पेक्षा जास्त|३०%|५०%|१०%", "७०%+ उगवण क्षमतेने एकसमान रोपे.|कमी उगवणीने शेतात पोकळ्या.|प्रमाणित बॅग व उगवण तपासा.", 0],
+    ["on15", "onion", 3, "कांदा पोटऱ्या", "पोटऱ्या येण्याचे कारण?", "कमी तापमान व अचानक उष्णता|जास्त पाणी|जास्त खत|कीड", "थंडीनंतर अचानक उष्णतेने पोटऱ्या येतात.|चुकीच्या वेळी लागवडीने पोटऱ्या वाढतात.|योग्य वेळी लागवड व योग्य वाण.", 0],
+    ["on16", "onion", 3, "कांदा साठवण नुकसान", "साठवणीत सर्वाधिक नुकसान?", "अपुरे सुकवणे व जास्त आर्द्रता|जास्त प्रकाश|जास्त खत|कमी तापमान", "अपुरे सुकवणे व आर्द्रतेने सड व बुरशी.|पूर्ण न सुकवता साठवणे चूक.|१५ दिवस सावलीत वाळवून नियंत्रित आर्द्रतेत ठेवा.", 0],
+    ["on17", "onion", 1, "कांदा पीक संरक्षण", "IPM म्हणजे?", "एकात्मिक कीड व्यवस्थापन|फक्त रासायनिक|फक्त सेंद्रिय|कोणतेही नाही", "IPM मध्ये जैविक, यांत्रिक, रासायनिक एकत्र.|फक्त रासायनिकाने प्रतिकारकता.|चिकट सापळे, फेरोमोन ट्रॅप व नियोजित औषधे.", 0],
+    ["pom01", "pomegranate", 1, "डाळिंब बहर", "अंबिया बहर कोणत्या महिन्यात?", "जानेवारी-फेब्रुवारी|जून-जुलै|सप्टेंबर|एप्रिल", "अंबिया बहर जानेवारी-फेब्रुवारी, फळे जून-जुलै.|बहर चुकल्यास उत्पादन कमी.|हवामानानुसार बहर निवडा.", 0],
+    ["pom02", "pomegranate", 1, "डाळिंब वाण", "सर्वाधिक लोकप्रिय वाण?", "भगवा|गणेश|मृदुला|सिंदुरी", "भगवा रंग, आकार, रोगप्रतिकारकतेसाठी प्रसिद्ध.|रोगप्रतिकारक न निवडल्यास तेल्या.|नवीन बागेसाठी भगवा/सुपर भगवा निवडा.", 0],
+    ["pom03", "pomegranate", 1, "डाळिंब कलम", "सर्वोत्तम कलम?", "हार्डवुड कटिंग कलम|बियाण्यापासून|हवाई कलम|मुळे", "हार्डवुड कलमाने शुद्धता व एकसमान वाढ.|बियाण्याने गुणवत्ता बदलते.|३० सें.मी. हार्डवुड कलम निवडा.", 0],
+    ["pom04", "pomegranate", 1, "डाळिंब पाणी", "सर्वोत्तम सिंचन?", "ठिबक सिंचन|पाटपाणी|फवारा|हाताने", "ठिबकने पाणी बचत व एकसमान ओलावा.|पाटपाण्याने बुरशी वाढते.|२-३ दिवसांत ठिबकद्वारे पाणी.", 0],
+    ["pom05", "pomegranate", 2, "डाळिंब तेल्या", "तेल्या रोगाचे लक्षण?", "फळांवर काळे तेलकट डाग व फुटणे|पाने पिवळी|मुळे कुजणे|फुले गळणे", "तेल्या जिवाणूजन्य रोग; फळांवर डाग व फुटणे.|रोगग्रस्त फांद्या न कापल्यास प्रसार.|फांद्या कापून जंतुनाशक फवारणी.", 0],
+    ["pom06", "pomegranate", 2, "डाळिंब फळ पोकळी", "फळे फुटण्याचे कारण?", "अनियमित सिंचन व Ca-B कमतरता|जास्त खत|जास्त सूर्यप्रकाश|थंड हवामान", "अनियमित पाणी व कॅल्शियम-बोरॉनची कमतरता.|फळ पक्वतेत अचानक पाणी.|नियमित ठिबक + Ca-B स्प्रे.", 0],
+    ["pom07", "pomegranate", 2, "डाळिंब कलमे", "प्रति हेक्टर कलमे (५×४ मी.)?", "५००|१००|२०००|५०", "५×४ मी. अंतराने ५०० रोपे/हे.|घनतेने रोग वाढतात.|योग्य अंतराने हवा खेळती ठेवा.", 0],
+    ["pom08", "pomegranate", 2, "डाळिंब खत", "वर्षाला खत किती वेळा?", "३ ते ४ वेळा|एकदा|दर महिन्याला|कधीच नाही", "बहरानुसार ३-४ विभागात खत.|एकाच वेळी जास्त खताने मुळे जळतात.|बहरापूर्वी, फुलोऱ्यात व फळधारणेत विभागून द्या.", 0],
+    ["pom09", "pomegranate", 2, "डाळिंब साठवण", "साठवणीचे तापमान?", "५ ते ७°C|२०°C|०°C पेक्षा कमी|३०°C", "५-७°C मध्ये डाळिंब २-३ महिने टिकते.|जास्त तापमानात सुरकुतते.|काढणीनंतर ५-७°C व ९०-९५% आर्द्रता.", 0],
+    ["pom10", "pomegranate", 2, "डाळिंब हानी", "फळ पोखरणारी अळी कोणती?", "Deudorix isocrates|थ्रिप्स|मावा|पांढरी माशी", "फळ पोखरणारी अळी फळात शिरून गर कुजवते.|वेळीच नियंत्रण न केल्यास मोठे नुकसान.|पिशवीत बांधणे + योग्य कीटकनाशक.", 0],
+    ["pom11", "pomegranate", 3, "डाळिंब हस्ता बहर", "हस्ता बहर कोणत्या महिन्यात?", "सप्टेंबर-ऑक्टोबर|जानेवारी|मार्च|जून", "हस्ता बहर सप्टेंबर-ऑक्टोबर, फळे फेब्रुवारी-मार्च.|बहर चुकल्यास कमी भाव.|बाजार पाहून बहर निवडा.", 0],
+    ["pom12", "pomegranate", 3, "डाळिंब ब्रिक्स", "किमान Brix?", "१५ ते १७|५|१०|३०", "१५-१७ Brix असलेल्या डाळिंबाची चव व भाव उत्तम.|कमी Brix आंबट व कमी भाव.|काढणीपूर्वी Brix तपासा.", 0],
+    ["pom13", "pomegranate", 3, "डाळिंब निर्यात", "निर्यातीसाठी आवश्यक?", "AnarNet व GAP|फक्त GST|फक्त FSSAI|कोणतेही नाही", "AnarNet APEDA ची ट्रेसिबिलिटी प्रणाली आवश्यक.|प्रमाणन नसल्यास परदेशात खेप नाकारली जाते.|AnarNet व GAP प्रमाणन पूर्ण करा.", 0],
+    ["pom14", "pomegranate", 3, "डाळिंब पाण्याचा ताण", "बहरात पाण्याचा ताण का?", "फुलोरा एकसमान व्हावा म्हणून|मुळे वाढवण्यासाठी|कीड मारण्यासाठी|रंग बदलण्यासाठी", "पाण्याचा ताण दिल्याने एकसमान फुलोरा.|जास्त ताणाने झाडे करपतात.|३०-४० दिवस ताण, नंतर नियमित सिंचन.", 0],
+    ["pom15", "pomegranate", 3, "डाळिंब मल्चिंग", "मल्चिंगचा फायदा?", "ओलावा टिकवणे व तण कमी|फळांचा रंग|कीड मारणे|उंची वाढवणे", "मल्चिंगने ओलावा टिकतो व तण कमी होते.|मल्चिंग न केल्यास पाणी जास्त लागते.|पालापाचोळा किंवा काळे प्लास्टिक मल्च.", 0],
+    ["pom16", "pomegranate", 3, "डाळिंब कीड", "मावा नियंत्रण?", "पिवळे सापळे + शिफारस केलेली औषधे|फक्त पाणी|फक्त खत|कोणतेही नाही", "मावा नियंत्रणासाठी पिवळे सापळे + नियोजित फवारणी.|फक्त सापळे पुरेसे नाहीत.|नियमित देखरेख + सापळे + फवारणी.", 0],
+    ["pom17", "pomegranate", 3, "डाळिंब काढणी", "काढणीचे लक्षण?", "रंग तांबूस-लाल व क्राउन सुकणे|फक्त मोठा आकार|फक्त पाने गळणे|फक्त फुले गळणे", "रंग बदलणे व क्राउन सुकणे हे पक्वता लक्षण.|अपक्व फळे आंबट.|सकाळी थंड वेळी काढणी.", 0],
+    ["ban01", "banana", 1, "केळी वाण", "महाराष्ट्रात सर्वाधिक लागवड?", "ग्रँड नाइन|मोझरी|बोन्था|मोरिस", "ग्रँड नाइन उत्पादन व निर्यातीसाठी सर्वाधिक.|रोगप्रतिकारक न निवडल्यास पनामा धोका.|TC ग्रँड नाइन रोपे निवडा.", 0],
+    ["ban02", "banana", 1, "केळी रोपे", "सर्वोत्तम रोपे?", "टिश्यू कल्चर रोपे|बियाण्यापासून|हवाई कलम|मुळे", "TC रोपे निरोगी व एकसमान उत्पादन.|रोगग्रस्त सकरने रोग पसरतो.|जंतुनाशकात बुडवून लावा.", 0],
+    ["ban03", "banana", 1, "केळी लागवड अंतर", "सामान्य अंतर?", "१.५ × १.५ मी.|३ × ३ मी.|५ × ५ मी.|०.५ मी.", "१.५×१.५ मी. वर १८०० रोपे/हे.|कमी अंतराने हवा नाही व रोग.|योग्य अंतराने हवा खेळती ठेवा.", 0],
+    ["ban04", "banana", 1, "केळी पाणी", "सर्वोत्तम सिंचन?", "ठिबक|पाटपाणी|फवारा|हाताने", "ठिबकने पाणी बचत व रोग कमी.|पाटपाण्याने तण वाढते.|ठिबक + मल्चिंग वापरा.", 0],
+    ["ban05", "banana", 2, "केळी पनामा", "पनामाचे लक्षण?", "पानांवर पिवळे पट्टे व सुकणे|फळे पिवळी|मुळे कुजणे|फुले गळणे", "पनामा विषाणूजन्य; पाने पिवळी व झाड सुकते.|रोगग्रस्त झाडे न काढल्यास प्रसार.|TC रोपे + रोगग्रस्त नष्ट करा.", 0],
+    ["ban06", "banana", 2, "केळी पाने", "कोवळी पाने सुकण्याचे कारण?", "पोटॅशियम कमतरता व जास्त पाने|जास्त पाणी|जास्त सूर्यप्रकाश|थंड हवामान", "पोटॅशियम कमतरता व जास्त पानांनी कोवळी पाने सुकतात.|जास्त पाने न काढल्यास उर्जा वाया.|नियमित छाटणी + पालाश.", 0],
+    ["ban07", "banana", 2, "केळी फळ", "घड तयार होण्याची अवधि?", "९ ते १२ महिने|२-३ महिने|६ महिने|२४ महिने", "TC रोपांत ९-१२ महिन्यांनी घड तयार.|उशिरा काढणीने फळे खराब.|योग्य पक्वतेवर काढणी करा.", 0],
+    ["ban08", "banana", 2, "केळी सिगाटोका", "सिगाटोका लक्षण?", "पानांवर पिवळे-तपकिरी ठिपके व कोमेजणे|फळे बदलणे|मुळे कुजणे|फुले गळणे", "सिगाटोका बुरशीजन्य; ठिपके व कोमेजणे.|रोगग्रस्त पाने न काढल्यास प्रसार.|पाने काढून बुरशीनाशक फवारा.", 0],
+    ["ban09", "banana", 2, "केळी बंची टॉप", "बंची टॉप कोणत्या कीटकाने पसरतो?", "मावा (Aphid)|थ्रिप्स|पांढरी माशी|अळी", "बंची टॉप माव्यामुळे पसरतो.|मावा नियंत्रण न केल्यास प्रसार.|मावा नियंत्रण + रोगग्रस्त नष्ट करा.", 0],
+    ["ban10", "banana", 2, "केळी खत", "सर्वाधिक आवश्यक अन्नद्रव्य?", "पोटॅशियम (पालाश)|फक्त नत्र|फक्त स्फुरद|फक्त सल्फर", "केळीत पोटॅशियमची गरज सर्वाधिक.|फक्त नत्राने फळे पातळ.|३००:१००:४०० किग्रॅ/हे विभागून द्या.", 0],
+    ["ban11", "banana", 3, "केळी निर्यात", "निर्यातीसाठी प्रमाणन?", "GAP व APEDA|फक्त GST|फक्त FSSAI|कोणतेही नाही", "निर्यातीसाठी GAP व APEDA नोंदणी आवश्यक.|प्रमाणन नसल्यास खेप नाकारली जाते.|GAP व APEDA नोंदणी पूर्ण करा.", 0],
+    ["ban12", "banana", 3, "केळी पॅकिंग", "योग्य पॅकिंग?", "कार्टन बॉक्समध्ये विभागीत घड|प्लास्टिक पिशवी|जाळीत मोकळे|जमिनीवर", "कार्टन बॉक्समध्ये विभागीत घड सुरक्षित राहतात.|प्लास्टिक पिशवीत हवा नाही व सडतात.|धुवा व कोरडी करा.", 0],
+    ["ban13", "banana", 3, "केळी साठवण", "योग्य तापमान?", "१३ ते १५°C|२५°C|०°C|३५°C", "१३-१५°C मध्ये २-३ आठवडे टिकते.|कमी तापमानात बाह्य आवरण काळे.|१३-१५°C व ८५-९०% आर्द्रता.", 0],
+    ["ban14", "banana", 3, "केळी काढणी", "योग्य पक्वता?", "हिरव्या-पिवळ्याकडे वळणे|पूर्ण पिवळी|पूर्ण हिरवी|फळे फुटणे", "हिरव्याकडून पिवळ्याकडे वळणे पक्वता.|पूर्ण पिवळी वाहतुकीत खराब.|७०-८०% पक्वतेवर काढणी.", 0],
+    ["ban15", "banana", 3, "केळी सकर", "सकर निवडीचे महत्त्व?", "योग्य सकराने उत्पादन सुधारते|फक्त फुले वाढतात|फक्त रंग बदलतो|महत्त्व नाही", "निरोगी सकराने पुढील पिढी उत्तम.|रोगग्रस्त सकराने बाग बाधित.|फ्लॅग लीफ स्टेज सकर निवडा.", 0],
+    ["ban16", "banana", 3, "केळी सहपीक", "योग्य सहपीक?", "कोबी, वांगी, मिरची|ऊस|मका|भात", "कमी उंचीची भाजी केळीच्या सावलीत चांगली.|जास्त उंचीचे पीक स्पर्धा.|पहिल्या ३-४ महिन्यांत सहपीक घ्या.", 0],
+    ["cot01", "cotton", 1, "कापूस लागवड", "सर्वोत्तम वेळ?", "जूनचा पहिला पंधरवडा|फेब्रुवारी|डिसेंबर|ऑक्टोबर", "पावसानंतर जूनच्या पहिल्या पंधरवड्यात उत्पादन चांगले.|उशिरा लागवडीने कीड व रोग.|पुरेसा पाऊस पडल्यावरच लागवड.", 0],
+    ["cot02", "cotton", 1, "कापूस वाण", "महाराष्ट्रात सर्वाधिक?", "BT कापूस हायब्रीड|देशी कापूस|लांब धागा|कोणतेही नाही", "BT कापूस महाराष्ट्रात सर्वाधिक.|BT मध्येही कीड नियंत्रण दुर्लक्ष.|प्रमाणित BT बियाणे निवडा.", 0],
+    ["cot03", "cotton", 1, "कापूस अंतर", "सामान्य अंतर?", "९० × ६० सें.मी.|१५ × १५|१५० × १५०|३० × ३०", "९०×६० सें.मी. वर योग्य वाढ व हवा.|कमी अंतराने रोग व कीड.|हवामान व वाणानुसार अंतर.", 0],
+    ["cot04", "cotton", 1, "कापूस खत", "सर्वाधिक आवश्यक अन्नद्रव्य?", "नत्र व पालाश|फक्त स्फुरद|फक्त कॅल्शियम|फक्त सल्फर", "कापसाला नत्र व पालाश सर्वाधिक.|फक्त नत्राने बोंडे कमी.|१२०:६०:६० किग्रॅ/हे विभागून.", 0],
+    ["cot05", "cotton", 2, "कापूस बोंड अळी", "गुलाबी बोंड अळी नियंत्रण?", "IPM + फेरोमोन ट्रॅप + औषध|फक्त कीटकनाशक|फक्त पाणी|कोणतेही नाही", "IPM + ट्रॅप + नियोजित औषध सर्वोत्तम.|फक्त रासायनिकाने प्रतिकारकता.|फेरोमोन ट्रॅप + जैविक/रासायनिक.", 0],
+    ["cot06", "cotton", 2, "कापूस पांढरी माशी", "पांढरी माशी नियंत्रण?", "पिवळे चिकट सापळे + औषध|फक्त पाणी|फक्त खत|कोणतेही नाही", "पिवळे सापळे + नियोजित कीटकनाशक.|फक्त एकच औषध वारंवार वापरू नका.|वेगवेगळ्या गटातील औषधे आलटून.", 0],
+    ["cot07", "cotton", 2, "कापूस सुकणे", "सुकण्याचे कारण?", "जास्त पाणी, रोग व कीड|फक्त उन्हाळा|फक्त खत कमी|कोणतेही नाही", "जास्त पाणी, रोग व कीड यामुळे सुकतो.|निचरा नसल्यास रोग वाढतात.|निचरा + योग्य सिंचन + कीड नियंत्रण.", 0],
+    ["cot08", "cotton", 2, "कापूस सिंचन", "सिंचन कसे?", "ठिबकने नियमित|भरपूर पाटपाणी|कधीच नाही|फक्त पावसावर", "ठिबकने नियमित ओलावा व उत्पादन वाढते.|जास्त पाटपाण्याने रोग.|ठिबक + मल्चिंग.", 0],
+    ["cot09", "cotton", 2, "कापूस खरपतवार", "पहिली निदणी किती दिवसांत?", "२० ते ३० दिवसांत|६० दिवसांत|९० दिवसांत|कधीच नाही", "२०-३० दिवसांत पहिली निदणीने खरपतवार नियंत्रण.|उशिरा निदणीने वाढ कमी.|नियोजित २-३ निदण्या.", 0],
+    ["cot10", "cotton", 2, "कापूस फुलझडी", "फुलझडी का होते?", "पोषण कमतरता व हवामान बदल|जास्त पाणी|जास्त खत|कोणतेही नाही", "पोषण कमतरता व हवामान बदलाने फुले गळतात.|पोषण कमतरता दूर न केल्यास उत्पादन कमी.|नियोजित खत + सूक्ष्म अन्नद्रव्ये.", 0],
+    ["cot11", "cotton", 3, "कापूस बोंड", "बोंडाचे वजन वाढवण्यासाठी?", "पालाश व सूक्ष्म अन्नद्रव्ये|फक्त नत्र|फक्त स्फुरद|कोणतेही नाही", "पालाश व सूक्ष्म अन्नद्रव्ये बोंडाचे वजन वाढवतात.|फक्त नत्राने बोंडे हलकी.|N:P:K + Zn, B, Mg योग्य प्रमाणात.", 0],
+    ["cot12", "cotton", 3, "कापूस काढणी", "योग्य वेळ?", "बोंडे पूर्ण उघडल्यावर कोरड्या हवामानात|पावसाळ्यात|फक्त सकाळी|कोणतेही नाही", "बोंडे उघडल्यावर कोरड्या हवामानात काढणीने स्वच्छ कापूस.|पावसाळ्यात ओला व खराब.|कोरड्या दिवशी काढणी करा.", 0],
+    ["cot13", "cotton", 3, "कापूस MRL", "MRL चाचणी का आवश्यक?", "निर्यात व सुरक्षित उत्पादनासाठी|फक्त स्थानिक विक्री|फक्त रंग|कारण नाही", "निर्यात व सुरक्षित उत्पादनासाठी MRL आवश्यक.|MRL न पाळल्यास खेप नाकारली जाते.|PHI पाळा व MRL मर्यादेत औषधे वापरा.", 0],
+    ["cot14", "cotton", 3, "कापूस BT", "BT तंत्रज्ञानाचा फायदा?", "बोंड अळी नियंत्रण|जास्त पाणी|जास्त खत|कोणतेही नाही", "BT कापूस बोंड अळी नियंत्रणासाठी प्रभावी.|BT मध्येही इतर कीड नियंत्रण दुर्लक्ष.|BT + IPM पद्धती वापरा.", 0],
+    ["cot15", "cotton", 3, "कापूस ग्रेडिंग", "ग्रेडिंग कोणत्या गुणांवर?", "रंग, धाग्याची लांबी, स्वच्छता|फक्त वजन|फक्त रंग|फक्त आकार", "रंग, धाग्याची लांबी व स्वच्छता यावर ग्रेडिंग.|ग्रेडिंग न करता विक्रीने कमी भाव.|प्रमाणित ग्रेडिंगनुसार विक्री करा.", 0],
+    ["cot16", "cotton", 3, "कापूस e-NAM", "e-NAM चा फायदा?", "अनेक मंडईंचे भाव एकत्र|फक्त रोख|फक्त सरकारी खरेदी|कोणतेही नाही", "e-NAM वर अनेक मंडईंचे भाव एकत्र पाहून सर्वोत्तम भाव.|नोंदणी न केल्यास कमी भाव.|नोंदणी करून प्रतवारी नोंदवा.", 0],
+    ["mz01", "maize", 1, "मका कीड", "मक्यावरील लष्करी अळी (Fall Armyworm) नियंत्रणासाठी सुरुवातीचा जैविक उपाय कोणता?", "फेरोमोन सापळे व निंबोळी अर्क / मेटारायझियम फवारणी|फक्त युरिया टाकणे|पाटपाणी बंद करणे|खोल नांगरट टाळणे", "एकरी ५ ते ८ फेरोमोन सापळे लावल्यास पतंग पकडले जातात व अळीचा प्रादुर्भाव वेळीच कळतो.|पोंग्यात अळी शिरल्यानंतर उशिरा फवारणी केल्यास नियंत्रण कठीण होते.|पेरणीपासून १५ दिवसांनी पोंग्यात निंबोळी अर्क किंवा जैविक बुरशीनाशक वापरा.", 0],
+    ["mz02", "maize", 2, "मका खत", "मका पिकात दाणे भरण्याच्या व कणीस वाढीच्या अवस्थेत कोणते अन्नद्रव्य सर्वाधिक महत्त्वाचे ठरते?", "नत्र व पालाशचे संतुलित प्रमाण|फक्त कॅल्शियम|फक्त लोह|फक्त गंधक", "नत्र पानांची हरितद्रव्ये टिकवते तर पालाश कणसात दाणे भरण्यास व वजन वाढवण्यास मदत करते.|फक्त नत्र दिल्यास झाड उंच वाढते पण कणीस पोकळ राहते.|गुडघ्याइतकी उंची व तुरा बाहेर पडताना नत्र-पालाशची विभागून मात्रा द्या.", 0],
+    ["soy01", "soybean", 1, "सोयाबीन बीजप्रक्रिया", "सोयाबीन पेरणीपूर्वी रायझोबियम व पीएसबी (PSB) जिवाणू संवर्धकाची बीजप्रक्रिया का करावी?", "हवेतील नत्र स्थिरीकरण व जमिनीतील स्फुरद उपलब्धता वाढवण्यासाठी|बियाण्याचा रंग बदलण्यासाठी|पाण्याची गरज दुप्पट करण्यासाठी|पेरणी उशिरा करण्यासाठी", "रायझोबियम मुळांवर गाठी तयार करून नत्र पुरवते, तर PSB अद्राव्य स्फुरद पिकाला उपलब्ध करून देते.|रासायनिक बुरशीनाशकानंतर लगेच जिवाणू संवर्धक चोळल्यास जिवाणू मरतात.|प्रथम बुरशीनाशक व सावलीत सुकवल्यानंतर पेरणीपूर्वी रायझोबियम-PSB चोळा.", 0],
+    ["soy02", "soybean", 2, "सोयाबीन तांबेरा", "सोयाबीनवरील तांबेरा (Rust) रोगाची प्रमुख ओळख काय आहे?", "पानांच्या खालच्या बाजूला तपकिरी-तांबूस पुळ्या व भुकटी|मुळांवर पांढरे डाग|शेंगा निळ्या होणे|खोडावर हिरवे ठिपके", "तांबेरा बुरशीमुळे पानांच्या खाली तपकिरी पुळ्या तयार होतात व पाने अकाली गळून उत्पादन घटते.|फुलोरा ते शेंगा भरण्याच्या अवस्थेत दुर्लक्ष केल्यास ४०-५०% नुकसान होऊ शकते.|रोगाची लक्षणे दिसताच शिफारस केलेल्या आंतरप्रवाही बुरशीनाशकाची फवारणी करा.", 0],
+    ["chl01", "chilli", 1, "मिरची चुरडा-मुरडा", "मिरचीवरील चुरडा-मुरडा (Leaf Curl) विषाणू रोगाचा प्रसार मुख्यतः कोणत्या किडींमार्फत होतो?", "पांढरी माशी व फुलकिडे (Thrips)|फक्त गांडुळे|फक्त मधमाशी|फक्त उंदीर", "फुलकिडे पाने वरच्या बाजूला वळवतात तर पांढरी माशी लिफ कर्ल विषाणूचा वेगाने प्रसार करते.|विषाणूजन्य रोगावर थेट औषध नसल्याने वाहक किडींकडे दुर्लक्ष करणे महागात पडते.|पिवळे व निळे चिकट सापळे लावून रोगग्रस्त झाडे उपटून नष्ट करा.", 0],
+    ["chl02", "chilli", 2, "मिरची फुलगळ", "मिरचीमध्ये फुलगळ व फळगळ रोखण्यासाठी कोणते व्यवस्थापन प्रभावी ठरते?", "संतुलित सिंचन, बोरॉन-कॅल्शियम व शिफारस केलेले संजीवक|फक्त युरियाचा अतिरिक्त डोस|पाणी पूर्ण बंद करणे|सावलीत लागवड करणे", "अति उष्णता, पाण्याचा ताण व सूक्ष्म अन्नद्रव्यांच्या कमतरतेमुळे फुले गळतात.|अतिरिक्त नत्र दिल्यास कायिक वाढ होते पण फुलगळ वाढते.|ठिबकद्वारे नियमित ओलावा राखा व फुलोऱ्यात सूक्ष्म अन्नद्रव्ये फवारा.", 0],
+    ["pap01", "papaya", 1, "पपई विषाणू", "पपईवरील रिंग स्पॉट (Papaya Ring Spot Virus) रोगाचा प्रसार कशामुळे होतो?", "मावा (Aphid) किडीमार्फत|फक्त जास्त उन्हामुळे|फक्त खतामुळे|फक्त पाण्यामुळे", "मावा कीड रोगग्रस्त झाडावरून निरोगी झाडावर हा विषाणू पसरवते; फळांवर वर्तुळाकार डाग दिसतात.|बागेभोवती सापळा पीक (जसे मका) न लावल्यास मावा सहज बागेत शिरतो.|बागेभोवती मक्याचे कुंपण लावा, मावा नियंत्रण करा व बाधित झाडे नष्ट करा.", 0],
+    ["pap02", "papaya", 2, "पपई निचरा", "पपई लागवडीसाठी जमिनीची निवड करताना कोणती काळजी घेणे अत्यावश्यक आहे?", "उत्तम पाण्याचा निचरा होणारी जमीन निवडणे|पाणी साचून राहणारी भारी चिकणमाती|क्षारयुक्त पाणथळ जमीन|खडकाळ उतार नसलेली जमीन", "पपईच्या मुळांशी २४ तास पाणी साचल्यास खोडकुज (Collar Rot) होऊन झाडे मरतात.|गादीवाफ्यावर (Raised Bed) लागवड न केल्यास पावसाळ्यात मोठे नुकसान होते.|गादीवाफ्यावर ठिबक सिंचनासह पपईची लागवड करा.", 0],
+    ["gen01", "all", 1, "मृदा आरोग्य", "मृदा आरोग्य पत्रिकेतील मुख्य घटक कोणते?", "सेंद्रिय कर्ब, N:P:K, सूक्ष्म अन्नद्रव्ये व pH|फक्त नत्र|फक्त रंग|फक्त वजन", "मृदा पत्रिकेत सेंद्रिय कर्ब, N:P:K, सूक्ष्म अन्नद्रव्ये व सामू (pH) तपासले जातात.|पत्रिका न वाचता खत वापरल्याने खर्च वाढतो व जमीन नापीक होते.|दर ३ वर्षांनी मृदा चाचणी करून त्यानुसार खत मात्रा द्या.", 0],
+    ["gen02", "all", 1, "ठिबक सिंचन", "ठिबक सिंचनाचा प्रमुख फायदा कोणता?", "पाण्याची ४०-५०% बचत व मुळाशी एकसमान ओलावा|जास्त पाणी वापर|जास्त तण वाढणे|खतांचा अपव्यय", "ठिबकने ४०-५०% पाणी बचत होते व फर्टिगेशनद्वारे खते थेट मुळांशी देता येतात.|फिल्टर व लॅटरल नियमित साफ न केल्यास ड्रीपर तुंबतात.|नियमित फिल्टर फ्लशिंग व ॲसिड ट्रीटमेंट करा.", 0],
+    ["gen03", "all", 1, "FPO / FPC", "शेतकरी उत्पादक कंपनीचा (FPO) मुख्य फायदा कोणता?", "एकत्रित खरेदी, प्रतवारी, प्रक्रिया व विक्रीतून जास्त नफा|फक्त सरकारी अनुदान|फक्त बियाणे वाटप|कोणतेही नाही", "FPO मुळे लहान शेतकरी एकत्र येऊन बाजारपेठेत वाटाघाटीची ताकद व जास्त दर मिळवतात.|सभासद सहभाग व पारदर्शक हिशोब नसल्यास FPO कमकुवत होते.|FPO मार्फत सामूहिक निविष्ठा खरेदी व थेट निर्यात साखळी उभारा.", 0],
+    ["gen04", "all", 1, "IPM", "IPM म्हणजे काय?", "एकात्मिक कीड व्यवस्थापन|फक्त रासायनिक फवारणी|फक्त सेंद्रिय खत|कोणतेही नाही", "IPM मध्ये मशागती, यांत्रिक, जैविक व शेवटचा पर्याय म्हणून रासायनिक उपाय एकत्र वापरतात.|फक्त रासायनिक औषधांच्या अतिवापराने किडींमध्ये प्रतिकारकता वाढते.|चिकट सापळे, फेरोमोन ट्रॅप, मित्रकीटक व निवडक औषधे वापरा.", 0],
+    ["gen05", "all", 1, "e-NAM", "e-NAM पोर्टलचा शेतकऱ्यांना काय फायदा होतो?", "अनेक बाजार समित्यांचे भाव पारदर्शकपणे पाहून विक्री|फक्त रोख व्यवहार|फक्त सरकारी खरेदी|फक्त स्थानिक विक्री", "e-NAM वर देशभरातील मंडईंचे दर पाहून ऑनलाइन बोलीद्वारे सर्वोत्तम भाव मिळतो.|मालाची प्रतवारी न करता विक्री केल्यास अपेक्षित दर मिळत नाही.|नोंदणी करून प्रतवारी व आर्द्रता तपासणीनंतर e-NAM वर विक्री करा.", 0],
+    ["gen06", "all", 2, "जैविक शेती", "प्रमाणित जैविक शेतीचा दीर्घकालीन फायदा कोणता?", "जमिनीचा सेंद्रिय कर्ब सुधारतो व प्रीमियम बाजारभाव मिळतो|फक्त सरकारी अनुदान|खर्च शून्य होतो|कोणतेही नाही", "जैविक शेतीने जमिनीतील उपयुक्त जिवाणू वाढतात व रसायनमुक्त मालाला जास्त दर मिळतो.|PGS किंवा NPOP प्रमाणन न घेतल्यास बाजारात जैविक म्हणून ओळख मिळत नाही.|जैविक प्रमाणन घ्या व शेतीची दैनंदिन नोंदवही ठेवा.", 0],
+    ["gen07", "all", 2, "पीक विमा", "पंतप्रधान पीक विमा योजनेचा मुख्य उद्देश कोणता?", "नैसर्गिक आपत्ती, कीड व रोगांमुळे झालेल्या नुकसानीचे आर्थिक संरक्षण|फक्त बियाणे मोफत देणे|फक्त कर्जमाफी|कोणतेही नाही", "अवकाळी पाऊस, गारपीट किंवा दुष्काळात शेतकऱ्यांना आर्थिक स्थैर्य देणे हा या योजनेचा उद्देश आहे.|नुकसान झाल्यानंतर ७२ तासांत पूर्वसूचना न दिल्यास दावा नाकारला जाऊ शकतो.|पेरणीपूर्वी विमा उतरवा व आपत्तीनंतर ७२ तासांत ॲप किंवा बँकेत तक्रार नोंदवा.", 0],
+    ["gen08", "all", 2, "सौर कृषी पंप", "सौर कृषी पंपाचा शेतकऱ्यांना सर्वात मोठा फायदा कोणता?", "दिवसा अखंड व मोफत वीजपुरवठा व इंधन खर्च बचत|फक्त रात्री सिंचन|डिझेल खर्च वाढणे|कोणतेही नाही", "सौर पंपामुळे दिवसा सिंचन शक्य होते, वीज बिलाची बचत होते व पर्यावरणपूरक शेती होते.|सौर पॅनेलवर धूळ साचल्यास वीज निर्मिती क्षमता २०-३०% घटते.|दर १५ दिवसांनी सौर पॅनेल स्वच्छ पाण्याने धुवा.", 0],
+    ["gen09", "all", 3, "GIS व ड्रोन शेती", "प्रिसिजन शेतीमध्ये ड्रोन आणि NDVI मॅपिंगचा मुख्य उपयोग काय आहे?", "पिकातील ताण, कीड-रोग व अन्नद्रव्य कमतरता अचूक ओळखून नेमकी फवारणी करणे|फक्त शेताचे फोटो काढणे|पाऊस पाडणे|कोणतेही नाही", "NDVI निर्देशांकामुळे पिकाचे आरोग्य कळते आणि ड्रोनने कमी पाण्यात अचूक फवारणी होते.|प्रशिक्षित पायलट व शिफारस केलेल्या द्रावणाशिवाय फवारणी केल्यास पानांवर करपा येऊ शकतो.|DGCA प्रमाणित ड्रोन ऑपरेटरकडून योग्य नोझल व मात्रेने फवारणी करा.", 0],
+    ["gen10", "all", 3, "शीतसाखळी व काढणीपश्चात", "फळे व भाजीपाल्याचे काढणीपश्चात नुकसान कमी करण्यासाठी सर्वात प्रभावी साखळी कोणती?", "प्रतवारी → पूर्वशीतकरण (Pre-cooling) → शीतगृह / रीफर वाहतूक|उन्हात साठवण → उघड्या ट्रकने वाहतूक|ओल्या पोत्यात भरणे → बंद खोलीत ठेवणे|कोणतेही नाही", "शेतातील उष्णता त्वरित काढून शीतसाखळीत ठेवल्यास फळांचे आयुष्य व निर्यात गुणवत्ता टिकते.|उष्ण माल थेट बंद गाडीत भरल्यास आर्द्रता व उष्णतेने माल लवकर सडतो.|काढणीनंतर सावलीत प्रतवारी करून तात्काळ प्री-कूलिंग करा.", 0]
+  ];
+
+  EXTRA.forEach(row=>{
+    const [id,crop,tier,tag,mq,mo,me,ans]=row;
+    const mrOpts=mo.split("|");
+    const mrExp=me.split("|");
+    BANK.push({
+      id,crop,tier,tag,
+      q:mq,opts:mrOpts,
+      expert:mrExp[0]||"",trap:mrExp[1]||"",tip:mrExp[2]||"",
+      ans
+    });
+  });
+
+  function shuffle(a){const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+  function randomizeQuestionOptions(q){
+    const order=shuffle([0,1,2,3]);
+    const newAns=order.indexOf(q.ans);
+    return{
+      ...q,
+      opts:order.map(i=>q.opts[i]),
+      ans:newAns
+    };
+  }
+  function pickLadder(crop){
+    const selectedCrop=crop||"all";
+    const t1=shuffle(BANK.filter(q=>q.tier===1));
+    const t2=shuffle(BANK.filter(q=>q.tier===2));
+    const t3=shuffle(BANK.filter(q=>q.tier===3));
+    const out=[],used=new Set();
+    function takeTier(pool,n){
+      const primary=selectedCrop==="all"?pool:pool.filter(q=>q.crop===selectedCrop);
+      const general=pool.filter(q=>q.crop==="all");
+      let c=0;
+      for(const q of primary){if(c>=n)break;if(!used.has(q.id)){out.push(q);used.add(q.id);c++}}
+      for(const q of general){if(c>=n)break;if(!used.has(q.id)){out.push(q);used.add(q.id);c++}}
+    }
+    takeTier(t1,5);takeTier(t2,5);takeTier(t3,5);
+    const generalAll=shuffle(BANK.filter(q=>q.crop==="all"));
+    let i=0;while(out.length<15&&i<generalAll.length){const q=generalAll[i++];if(!used.has(q.id)){out.push(q);used.add(q.id)}}
+    const anyRest=shuffle(BANK);
+    let j=0;while(out.length<15&&j<anyRest.length){const q=anyRest[j++];if(!used.has(q.id)){out.push(q);used.add(q.id)}}
+    return out.map(randomizeQuestionOptions);
+  }
+  return{CROPS,OCCUPATIONS,BANK,pickLadder,randomizeQuestionOptions,shuffle};
+})();
+
+(function(){
+  "use strict";
+  const {CROPS,OCCUPATIONS,BANK,pickLadder,randomizeQuestionOptions}=window.KBC_QUESTIONS;
+  const AUDIO=window.KBC_AUDIO;
+  const PRIZE_STEPS=[1000,2000,5000,10000,20000,40000,80000,160000,320000,640000,1250000,2500000,5000000,10000000,70000000];
+  const SAFE_LEVELS={5:1,10:1};
+  const state={
+    screen:"reg",
+    player:{name:"",mobile:"",village:"",occupation:"farmer",firm:"",crop:"all",gender:"male"},
+    level:0,
+    ladder:[],
+    currentPrize:0,
+    safePrize:0,
+    bestScore:parseInt(SAFE_STORE.get("kk_best","0"),10)||0,
+    lifelines:{fifty:true,poll:true,expert:true,flip:true},
+    timerHandle:null,
+    timeLeft:60,
+    pollData:null,
+    expertText:"",
+    lockBusy:false,
+    retryPending:false,
+    eliminated:[]
+  };
+  function $(id){return document.getElementById(id)}
+  function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+  function fmt(r){if(!r)return "₹0";if(r>=10000000)return "₹"+(r/10000000).toFixed(1).replace(/\.0$/,"")+" Cr";if(r>=100000)return "₹"+(r/100000).toFixed(1).replace(/\.0$/,"")+" L";if(r>=1000)return "₹"+(r/1000).toFixed(0)+"K";return "₹"+r}
+  function toast(msg){const t=$("toast");if(!t)return;t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2800)}
+  function vfx(cls){const f=$("vfx-flash");if(!f)return;f.className="vfx-flash "+cls;setTimeout(()=>{f.className="vfx-flash"},700)}
+
+  function initParticles(){
+    const c=$("bg-canvas");if(!c)return;const ctx=c.getContext("2d");
+    function resize(){c.width=innerWidth;c.height=innerHeight}
+    resize();addEventListener("resize",resize);
+    const pts=Array.from({length:48},()=>({
+      x:Math.random()*innerWidth,
+      y:Math.random()*innerHeight,
+      r:1.2+Math.random()*2.2,
+      vx:-0.25+Math.random()*0.5,
+      vy:-0.35+Math.random()*0.7,
+      col:["rgba(251,191,36,.35)","rgba(34,211,238,.32)","rgba(16,185,129,.28)"][Math.floor(Math.random()*3)]
+    }));
+    function loop(){
+      ctx.clearRect(0,0,c.width,c.height);
+      for(const p of pts){
+        p.x+=p.vx;p.y+=p.vy;
+        if(p.x<0)p.x=c.width;if(p.x>c.width)p.x=0;
+        if(p.y<0)p.y=c.height;if(p.y>c.height)p.y=0;
+        ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=p.col;ctx.fill();
+      }
+      requestAnimationFrame(loop);
+    }
+    loop();
+  }
+
+  function initEqualizer(){
+    const bars=document.querySelectorAll("#voice-eq .eq-bar");
+    function tick(){
+      const lvl=AUDIO.VOICE.getLevel();
+      bars.forEach((b,i)=>{
+        const h=lvl>0.02?Math.max(5,Math.min(20,5+lvl*16*(0.65+0.35*Math.sin(performance.now()*0.02+i*1.3)))):5;
+        b.style.height=h.toFixed(1)+"px";
+      });
+      requestAnimationFrame(tick);
+    }
+    tick();
+  }
+
+  function renderRegistration(){
+    stopTimer();AUDIO.clearFlow();
+    state.screen="reg";state.lockBusy=false;state.retryPending=false;
+    const s=$("kbc-stage");
+    s.innerHTML=`<div class="reg-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+        <span class="badge b-gold">🎙️ हॉटसीट नोंदणी (Hot-Seat Registration)</span>
+        <button type="button" class="btn" id="btn-prelude" style="padding:6px 12px;font-size:.78rem;">🔊 स्वागत परिचय ऐका</button>
+      </div>
+      <div class="reg-grid">
+        <div class="reg-field">
+          <label class="reg-label">स्पर्धकाचे पूर्ण नाव *</label>
+          <input class="input-ctrl" id="in-name" placeholder="उदा. राहुल पाटील" value="${esc(state.player.name)}" />
+        </div>
+        <div class="reg-field">
+          <label class="reg-label">मोबाईल क्रमांक (१० अंकी) *</label>
+          <input class="input-ctrl" id="in-mobile" type="tel" inputmode="numeric" maxlength="10" placeholder="98XXXXXXXX" value="${esc(state.player.mobile)}" />
+        </div>
+        <div class="reg-field">
+          <label class="reg-label">गाव / शहर / जिल्हा *</label>
+          <input class="input-ctrl" id="in-village" placeholder="उदा. निफाड, नाशिक" value="${esc(state.player.village)}" />
+        </div>
+        <div class="reg-field">
+          <label class="reg-label">कृषी व्यवसाय / भूमिका *</label>
+          <select class="input-ctrl" id="in-occ">
+            ${OCCUPATIONS.map(o=>`<option value="${o.id}" ${state.player.occupation===o.id?"selected":""}>${o.label}</option>`).join("")}
+          </select>
+        </div>
+        <div class="reg-field">
+          <label class="reg-label">फर्म / FPO / कंपनीचे नाव</label>
+          <input class="input-ctrl" id="in-firm" placeholder="ऐच्छिक (Optional)" value="${esc(state.player.firm)}" />
+        </div>
+        <div class="reg-field">
+          <label class="reg-label">लिंग / Gender</label>
+          <div class="gender-toggle">
+            <button type="button" class="gender-btn ${state.player.gender==="male"?"active-male":""}" data-gender="male">👨 पुरुष</button>
+            <button type="button" class="gender-btn ${state.player.gender==="female"?"active-female":""}" data-gender="female">👩 स्त्री</button>
+          </div>
+        </div>
+        <div class="reg-field full">
+          <label class="reg-label">🌱 आवडते पीक / विषय निवडा (Crop Selection)</label>
+          <select class="input-ctrl" id="in-crop">
+            ${CROPS.map(c=>`<option value="${c.id}" ${state.player.crop===c.id?"selected":""}>${c.label}</option>`).join("")}
+          </select>
+        </div>
+        <div class="reg-field full"><div class="form-err" id="reg-err"></div></div>
+        <div class="reg-field full" style="margin-top:2px;">
+          <button type="button" class="btn btn-gold" id="btn-start" style="width:100%;font-size:1rem;padding:13px 18px;">🎯 हॉटसीटवर बसा — खेळ सुरू करा</button>
+        </div>
+      </div>
+    </div>`;
+    s.querySelectorAll(".gender-btn").forEach(b=>{
+      b.onclick=()=>{
+        state.player.gender=b.dataset.gender;
+        s.querySelectorAll(".gender-btn").forEach(x=>x.classList.remove("active-male","active-female"));
+        b.classList.add(b.dataset.gender==="male"?"active-male":"active-female");
+      };
+    });
+    $("btn-prelude").onclick=()=>{AUDIO.playOpeningPrelude()};
+    $("btn-start").onclick=startGame;
+    window.__kbcStart=startGame;
+    window.__kbcPrelude=()=>{AUDIO.playOpeningPrelude()};
+  }
+
+  function startGame(ev){if(ev&&ev.preventDefault)ev.preventDefault();
+    const name=(($("in-name")||{}).value||"").trim();
+    const mobile=(($("in-mobile")||{}).value||"").replace(/\D/g,"");
+    const village=(($("in-village")||{}).value||"").trim();
+    const occupation=($("in-occ")||{}).value||"farmer";
+    const firm=(($("in-firm")||{}).value||"").trim();
+    const crop=($("in-crop")||{}).value||"all";
+    const err=$("reg-err");
+
+    if(name.length<2){
+      const msg="कृपया स्पर्धकाचे पूर्ण नाव भरा.";
+      if(err)err.textContent=msg;toast(msg);return;
+    }
+    const cleanMob=mobile.length===12&&mobile.startsWith("91")?mobile.slice(2):mobile;
+    if(!/^[6-9]\d{9}$/.test(cleanMob)){
+      const msg="कृपया वैध १० अंकी मोबाईल क्रमांक भरा.";
+      if(err)err.textContent=msg;toast(msg);return;
+    }
+    if(village.length<2){
+      const msg="कृपया गाव किंवा शहराचे नाव भरा.";
+      if(err)err.textContent=msg;toast(msg);return;
+    }
+
+    state.player={name,mobile:cleanMob,village,occupation,firm,crop,gender:state.player.gender||"male"};
+    state.level=0;
+    state.ladder=pickLadder(state.player.crop);
+    state.currentPrize=0;
+    state.safePrize=0;
+    state.lifelines={fifty:true,poll:true,expert:true,flip:true};
+    state.eliminated=[];
+    state.retryPending=false;
+    state.lockBusy=false;
+    renderLadder();
+    askQuestion();
+    const stEl=$("kbc-stage");if(stEl&&stEl.scrollIntoView)stEl.scrollIntoView({behavior:"smooth",block:"start"});
+  }
+
+  function renderLadder(){
+    const list=$("ladder-list");
+    list.innerHTML=PRIZE_STEPS.map((p,i)=>{
+      const lvl=i+1;
+      const cls=lvl<=state.level?"passed":(lvl===state.level+1?"current":(SAFE_LEVELS[lvl]?"safe":""));
+      return `<div class="ladder-step ${cls}"><span>${lvl}${SAFE_LEVELS[lvl]?" ★":""}</span><span>${fmt(p)}</span></div>`;
+    }).join("");
+    $("ladder-safe-tag").textContent="Safe: "+fmt(state.safePrize);
+  }
+
+  function askQuestion(){
+    if(state.level>=15){finishWin();return}
+    state.screen="play";
+    state.retryPending=false;
+    state.lockBusy=false;
+    state.eliminated=[];
+    state.pollData=null;
+    state.expertText="";
+    state.timeLeft=60;
+    renderQuestion();
+    const q=state.ladder[state.level];
+    const cropLabel=(CROPS.find(c=>c.id===state.player.crop)||CROPS[0]).label;
+    AUDIO.playQuestionSequence({
+      lvl:state.level+1,
+      player:state.player,
+      cropLabel,
+      questionObj:q,
+      isFirstQuestion:state.level===0,
+      onReadyForTimer:()=>{startTimer()}
+    });
+    if(state.level+1<state.ladder.length){
+      AUDIO.prefetchQuestion(state.ladder[state.level+1],state.level+2,state.player);
+    }
+    if(state.level+2<state.ladder.length){
+      setTimeout(()=>{if(state.screen==="play"&&state.level+2<state.ladder.length)AUDIO.prefetchQuestion(state.ladder[state.level+2],state.level+3,state.player)},900);
+    }
+  }
+
+  function renderQuestion(){
+    const q=state.ladder[state.level];
+    const prizeLabel=fmt(PRIZE_STEPS[state.level]);
+    const cropObj=CROPS.find(c=>c.id===q.crop)||CROPS[0];
+    const s=$("kbc-stage");
+    s.innerHTML=`
+      <div class="kbc-top-strip">
+        <div class="lifeline-bar">
+          <button type="button" class="lifeline-btn ${state.lifelines.fifty?"":"used"}" id="ll-fifty" ${state.lifelines.fifty?"":"disabled"}>50:50</button>
+          <button type="button" class="lifeline-btn ${state.lifelines.poll?"":"used"}" id="ll-poll" ${state.lifelines.poll?"":"disabled"}>📊 Poll</button>
+          <button type="button" class="lifeline-btn ${state.lifelines.expert?"":"used"}" id="ll-expert" ${state.lifelines.expert?"":"disabled"}>🎓 Expert</button>
+          <button type="button" class="lifeline-btn ${state.lifelines.flip?"":"used"}" id="ll-flip" ${state.lifelines.flip?"":"disabled"}>🔀 Flip</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="icon-pill" id="btn-repeat-q" title="प्रश्न पुन्हा ऐका" style="font-size:.76rem;">🔊 पुन्हा ऐका</button>
+          <button type="button" class="icon-pill" id="btn-quit" title="खेळ थांबवा" style="font-size:.76rem;border-color:rgba(244,63,94,.45);color:var(--rose);">🏳️ Quit</button>
+          <span class="badge b-gold">प्रश्न ${state.level+1}/15</span>
+          <span class="badge b-cyan">${prizeLabel}</span>
+          <div class="timer-ring">
+            <svg width="52" height="52"><circle cx="26" cy="26" r="22" stroke="rgba(148,163,184,.2)" stroke-width="4" fill="none"/><circle cx="26" cy="26" r="22" stroke="var(--gold)" stroke-width="4" fill="none" stroke-dasharray="138" stroke-dashoffset="0" id="timer-arc"/></svg>
+            <span class="timer-num" id="timer-num">${state.timeLeft}</span>
+          </div>
+        </div>
+      </div>
+      <div class="kbc-q-box">
+        <div class="kbc-q-meta">
+          <span class="badge b-emerald">🌱 ${cropObj.label}</span>
+          <span class="badge b-violet">${q.tag}</span>
+          <span class="badge ${q.tier===1?"b-emerald":q.tier===2?"b-gold":"b-rose"}">Tier ${q.tier}</span>
+        </div>
+        <div class="kbc-q-text">${q.q}</div>
+      </div>
+      <div class="kbc-opts">
+        ${q.opts.map((o,i)=>`<button type="button" class="kbc-opt" data-idx="${i}"><span class="opt-letter">${"ABCD"[i]}</span><span>${o}</span></button>`).join("")}
+      </div>`;
+    s.querySelectorAll(".kbc-opt").forEach(b=>{b.onclick=()=>onOption(parseInt(b.dataset.idx,10))});
+    $("ll-fifty").onclick=()=>useLifeline("fifty");
+    $("ll-poll").onclick=()=>useLifeline("poll");
+    $("ll-expert").onclick=()=>useLifeline("expert");
+    $("ll-flip").onclick=()=>useLifeline("flip");
+    $("btn-repeat-q").onclick=()=>{
+      AUDIO.VOICE.speak(AUDIO.SCRIPTS.questionWithOptions(q),{queue:false});
+    };
+    $("btn-quit").onclick=quitGame;
+  }
+
+  function startTimer(){
+    stopTimer();
+    updateTimerUI();
+    state.timerHandle=setInterval(()=>{
+      state.timeLeft--;
+      updateTimerUI();
+      if(state.timeLeft<=10&&state.timeLeft>0)AUDIO.SFX.tick(true);
+      else if(state.timeLeft<=30&&state.timeLeft%5===0)AUDIO.SFX.tick(false);
+      if(state.timeLeft===20)AUDIO.playUrgent("20");
+      if(state.timeLeft===10)AUDIO.playUrgent("10");
+      if(state.timeLeft<=0){stopTimer();onTimeout()}
+    },1000);
+  }
+  function stopTimer(){if(state.timerHandle){clearInterval(state.timerHandle);state.timerHandle=null}}
+  function updateTimerUI(){
+    const n=$("timer-num"),arc=$("timer-arc");
+    if(n){n.textContent=Math.max(0,state.timeLeft);n.classList.toggle("danger",state.timeLeft<=10)}
+    if(arc){const p=Math.max(0,state.timeLeft)/60;arc.setAttribute("stroke-dashoffset",String(138*(1-p)))}
+  }
+  function onTimeout(){handleWrong(null,"timeout")}
+
+  function useLifeline(type){
+    if(state.lockBusy||state.retryPending)return;
+    if(!state.lifelines[type])return;
+    state.lifelines[type]=false;
+    vfx("burst-lifeline");
+    const q=state.ladder[state.level];
+    if(type==="flip"){
+      const used=new Set(state.ladder.map(x=>x.id));
+      const sameCropTier=BANK.filter(x=>x.tier===q.tier&&x.crop===state.player.crop&&!used.has(x.id));
+      const genTier=BANK.filter(x=>x.tier===q.tier&&x.crop==="all"&&!used.has(x.id));
+      const anyUnused=BANK.filter(x=>!used.has(x.id));
+      const alt=sameCropTier.length?sameCropTier:(genTier.length?genTier:anyUnused);
+      renderLifelinesDisabled();
+      if(alt.length){
+        state.lockBusy=true;
+        stopTimer();
+        toast("नवीन प्रश्न येत आहे...");
+        state.ladder[state.level]=randomizeQuestionOptions(alt[Math.floor(Math.random()*alt.length)]);
+        AUDIO.playLifeline({type:"flip",extraText:"",player:state.player}).then(()=>{
+          if(state.screen==="play"){renderLadder();askQuestion()}
+        });
+      }else{
+        toast("सर्व प्रश्न वापरले गेले आहेत");
+      }
+      return;
+    }
+    AUDIO.playLifeline({
+      type:type==="fifty"?"5050":type==="poll"?"poll":"expert",
+      extraText:q.expert,
+      player:state.player
+    });
+    if(type==="fifty"){
+      const wrong=[0,1,2,3].filter(i=>i!==q.ans);
+      const keep=wrong[Math.floor(Math.random()*wrong.length)];
+      state.eliminated=[0,1,2,3].filter(i=>i!==q.ans&&i!==keep);
+      state.eliminated.forEach(i=>{
+        const el=document.querySelector(`.kbc-opt[data-idx="${i}"]`);
+        if(el){el.classList.add("eliminated");el.disabled=true}
+      });
+      toast("दोन चुकीचे पर्याय काढले!");
+    }else if(type==="poll"){
+      const votes=[0,0,0,0];let total=100;
+      votes[q.ans]=46+Math.floor(Math.random()*24);total-=votes[q.ans];
+      const others=[0,1,2,3].filter(i=>i!==q.ans&&!state.eliminated.includes(i));
+      others.forEach((idx,ix)=>{
+        if(ix===others.length-1){votes[idx]=total;total=0}
+        else{const v=Math.floor(Math.random()*(total+1));votes[idx]=v;total-=v}
+      });
+      state.pollData=votes;
+      const old=$("kbc-stage").querySelector(".poll-box");if(old)old.remove();
+      $("kbc-stage").insertAdjacentHTML("beforeend",`<div class="poll-box"><div style="font-weight:900;color:var(--violet);">📊 Audience Poll</div><div class="poll-bars">${votes.map((v,i)=>`<div class="poll-col"><div class="poll-bar" style="height:${Math.max(4,v)}%"></div><span style="font-size:.72rem;">${"ABCD"[i]}: ${v}%</span></div>`).join("")}</div></div>`);
+    }else if(type==="expert"){
+      state.expertText=q.expert;
+      const old=$("kbc-stage").querySelector(".intel-panel");if(old)old.remove();
+      $("kbc-stage").insertAdjacentHTML("beforeend",`<div class="intel-panel"><div style="font-weight:900;color:var(--gold);">🎓 कृषी तज्ञ सल्ला</div><div style="margin-top:6px;font-size:.9rem;">${q.expert}</div><div class="intel-grid"><div class="callout c-trap"><div class="callout-title">⚠️ सावधान</div>${q.trap}</div><div class="callout c-tip"><div class="callout-title">✅ टीप</div>${q.tip}</div></div></div>`);
+    }
+    renderLifelinesDisabled();
+  }
+
+  function renderLifelinesDisabled(){
+    ["fifty","poll","expert","flip"].forEach(k=>{
+      const b=$("ll-"+k);if(!b)return;
+      if(!state.lifelines[k]){b.classList.add("used");b.disabled=true}
+    });
+  }
+
+  function onOption(idx){
+    if(state.lockBusy||state.retryPending)return;
+    const q=state.ladder[state.level];
+    const el=document.querySelector(`.kbc-opt[data-idx="${idx}"]`);
+    if(el&&el.classList.contains("eliminated"))return;
+    state.lockBusy=true;
+    stopTimer();
+    document.querySelectorAll(".kbc-opt").forEach(b=>b.disabled=true);
+    if(el)el.classList.add("locked");
+    const letter="ABCD"[idx];
+    AUDIO.playLockSequence({
+      letter,
+      player:state.player,
+      onReveal:()=>{
+        if(el)el.classList.remove("locked");
+        if(idx===q.ans)handleCorrect(idx);
+        else handleWrong(idx,"wrong");
+      }
+    });
+  }
+
+  function handleCorrect(idx){
+    const q=state.ladder[state.level];
+    const el=document.querySelector(`.kbc-opt[data-idx="${idx}"]`);
+    if(el)el.classList.add("correct");
+    vfx("burst-correct");
+    const prizeVal=PRIZE_STEPS[state.level];
+    state.currentPrize=prizeVal;
+    if(SAFE_LEVELS[state.level+1])state.safePrize=prizeVal;
+    state.level++;
+    renderLadder();
+    const isSafe=!!SAFE_LEVELS[state.level];
+    const isGrand=state.level>=15;
+    AUDIO.playResultSequence({
+      isCorrect:true,
+      isTimeout:false,
+      lvl:state.level,
+      isSafe,
+      isGrandWin:isGrand,
+      correctLetter:"ABCD"[q.ans],
+      correctOpt:q.opts[q.ans],
+      expertTip:q.expert,
+      player:state.player
+    }).then(()=>{
+      state.lockBusy=false;
+      if(isGrand)finishWin();
+      else askQuestion();
+    });
+  }
+
+  function handleWrong(idx,reason){
+    const q=state.ladder[state.level];
+    if(idx!==null){const el=document.querySelector(`.kbc-opt[data-idx="${idx}"]`);if(el)el.classList.add("wrong")}
+    const cEl=document.querySelector(`.kbc-opt[data-idx="${q.ans}"]`);if(cEl)cEl.classList.add("correct");
+    vfx("burst-wrong");
+    state.retryPending=true;
+    AUDIO.playResultSequence({
+      isCorrect:false,
+      isTimeout:reason==="timeout",
+      lvl:state.level+1,
+      isSafe:false,
+      isGrandWin:false,
+      correctLetter:"ABCD"[q.ans],
+      correctOpt:q.opts[q.ans],
+      expertTip:q.expert,
+      player:state.player
+    }).then(()=>{
+      setTimeout(()=>{
+        if(state.screen!=="play")return;
+        state.lockBusy=false;
+        state.retryPending=false;
+        state.eliminated=[];
+        document.querySelectorAll(".kbc-opt").forEach(b=>{
+          b.classList.remove("wrong","correct","locked","eliminated");
+          b.disabled=false;
+        });
+        const banner=document.createElement("div");banner.className="lock-banner";
+        banner.textContent="🔄 पुन्हा प्रयत्न करा — संगणक महोदय नवीन संधी देत आहेत!";
+        const stage=$("kbc-stage");const old=stage.querySelector(".lock-banner");if(old)old.remove();
+        stage.appendChild(banner);setTimeout(()=>banner.remove(),2800);
+        state.timeLeft=60;
+        startTimer();
+      },900);
+    });
+  }
+
+  function quitGame(){
+    stopTimer();
+    state.screen="quit";state.lockBusy=false;state.retryPending=false;
+    const finalScore=state.currentPrize;
+    AUDIO.playQuit(state.level,state.player);
+    updateBestAndRecord(finalScore,finalScore>0?"QUIT":"EXIT");
+    renderSummaryScreen(false,finalScore);
+  }
+
+  function finishWin(){
+    stopTimer();state.screen="win";
+    const finalScore=state.currentPrize;
+    updateBestAndRecord(finalScore,"WIN");
+    renderSummaryScreen(true,finalScore);
+    confetti();
+  }
+
+  function updateBestAndRecord(score,result){
+    if(score>state.bestScore){
+      state.bestScore=score;
+      SAFE_STORE.set("kk_best",String(state.bestScore));
+      $("hud-best").textContent="🏆 Best: "+fmt(state.bestScore);
+    }
+    saveRecord({
+      name:state.player.name,
+      mobile:state.player.mobile,
+      village:state.player.village,
+      occupation:state.player.occupation,
+      firm:state.player.firm,
+      crop:state.player.crop,
+      gender:state.player.gender,
+      score,
+      result,
+      date:new Date().toISOString()
+    });
+  }
+
+  function renderSummaryScreen(isWin,score){
+    const cropObj=CROPS.find(c=>c.id===state.player.crop)||CROPS[0];
+    const s=$("kbc-stage");
+    s.innerHTML=`<div class="kbc-q-box" style="padding:28px 22px;">
+      <div style="font-size:1.9rem;font-weight:900;color:var(--gold);">${isWin?"🎉 अद्भुत! अभिनंदन! 🎉":"👏 शानदार खेळ!"}</div>
+      <div style="margin-top:10px;font-size:1.12rem;font-weight:800;">${esc(state.player.name)} (${esc(state.player.village)})</div>
+      <div style="margin-top:8px;font-size:1.25rem;color:var(--cyan);font-weight:900;">${isWin?"₹7 CRORE • कृषी रत्न":"जिंकलेली रक्कम: "+fmt(score)}</div>
+      <div style="margin-top:6px;font-size:.86rem;color:var(--text-soft);">🌱 ${cropObj.label} • सोडवलेले प्रश्न: ${state.level}/15</div>
+      <div style="margin-top:20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <button type="button" class="btn btn-cyan" id="btn-print-cert">🖨️ प्रमाणपत्र प्रिंट करा</button>
+        <button type="button" class="btn btn-gold" id="btn-play-again">🔄 पुन्हा खेळा / नवीन स्पर्धक</button>
+      </div>
+    </div>`;
+    $("btn-print-cert").onclick=()=>{
+      const cert=$("print-cert");
+      const today=new Date().toLocaleDateString("en-IN");
+      cert.innerHTML=`<div style="font-size:14px;color:#92400e;font-weight:bold;">KRISHITHON® • INDIA'S PREMIER AGRICULTURE EXPO</div>
+        <h1 style="margin:12px 0;color:#14532d;">कोण बनेल प्रगतशील शेतकरी?</h1>
+        <p style="font-size:16px;">हे प्रमाणपत्र सन्मानपूर्वक प्रदान करण्यात येते की</p>
+        <h2 style="margin:10px 0;font-size:26px;color:#b45309;">${esc(state.player.name)}</h2>
+        <p style="font-size:15px;">गाव: <b>${esc(state.player.village)}</b> ${state.player.firm?"| फर्म: <b>"+esc(state.player.firm)+"</b>":""}</p>
+        <p style="margin:14px 0;font-size:16px;">यांनी <b>${esc(cropObj.label)}</b> विषयातील कृषी ज्ञान स्पर्धेत <b>${state.level}/15</b> प्रश्न यशस्वीपणे सोडवून <b>${fmt(score)}</b> टप्पा गाठला.</p>
+        <div style="margin-top:28px;display:flex;justify-content:space-between;font-size:13px;"><span>दिनांक: ${today}</span><span>Krishithon Knowledge Arena • Nashik</span></div>`;
+      window.print();
+    };
+    $("btn-play-again").onclick=renderRegistration;
+  }
+
+  function loadRecords(){try{const v=SAFE_STORE.get("kk_records","[]");return JSON.parse(v)||[]}catch(e){return[]}}
+  function saveRecord(rec){const r=loadRecords();r.unshift(rec);SAFE_STORE.set("kk_records",JSON.stringify(r.slice(0,500)));$("rec-count-badge").textContent=String(r.length)}
+  function openRecords(){
+    const body=$("records-body");const bar=$("records-action-bar");
+    if(SAFE_STORE.get("kk_locked","0")==="1"&&!bar.dataset.auth){
+      body.innerHTML=`<div class="auth-gate"><div style="font-weight:900;color:var(--gold);">🔒 Protected Registry</div><input class="input-ctrl" id="rec-pw" type="password" placeholder="Password" style="margin-top:10px;" /><div class="form-err" id="rec-err"></div><button type="button" class="btn btn-gold" id="rec-unlock" style="margin-top:8px;">🔓 Unlock</button></div>`;
+      $("rec-unlock").onclick=()=>{const pw=($("rec-pw")||{}).value||"";if(pw==="krishithon"){bar.dataset.auth="1";openRecords()}else $("rec-err").textContent="चुकीचा पासवर्ड"};
+      return;
+    }
+    bar.style.display="flex";
+    const r=loadRecords();
+    const total=r.length,best=r.reduce((m,x)=>Math.max(m,x.score||0),0),wins=r.filter(x=>x.result==="WIN").length;
+    body.innerHTML=`<div class="rec-stats"><div class="rec-stat-box"><div class="rec-stat-lbl">Total</div><div class="rec-stat-val">${total}</div></div><div class="rec-stat-box"><div class="rec-stat-lbl">Best</div><div class="rec-stat-val">${fmt(best)}</div></div><div class="rec-stat-box"><div class="rec-stat-lbl">Wins</div><div class="rec-stat-val">${wins}</div></div></div><div class="rec-table-wrap"><table class="rec-table"><thead><tr><th>Date</th><th>Name</th><th>Mobile</th><th>Village</th><th>Occupation</th><th>Crop</th><th>Score</th><th>Result</th></tr></thead><tbody>${r.map(x=>`<tr><td>${esc((x.date||"").slice(0,10))}</td><td>${esc(x.name)}</td><td>${esc(x.mobile)}</td><td>${esc(x.village)}</td><td>${esc((OCCUPATIONS.find(o=>o.id===x.occupation)||{label:x.occupation}).label||x.occupation)}</td><td>${esc((CROPS.find(c=>c.id===x.crop)||{label:x.crop}).label||x.crop)}</td><td>${fmt(x.score)}</td><td>${esc(x.result)}</td></tr>`).join("")}</tbody></table></div>`;
+  }
+  $("btn-home").onclick=()=>{
+    if(state.screen==="play"){
+      const ok=confirm("सध्याचा खेळ सोडून मुख्य नोंदणी स्क्रीनवर जायचे का?");
+      if(!ok)return;
+    }
+    renderRegistration();
+  };
+
+  function renderVoiceModal(){
+    const d=AUDIO.VOICE.getDiagnostics();
+    const sub=$("voice-status-sub");
+    if(sub){
+      sub.textContent=d.lastTtsError
+        ?`त्रुटी: ${d.lastTtsError}`
+        :d.usingProxy
+        ?"सक्रिय: Netlify Studio Baritone Proxy (Algenib — शुद्ध मराठी)"
+        :d.hasStudioKey
+        ?"सक्रिय: Gemini Studio Baritone (Algenib — शुद्ध मराठी)"
+        :(d.pick.isDeva
+            ?"सक्रिय: ऑफलाइन बॅरिटोन "+((d.pick.voice&&d.pick.voice.name)||d.pick.lang)
+            :"स्टुडिओ मराठी आवाज तयार (इंग्रजी फॉलबॅक बंद)");
+    }
+    const keyIn=$("in-tts-key");
+    if(keyIn&&!keyIn.value&&d.keyStored)keyIn.value=SAFE_STORE.get("kk_tts_key","");
+    const info=$("browser-voice-info");
+    const mrCount=d.voices.filter(v=>/^mr/i.test(v.lang||"")||/marathi/i.test(v.name||"")).length;
+    if(info){
+      if(mrCount){
+        info.innerHTML=`या डिव्हाइसवर <b>${mrCount} मराठी</b> आवाज उपलब्ध आहेत. खालील यादीतून पुरुष मराठी आवाज निवडा किंवा Auto ठेवा.`;
+      }else{
+        info.innerHTML=`<span style="color:var(--gold);">या डिव्हाइसवर ऑफलाइन मराठी आवाज इन्स्टॉल नाही.</span> इंग्रजी आवाज टाळण्यासाठी फक्त Netlify / Gemini Studio मराठी बॅरिटोन आवाज (Algenib) वापरला जाईल.`;
+      }
+    }
+    const sel=$("sel-device-voice");
+    if(sel){
+      const mrList=d.voices.filter(v=>/^(mr|hi)/i.test(v.lang||"")||/(marathi|hindi)/i.test(v.name||""));
+      sel.innerHTML='<option value="">Auto (सर्वोत्तम मराठी पुरुष आवाज)</option>'+
+        mrList.map(v=>`<option value="${esc(v.voiceURI)}" ${d.forcedVoiceURI===v.voiceURI?"selected":""}>${esc(v.name)} (${esc(v.lang)})</option>`).join("");
+    }
+  }
+  $("btn-voice-cfg").onclick=()=>{$("voice-modal").classList.add("open");AUDIO.VOICE.loadVoices();renderVoiceModal()};
+  $("btn-close-voice").onclick=()=>$("voice-modal").classList.remove("open");
+  $("btn-save-tts-key").onclick=()=>{
+    const k=(($("in-tts-key")||{}).value||"").trim();
+    if(!k){toast("कृपया वैध Gemini API Key पेस्ट करा");return}
+    AUDIO.VOICE.setApiKey(k);
+    AUDIO.prewarm();
+    renderVoiceModal();
+    toast("🎙️ स्टुडिओ मराठी बॅरिटोन Key सेव्ह झाली!");
+    AUDIO.playOpeningPrelude();
+  };
+  $("btn-clear-tts-key").onclick=()=>{
+    AUDIO.VOICE.setApiKey("");
+    if($("in-tts-key"))$("in-tts-key").value="";
+    renderVoiceModal();
+    toast("स्टुडिओ Key काढली — Netlify सर्व्हर Key सक्रिय");
+  };
+  $("sel-device-voice").onchange=e=>{
+    AUDIO.VOICE.setForcedVoice(e.target.value);
+    renderVoiceModal();
+    toast("आवाज निवड जतन केली");
+  };
+  $("btn-refresh-voices").onclick=()=>{AUDIO.VOICE.loadVoices();renderVoiceModal();toast("आवाज यादी रिफ्रेश झाली")};
+  $("btn-test-voice").onclick=()=>{
+    AUDIO.VOICE.setEnabled(true);
+    $("btn-voice").classList.remove("muted");
+    $("btn-voice").textContent="🎙️";
+    AUDIO.playOpeningPrelude();
+  };
+
+  $("btn-records").onclick=()=>{$("records-modal").classList.add("open");openRecords()};
+  $("btn-close-records").onclick=()=>$("records-modal").classList.remove("open");
+  $("btn-lock-records").onclick=()=>{SAFE_STORE.set("kk_locked","1");$("records-action-bar").dataset.auth="";$("records-action-bar").style.display="none";$("records-body").innerHTML="";$("records-modal").classList.remove("open")};
+  $("btn-export-csv").onclick=()=>{
+    const r=loadRecords();
+    const csv=["Date,Name,Mobile,Village,Occupation,Firm,Crop,Gender,Score,Result",...r.map(x=>[x.date||"",x.name||"",x.mobile||"",x.village||"",x.occupation||"",x.firm||"",x.crop||"",x.gender||"",x.score||0,x.result||""].map(v=>`"${String(v).replace(/"/g,'""')}"`).join(","))].join("\n");
+    const blob=new Blob(["﻿"+csv],{type:"text/csv;charset=utf-8"});
+    const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="krishithon_records.csv";a.click();
+  };
+  $("btn-copy-records").onclick=()=>{const r=loadRecords();navigator.clipboard.writeText(JSON.stringify(r,null,2)).then(()=>toast("कॉपी झाले!"))};
+  $("btn-clear-records").onclick=()=>{if(confirm("सर्व नोंदी कायमच्या हटवायच्या का?")){SAFE_STORE.set("kk_records","[]");$("rec-count-badge").textContent="0";openRecords()}};
+  function confetti(){
+    const c=$("confetti-canvas");if(!c)return;const ctx=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;
+    const parts=[],colors=["#fbbf24","#22d3ee","#10b981","#a855f7","#f43f5e"];
+    for(let i=0;i<160;i++)parts.push({x:Math.random()*c.width,y:-20-Math.random()*200,r:4+Math.random()*5,vy:2+Math.random()*4,vx:-2+Math.random()*4,color:colors[Math.floor(Math.random()*colors.length)],rot:Math.random()*6.28,vr:-.1+Math.random()*.2});
+    let frames=0;
+    function tick(){ctx.clearRect(0,0,c.width,c.height);
+      parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillStyle=p.color;ctx.fillRect(-p.r,-p.r,p.r*2,p.r*2);ctx.restore()});
+      frames++;if(frames<320)requestAnimationFrame(tick);else ctx.clearRect(0,0,c.width,c.height)}
+    tick();
+  }
+
+  $("sel-speed").onchange=e=>AUDIO.VOICE.setRate(parseFloat(e.target.value));
+  $("btn-voice").onclick=()=>{
+    const on=!AUDIO.VOICE.isEnabled();
+    AUDIO.VOICE.setEnabled(on);
+    $("btn-voice").classList.toggle("muted",!on);
+    $("btn-voice").textContent=on?"🎙️":"🔕";
+    if(on){
+      AUDIO.VOICE.speak("नमस्कार! मराठी अँकरचा आवाज आता सुरू झाला आहे.",{queue:false});
+      toast("🎙️ अँकर आवाज सुरू!");
+    }else toast("🔕 अँकर आवाज बंद");
+  };
+  $("btn-sound").onclick=()=>{
+    const on=!AUDIO.SFX.isEnabled();
+    AUDIO.SFX.setEnabled(on);
+    $("btn-sound").classList.toggle("muted",!on);
+    $("btn-sound").textContent=on?"🔊":"🔇";
+    toast(on?"🔊 सौम्य इफेक्ट्स सुरू (संगीत बंद)":"🔇 इफेक्ट्स बंद — फक्त आवाज");
+  };
+  $("hud-best").textContent="🏆 Best: "+fmt(state.bestScore);
+  $("rec-count-badge").textContent=String(loadRecords().length);
+  initParticles();
+  initEqualizer();
+  AUDIO.prewarm();
+  renderRegistration();
+  renderLadder();
+})();
+</script>
+</body>
+</html>

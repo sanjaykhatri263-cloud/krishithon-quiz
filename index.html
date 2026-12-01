@@ -248,7 +248,7 @@ button,select,input{font-family:inherit}button{cursor:pointer}
     <div class="modal-body" style="display:flex;flex-direction:column;gap:14px;">
       <div class="callout c-gold">
         <div class="callout-title">🎬 स्टुडिओ बॅरिटोन मराठी आवाज (Algenib — सर्वोत्तम दर्जा)</div>
-        <div style="font-size:.82rem;margin-bottom:8px;">अस्सल गंभीर पुरुष मराठी अँकर आवाजासाठी तुमची Gemini API Key एकदाच पेस्ट करा (फक्त याच डिव्हाइसवर सेव्ह राहील):</div>
+        <div style="font-size:.82rem;margin-bottom:8px;">अस्सल गंभीर पुरुष मराठी अँकर आवाजासाठी तुमची Gemini API Key एकदाच पेस्ट करा (किंवा Netlify सर्व्हर Key आपोआप चालेल):</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <input class="input-ctrl" id="in-tts-key" type="password" placeholder="Paste Gemini API Key (AIza...)" style="flex:1;min-width:200px;" />
           <button type="button" class="btn btn-gold" id="btn-save-tts-key" style="padding:9px 14px;font-size:.82rem;">💾 Save Key</button>
@@ -445,13 +445,28 @@ window.KBC_AUDIO=(function(){
     let enabled=true,speedMultiplier=1.0,audioCtx=null,analyser=null,freqData=null,activeSource=null;
     let playToken=0,queueList=[],isProcessing=false,isSpeakingNow=false,activeUtterances=[];
     let studioFailed=false;
-    let proxyFailed=!(location&&/^https?:$/i.test(location.protocol));
+    let proxyMissing=!(location&&/^https?:$/i.test(location.protocol));
     let proxyVerified=false;
+    let lastTtsError="";
+    let lastErrorToastTs=0;
     let keepAliveTimer=null;
     let lastCancelTs=0;
     let forcedVoiceURI=SAFE_STORE.get("kk_voice_uri","");
     const pcmCache=new Map(),inflightFetches=new Map();
     let cachedVoices=[];
+
+    function showTtsNotice(msg){
+      const now=performance.now();
+      if(now-lastErrorToastTs<4000)return;
+      lastErrorToastTs=now;
+      const t=document.getElementById("toast");
+      if(t){
+        t.textContent=msg;
+        t.classList.add("show");
+        clearTimeout(t._h);
+        t._h=setTimeout(()=>t.classList.remove("show"),3400);
+      }
+    }
 
     function loadVoices(){
       if(!synth)return[];
@@ -536,7 +551,7 @@ window.KBC_AUDIO=(function(){
         .replace(/(^|\s)मी\./g,"$1मीटर")
         .replace(/(\d|[०-९])%/g,"$1 टक्के")
         .replace(/×/g," गुणिले ")
-        .replace(/\bCRORE\b/gi,"कोटी")
+        .replace(/CRORE/gi,"कोटी")
         .replace(/Krishithon/gi,"कृषीथॉन")
         .replace(/ICAR-NRCG/gi,"आय सी ए आर एन आर सी जी")
         .replace(/e-NAM/gi,"ई नाम")
@@ -550,31 +565,31 @@ window.KBC_AUDIO=(function(){
         .replace(/Collar\s+Rot/gi,"कॉलर रॉट")
         .replace(/Raised\s+Bed/gi,"गादीवाफा")
         .replace(/Pre-cooling/gi,"प्री कूलिंग")
-        .replace(/\bFPO\b/g,"एफ पी ओ")
-        .replace(/\bFPC\b/g,"एफ पी सी")
+        .replace(/FPO/g,"एफ पी ओ")
+        .replace(/FPC/g,"एफ पी सी")
         .replace(/APEDA/gi,"अपेडा")
         .replace(/GrapeNet/gi,"ग्रेपनेट")
         .replace(/AnarNet/gi,"अनारनेट")
-        .replace(/\bMRL\b/g,"एम आर एल")
-        .replace(/\bPHI\b/g,"पी एच आय")
-        .replace(/\bpH\b/g,"पी एच")
-        .replace(/\bEC\b/g,"ई सी")
-        .replace(/\bAI\b/g,"ए आय")
-        .replace(/\bBT\b/g,"बी टी")
-        .replace(/\bTC\b/g,"टी सी")
-        .replace(/\bGAP\b/g,"जी ए पी")
-        .replace(/\bGST\b/g,"जी एस टी")
-        .replace(/\bFSSAI\b/g,"एफ एस एस ए आय")
-        .replace(/\bPSB\b/g,"पी एस बी")
-        .replace(/\bPGS\b/g,"पी जी एस")
-        .replace(/\bNPOP\b/g,"एन पी ओ पी")
-        .replace(/\bDGCA\b/g,"डी जी सी ए")
-        .replace(/\bNABL\b/g,"एन ए बी एल")
-        .replace(/\bKVK\b/g,"के व्ही के")
-        .replace(/\bIPM\b/g,"आय पी एम")
-        .replace(/\bNDVI\b/g,"एन डी व्ही आय")
-        .replace(/\bGIS\b/g,"जी आय एस")
-        .replace(/\bGPS\b/g,"जी पी एस")
+        .replace(/MRL/g,"एम आर एल")
+        .replace(/PHI/g,"पी एच आय")
+        .replace(/pH/g,"पी एच")
+        .replace(/EC/g,"ई सी")
+        .replace(/AI/g,"ए आय")
+        .replace(/BT/g,"बी टी")
+        .replace(/TC/g,"टी सी")
+        .replace(/GAP/g,"जी ए पी")
+        .replace(/GST/g,"जी एस टी")
+        .replace(/FSSAI/g,"एफ एस एस ए आय")
+        .replace(/PSB/g,"पी एस बी")
+        .replace(/PGS/g,"पी जी एस")
+        .replace(/NPOP/g,"एन पी ओ पी")
+        .replace(/DGCA/g,"डी जी सी ए")
+        .replace(/NABL/g,"एन ए बी एल")
+        .replace(/KVK/g,"के व्ही के")
+        .replace(/IPM/g,"आय पी एम")
+        .replace(/NDVI/g,"एन डी व्ही आय")
+        .replace(/GIS/g,"जी आय एस")
+        .replace(/GPS/g,"जी पी एस")
         .replace(/Brix/gi,"ब्रिक्स")
         .replace(/°C/g,"अंश सेल्सिअस")
         .replace(/₹/g," रुपये ")
@@ -583,36 +598,6 @@ window.KBC_AUDIO=(function(){
         .replace(/[•|—–]/g," , ")
         .replace(/\s+/g," ")
         .trim();
-    }
-
-    function devaToPhonetic(text){
-      const V={"अ":"a","आ":"aa","इ":"i","ई":"ee","उ":"u","ऊ":"oo","ऋ":"ri","ए":"e","ऐ":"ai","ओ":"o","औ":"au","ॲ":"ae","ऑ":"aw"};
-      const C={"क":"k","ख":"kh","ग":"g","घ":"gh","ङ":"ng","च":"ch","छ":"chh","ज":"j","झ":"jh","ञ":"ny","ट":"t","ठ":"th","ड":"d","ढ":"dh","ण":"n","त":"t","थ":"th","द":"d","ध":"dh","न":"n","प":"p","फ":"ph","ब":"b","भ":"bh","म":"m","य":"y","र":"r","ल":"l","ळ":"l","व":"v","श":"sh","ष":"sh","स":"s","ह":"h","क़":"q","ख़":"kh","ग़":"g","ज़":"z","ड़":"r","ढ़":"rh","फ़":"f"};
-      const M={"ा":"aa","ि":"i","ी":"ee","ु":"u","ू":"oo","ृ":"ri","े":"e","ै":"ai","ो":"o","ौ":"au","ॅ":"ae","ॉ":"aw","्":""};
-      const D={"०":"0","१":"1","२":"2","३":"3","४":"4","५":"5","६":"6","७":"7","८":"8","९":"9","।":"."};
-      const s=String(text||"");
-      let out="";
-      for(let i=0;i<s.length;i++){
-        const ch=s[i],nx=s[i+1]||"";
-        if(D[ch]!==undefined){out+=D[ch];continue}
-        if(V[ch]!==undefined){out+=V[ch];continue}
-        if(C[ch]!==undefined){
-          out+=C[ch];
-          if(M[nx]!==undefined){out+=M[nx];i++}
-          else if(nx==="ं"||nx==="ँ"){out+="an";i++}
-          else if(nx==="ः"){out+="ah";i++}
-          else{
-            const nextIsDeva=Boolean(C[nx]||V[nx]);
-            if(nextIsDeva)out+="a";
-          }
-          continue;
-        }
-        if(ch==="ं"||ch==="ँ"){out+="n";continue}
-        if(ch==="ः"){out+="h";continue}
-        if(ch==="़"){continue}
-        out+=ch;
-      }
-      return out.replace(/\s+/g," ").trim();
     }
 
     function setSpeakingUI(s){
@@ -634,27 +619,24 @@ window.KBC_AUDIO=(function(){
       return bytes.buffer;
     }
 
-    // Exact KBC Amitabh Baritone Studio TTS Engine (Algenib — Netlify Secure Proxy + Direct Key Support)
+    // KBC Amitabh Male Marathi Baritone Engine (Algenib — Netlify Proxy + Direct Key Support)
     async function fetchStudioAudio(text){
       const cl=cleanMarathi(text);
       if(!cl)return null;
       const directKey=getApiKey();
-      const canUseProxy=!proxyFailed&&!directKey;
-      const canUseDirect=!studioFailed&&Boolean(directKey||apiKey==="");
-      if(!canUseProxy&&(!directKey||studioFailed)&&studioFailed)return null;
       if(pcmCache.has(cl))return pcmCache.get(cl);
       if(inflightFetches.has(cl))return inflightFetches.get(cl);
 
       const fetchPromise=(async()=>{
-        // 1) Netlify Serverless Function Proxy (/.netlify/functions/tts) — hides GEMINI_API_KEY on server!
-        if(!proxyFailed&&!directKey){
+        // 1) Netlify Serverless Function Proxy (/.netlify/functions/tts) — uses server GEMINI_API_KEY
+        if(!proxyMissing&&!directKey){
           const pDelays=[700,1500];
           for(let attempt=0;attempt<=pDelays.length;attempt++){
             try{
               const res=await fetch("/.netlify/functions/tts",{
                 method:"POST",
                 headers:{"Content-Type":"application/json"},
-                body:JSON.stringify({text:cl})
+                body:JSON.stringify({text:cl,lang:"mr",voice:"Algenib"})
               });
               if(res.ok){
                 const json=await res.json();
@@ -662,6 +644,7 @@ window.KBC_AUDIO=(function(){
                 const mimeType=json&&json.mimeType;
                 if(audioData&&mimeType&&mimeType.indexOf("audio/")===0){
                   proxyVerified=true;
+                  lastTtsError="";
                   const rm=mimeType.match(/rate=(\d+)/);
                   const sr=rm?parseInt(rm[1],10):24000;
                   const pcm16=new Int16Array(base64ToArrayBuffer(audioData));
@@ -671,30 +654,39 @@ window.KBC_AUDIO=(function(){
                   return clip;
                 }
               }
-              if(res.status===404||res.status===405||res.status===503){proxyFailed=true;break}
-              if(res.status!==429&&res.status<500){proxyFailed=true;break}
-            }catch(e){proxyFailed=true;break}
+              const errBody=await res.json().catch(()=>({}));
+              lastTtsError=`HTTP ${res.status}${errBody.error?": "+errBody.error:""}`;
+              console.warn("[Krishithon TTS Proxy]",lastTtsError,errBody);
+              if(res.status===404||res.status===405){
+                proxyMissing=true;
+                break;
+              }
+              if(res.status!==429&&res.status<500)break;
+            }catch(e){
+              lastTtsError="Network error reaching /.netlify/functions/tts";
+              console.warn("[Krishithon TTS Proxy]",e);
+            }
             if(attempt<pDelays.length)await new Promise(r=>setTimeout(r,pDelays[attempt]));
           }
         }
 
-        // 2) Direct Gemini API fallback (when running inside Gemini Canvas or when user saved key in ⚙️)
+        // 2) Direct Gemini API fallback (only when user saved a key in ⚙️ or running inside AI Studio Canvas)
         if(studioFailed)return null;
-        if(!directKey&&proxyFailed&&/^https?:$/i.test(location.protocol)&&!/googleusercontent|aistudio|gemini/i.test(location.hostname)){
-          studioFailed=true;
+        if(!directKey&&!/googleusercontent|aistudio|gemini/i.test(location.hostname)){
           return null;
         }
         const payload={
           contents:[{
             parts:[{
-              text:"Say in a deep, resonant, warm, witty, funny, dignified, compassionate, and motivating Amitabh Bachchan KBC game-show host baritone voice in Marathi with dramatic KBC style pauses: "+cl
+              text:"Speak only the following Marathi text in a deep, resonant, dignified, warm, witty, and authoritative game-show host baritone voice with natural dramatic pauses. Do not read these instructions aloud:
+
+"+cl
             }]
           }],
           generationConfig:{
             responseModalities:["AUDIO"],
             speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:"Algenib"}}}
-          },
-          model:"gemini-2.5-flash-preview-tts"
+          }
         };
         const delays=[1000,2000,4000];
         for(let attempt=0;attempt<=delays.length;attempt++){
@@ -706,6 +698,7 @@ window.KBC_AUDIO=(function(){
               const audioData=part&&part.inlineData&&part.inlineData.data;
               const mimeType=part&&part.inlineData&&part.inlineData.mimeType;
               if(audioData&&mimeType&&mimeType.indexOf("audio/")===0){
+                lastTtsError="";
                 const rm=mimeType.match(/rate=(\d+)/);
                 const sr=rm?parseInt(rm[1],10):24000;
                 const pcm16=new Int16Array(base64ToArrayBuffer(audioData));
@@ -715,6 +708,7 @@ window.KBC_AUDIO=(function(){
                 return clip;
               }
             }
+            lastTtsError=`Gemini API HTTP ${res.status}`;
             if(res.status===400||res.status===401||res.status===403){studioFailed=true;break}
             if(res.status!==429&&res.status<500)break;
           }catch(e){studioFailed=true;break}
@@ -760,7 +754,7 @@ window.KBC_AUDIO=(function(){
         const fv=voices.find(v=>v.voiceURI===forcedVoiceURI);
         if(fv){
           const isDeva=/^(mr|hi)([-_]|$)/i.test(fv.lang||"")||/(marathi|hindi)/i.test(fv.name||"");
-          return{voice:fv,lang:fv.lang,isDeva,female:isFemaleVoice(fv)};
+          if(isDeva)return{voice:fv,lang:fv.lang,isDeva:true,female:isFemaleVoice(fv)};
         }
       }
       const score=v=>{
@@ -768,29 +762,28 @@ window.KBC_AUDIO=(function(){
         let s=0;
         if(v.localService)s+=40;
         if(/google|natural|neural|microsoft|samsung/i.test(n))s+=30;
-        if(/male|manohar|hemant|madhur|prabhat|ravi|aarav|amit|mrd|mrb|hid|hie/i.test(n))s+=55;
-        if(isFemaleVoice(v))s-=45;
+        if(/male|manohar|hemant|madhur|prabhat|ravi|aarav|amit|mrd|mrb|hid|hie/i.test(n))s+=65;
+        if(isFemaleVoice(v))s-=50;
         return s;
       };
       const bestOf=list=>list.length?list.slice().sort((a,b)=>score(b)-score(a))[0]:null;
-      const mrList=voices.filter(v=>/^mr([-_]|$)/i.test(v.lang||"")||/\bmarathi\b/i.test(v.name||""));
-      const hiList=voices.filter(v=>/^hi([-_]|$)/i.test(v.lang||"")||/\bhindi\b/i.test(v.name||""));
-      const enInList=voices.filter(v=>/^en[-_]in/i.test(v.lang||""));
-      const anyEn=voices.filter(v=>/^en/i.test(v.lang||""));
+      const mrList=voices.filter(v=>/^mr([-_]|$)/i.test(v.lang||"")||/marathi/i.test(v.name||""));
+      const hiList=voices.filter(v=>/^hi([-_]|$)/i.test(v.lang||"")||/hindi/i.test(v.name||""));
 
-      // प्राधान्य १: मराठी (mr-IN) पुरुष आवाज | प्राधान्य २: देवनागरी भारतीय आवाज (जसे Microsoft Hemant / Madhur / Google)
+      // Strictly only Devanagari (Marathi / Hindi) voices — never fall back to English voices!
       const devaPick=bestOf(mrList)||bestOf(hiList);
       if(devaPick){
         return{voice:devaPick,lang:devaPick.lang,isDeva:true,female:isFemaleVoice(devaPick)};
       }
-      const enPick=bestOf(enInList)||bestOf(anyEn)||null;
-      return{voice:enPick,lang:enPick?enPick.lang:"mr-IN",isDeva:false,female:isFemaleVoice(enPick)};
+      return{voice:null,lang:"mr-IN",isDeva:false,female:false};
     }
 
     function splitSentences(txt){
       const raw=String(txt||"").trim();
       if(!raw)return[];
-      const parts=raw.replace(/([।.!?]+)\s+/g,"$1\n").split("\n").map(s=>s.trim()).filter(s=>s&&!/^[।.!?,]+$/.test(s));
+      const parts=raw.replace(/([।.!?]+)\s+/g,"$1
+").split("
+").map(s=>s.trim()).filter(s=>s&&!/^[।.!?,]+$/.test(s));
       const chunks=[];
       let cur="";
       for(const p of parts){
@@ -818,7 +811,6 @@ window.KBC_AUDIO=(function(){
           const u=new SpeechSynthesisUtterance(chunkText);
           u.lang=langCode;
           if(voiceObj)u.voice=voiceObj;
-          // Exact deep KBC Amitabh baritone tuning from Maths KBC Arena (pitch 0.74, base rate 0.92)
           u.pitch=isFem?0.68:0.74;
           u.rate=Math.max(0.74,Math.min(1.45,0.92*speedMultiplier));
           u.volume=1.0;
@@ -861,15 +853,18 @@ window.KBC_AUDIO=(function(){
       if(!cachedVoices.length)await waitForVoices();
       if(!enabled||tok!==playToken)return;
       const pick=pickBestMarathiVoice();
+      // Never speak Marathi through an English voice!
+      if(!pick.isDeva||!pick.voice){
+        showTtsNotice(lastTtsError
+          ?`⚠️ स्टुडिओ मराठी आवाज त्रुटी (${lastTtsError}) — कृपया ⚙️ तपासा`
+          :"⚠️ डिव्हाइसवर मराठी आवाज नाही — कृपया ⚙️ मधून Gemini Key तपासा");
+        return;
+      }
       const cleaned=cleanMarathi(text);
-      const spoken=pick.isDeva?cleaned:devaToPhonetic(cleaned);
-      const chunks=splitSentences(spoken);
+      const chunks=splitSentences(cleaned);
       for(const ch of chunks){
         if(!enabled||tok!==playToken)break;
-        const ok=await speakOneUtterance(ch,pick.lang,pick.voice,pick.female,tok);
-        if(!ok&&pick.voice&&enabled&&tok===playToken){
-          await speakOneUtterance(ch,pick.isDeva?"mr-IN":"en-IN",null,pick.female,tok);
-        }
+        await speakOneUtterance(ch,pick.lang,pick.voice,pick.female,tok);
       }
     }
 
@@ -880,14 +875,10 @@ window.KBC_AUDIO=(function(){
         const item=queueList.shift();
         setSpeakingUI(true);
         let played=false;
-        if(!proxyFailed||!studioFailed){
-          const clip=await fetchStudioAudio(item.text);
-          if(!enabled||tok!==playToken){if(item.onDone)item.onDone();break}
-          if(item.onStart)item.onStart();
-          if(clip)played=await playPCM(clip,tok);
-        }else{
-          if(item.onStart)item.onStart();
-        }
+        const clip=await fetchStudioAudio(item.text);
+        if(!enabled||tok!==playToken){if(item.onDone)item.onDone();break}
+        if(item.onStart)item.onStart();
+        if(clip)played=await playPCM(clip,tok);
         if(!played&&enabled&&tok===playToken)await playBrowserFallback(item.text,tok);
         if(item.onDone)item.onDone();
       }
@@ -923,7 +914,7 @@ window.KBC_AUDIO=(function(){
     }
 
     function prefetch(text){
-      if(!enabled||!text||(proxyFailed&&studioFailed))return;
+      if(!enabled||!text)return;
       fetchStudioAudio(text).catch(()=>{});
     }
 
@@ -931,6 +922,7 @@ window.KBC_AUDIO=(function(){
       const v=String(k||"").trim();
       if(v)SAFE_STORE.set("kk_tts_key",v);else SAFE_STORE.remove("kk_tts_key");
       studioFailed=false;
+      lastTtsError="";
       pcmCache.clear();
     }
 
@@ -946,7 +938,8 @@ window.KBC_AUDIO=(function(){
       const hasKey=proxyVerified||(!studioFailed&&(Boolean(getApiKey())||pcmCache.size>0));
       return{
         hasStudioKey:hasKey,
-        usingProxy:proxyVerified||(!proxyFailed&&!getApiKey()),
+        usingProxy:proxyVerified||(!proxyMissing&&!getApiKey()),
+        lastTtsError,
         keyStored:Boolean(SAFE_STORE.get("kk_tts_key","")),
         voices,
         pick,
@@ -963,7 +956,6 @@ window.KBC_AUDIO=(function(){
       isSpeaking(){return isSpeakingNow},
       isBusy,
       optLetterSpoken,
-      devaToPhonetic,
       unlock,
       setRate(v){speedMultiplier=Math.max(0.8,Math.min(1.6,Number(v)||1))},
       getRate,
@@ -1399,7 +1391,7 @@ window.KBC_QUESTIONS=(function(){
   function $(id){return document.getElementById(id)}
   function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
   function fmt(r){if(!r)return "₹0";if(r>=10000000)return "₹"+(r/10000000).toFixed(1).replace(/\.0$/,"")+" Cr";if(r>=100000)return "₹"+(r/100000).toFixed(1).replace(/\.0$/,"")+" L";if(r>=1000)return "₹"+(r/1000).toFixed(0)+"K";return "₹"+r}
-  function toast(msg){const t=$("toast");if(!t)return;t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2600)}
+  function toast(msg){const t=$("toast");if(!t)return;t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2800)}
   function vfx(cls){const f=$("vfx-flash");if(!f)return;f.className="vfx-flash "+cls;setTimeout(()=>{f.className="vfx-flash"},700)}
 
   function initParticles(){
@@ -1889,31 +1881,32 @@ window.KBC_QUESTIONS=(function(){
     const d=AUDIO.VOICE.getDiagnostics();
     const sub=$("voice-status-sub");
     if(sub){
-      sub.textContent=d.usingProxy
+      sub.textContent=d.lastTtsError
+        ?`त्रुटी: ${d.lastTtsError}`
+        :d.usingProxy
         ?"सक्रिय: Netlify Studio Baritone Proxy (Algenib — शुद्ध मराठी)"
         :d.hasStudioKey
         ?"सक्रिय: Gemini Studio Baritone (Algenib — शुद्ध मराठी)"
         :(d.pick.isDeva
             ?"सक्रिय: ऑफलाइन बॅरिटोन "+((d.pick.voice&&d.pick.voice.name)||d.pick.lang)
-            :"ऑफलाइन फोनेटिक मोड (या डिव्हाइसवर देवनागरी आवाज इन्स्टॉल नाही)");
+            :"स्टुडिओ मराठी आवाज तयार (इंग्रजी फॉलबॅक बंद)");
     }
     const keyIn=$("in-tts-key");
     if(keyIn&&!keyIn.value&&d.keyStored)keyIn.value=SAFE_STORE.get("kk_tts_key","");
     const info=$("browser-voice-info");
-    const mrCount=d.voices.filter(v=>/^mr/i.test(v.lang||"")||/\bmarathi\b/i.test(v.name||"")).length;
+    const mrCount=d.voices.filter(v=>/^mr/i.test(v.lang||"")||/marathi/i.test(v.name||"")).length;
     if(info){
       if(mrCount){
         info.innerHTML=`या डिव्हाइसवर <b>${mrCount} मराठी</b> आवाज उपलब्ध आहेत. खालील यादीतून पुरुष मराठी आवाज निवडा किंवा Auto ठेवा.`;
       }else{
-        info.innerHTML=`<span style="color:var(--gold);">या डिव्हाइसवर मराठी (mr-IN) आवाज इन्स्टॉल नाही (${d.voices.length} इतर आवाज).</span> अस्सल मराठी बॅरिटोन आवाजासाठी वर Gemini API Key सेव्ह करा किंवा डिव्हाइसच्या Text-to-Speech सेटिंगमध्ये Marathi (India) डाउनलोड करा.`;
+        info.innerHTML=`<span style="color:var(--gold);">या डिव्हाइसवर ऑफलाइन मराठी आवाज इन्स्टॉल नाही.</span> इंग्रजी आवाज टाळण्यासाठी फक्त Netlify / Gemini Studio मराठी बॅरिटोन आवाज (Algenib) वापरला जाईल.`;
       }
     }
     const sel=$("sel-device-voice");
     if(sel){
-      const mrList=d.voices.filter(v=>/^(mr|hi|en[-_]in)/i.test(v.lang||"")||/(marathi|hindi|india)/i.test(v.name||""));
-      const list=mrList.length?mrList:d.voices.slice(0,20);
+      const mrList=d.voices.filter(v=>/^(mr|hi)/i.test(v.lang||"")||/(marathi|hindi)/i.test(v.name||""));
       sel.innerHTML='<option value="">Auto (सर्वोत्तम मराठी पुरुष आवाज)</option>'+
-        list.map(v=>`<option value="${esc(v.voiceURI)}" ${d.forcedVoiceURI===v.voiceURI?"selected":""}>${esc(v.name)} (${esc(v.lang)})</option>`).join("");
+        mrList.map(v=>`<option value="${esc(v.voiceURI)}" ${d.forcedVoiceURI===v.voiceURI?"selected":""}>${esc(v.name)} (${esc(v.lang)})</option>`).join("");
     }
   }
   $("btn-voice-cfg").onclick=()=>{$("voice-modal").classList.add("open");AUDIO.VOICE.loadVoices();renderVoiceModal()};
@@ -1931,7 +1924,7 @@ window.KBC_QUESTIONS=(function(){
     AUDIO.VOICE.setApiKey("");
     if($("in-tts-key"))$("in-tts-key").value="";
     renderVoiceModal();
-    toast("स्टुडिओ Key काढली — डिव्हाइस आवाज सुरू");
+    toast("स्टुडिओ Key काढली — Netlify सर्व्हर Key सक्रिय");
   };
   $("sel-device-voice").onchange=e=>{
     AUDIO.VOICE.setForcedVoice(e.target.value);
@@ -1951,8 +1944,9 @@ window.KBC_QUESTIONS=(function(){
   $("btn-lock-records").onclick=()=>{SAFE_STORE.set("kk_locked","1");$("records-action-bar").dataset.auth="";$("records-action-bar").style.display="none";$("records-body").innerHTML="";$("records-modal").classList.remove("open")};
   $("btn-export-csv").onclick=()=>{
     const r=loadRecords();
-    const csv=["Date,Name,Mobile,Village,Occupation,Firm,Crop,Gender,Score,Result",...r.map(x=>[x.date||"",x.name||"",x.mobile||"",x.village||"",x.occupation||"",x.firm||"",x.crop||"",x.gender||"",x.score||0,x.result||""].map(v=>`"${String(v).replace(/"/g,'""')}"`).join(","))].join("\n");
-    const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"});
+    const csv=["Date,Name,Mobile,Village,Occupation,Firm,Crop,Gender,Score,Result",...r.map(x=>[x.date||"",x.name||"",x.mobile||"",x.village||"",x.occupation||"",x.firm||"",x.crop||"",x.gender||"",x.score||0,x.result||""].map(v=>`"${String(v).replace(/"/g,'""')}"`).join(","))].join("
+");
+    const blob=new Blob(["﻿"+csv],{type:"text/csv;charset=utf-8"});
     const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="krishithon_records.csv";a.click();
   };
   $("btn-copy-records").onclick=()=>{const r=loadRecords();navigator.clipboard.writeText(JSON.stringify(r,null,2)).then(()=>toast("कॉपी झाले!"))};

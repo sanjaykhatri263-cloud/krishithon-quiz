@@ -1,5 +1,5 @@
-// Netlify Serverless Function Proxy for Krishithon Pro Quiz (Marathi KBC Baritone Voice)
-// Stores GEMINI_API_KEY securely in Netlify Environment Variables — never exposed to browsers!
+// Netlify Serverless Function Proxy for Krishithon Pro Quiz (Male Marathi Baritone Voice)
+// Reads GEMINI_API_KEY securely from Netlify Environment Variables — never exposed to browsers.
 
 const HEADERS = {
   "Content-Type": "application/json",
@@ -7,6 +7,16 @@ const HEADERS = {
   "Access-Control-Allow-Methods": "POST, OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type"
 };
+
+const ALLOWED_VOICES = new Set([
+  "Algenib",
+  "Charon",
+  "Algieba",
+  "Alnilam",
+  "Orus",
+  "Iapetus",
+  "Puck"
+]);
 
 exports.handler = async (event) => {
   if (event.httpMethod === "OPTIONS") {
@@ -26,14 +36,25 @@ exports.handler = async (event) => {
     return {
       statusCode: 503,
       headers: HEADERS,
-      body: JSON.stringify({ error: "GEMINI_API_KEY is not configured in Netlify Environment Variables" })
+      body: JSON.stringify({
+        error: "GEMINI_API_KEY is not configured in Netlify Environment Variables"
+      })
     };
   }
 
   let text = "";
+  let lang = "mr";
+  let requestedVoice = "Algenib";
+
   try {
     const body = JSON.parse(event.body || "{}");
     text = String(body.text || "").trim();
+    if (body.lang === "hi" || body.lang === "mr") {
+      lang = body.lang;
+    }
+    if (body.voice && ALLOWED_VOICES.has(String(body.voice))) {
+      requestedVoice = String(body.voice);
+    }
   } catch (e) {
     return {
       statusCode: 400,
@@ -55,6 +76,11 @@ exports.handler = async (event) => {
     text = text.slice(0, 1400);
   }
 
+  const languageLabel = lang === "hi" ? "Hindi" : "Marathi";
+  const steeredPrompt =
+    `Speak only the following ${languageLabel} text in a deep, resonant, dignified, warm, witty, and authoritative game-show host baritone voice with natural dramatic pauses. Do not read these instructions aloud:\n\n` +
+    text;
+
   const ttsUrl =
     "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=" +
     encodeURIComponent(apiKey);
@@ -62,24 +88,17 @@ exports.handler = async (event) => {
   const payload = {
     contents: [
       {
-        parts: [
-          {
-            text:
-              "Say in a deep, resonant, warm, witty, funny, dignified, compassionate, and motivating Amitabh Bachchan KBC game-show host baritone voice in Marathi with dramatic KBC style pauses: " +
-              text
-          }
-        ]
+        parts: [{ text: steeredPrompt }]
       }
     ],
     generationConfig: {
       responseModalities: ["AUDIO"],
       speechConfig: {
         voiceConfig: {
-          prebuiltVoiceConfig: { voiceName: "Algenib" }
+          prebuiltVoiceConfig: { voiceName: requestedVoice }
         }
       }
-    },
-    model: "gemini-2.5-flash-preview-tts"
+    }
   };
 
   try {
@@ -94,20 +113,22 @@ exports.handler = async (event) => {
       return {
         statusCode: upstream.status,
         headers: HEADERS,
-        body: JSON.stringify({ error: "Gemini TTS error", status: upstream.status, detail: errTxt.slice(0, 200) })
+        body: JSON.stringify({
+          error: "Gemini TTS error",
+          status: upstream.status,
+          detail: errTxt.slice(0, 300)
+        })
       };
     }
 
     const json = await upstream.json();
-    const part =
-      json &&
-      json.candidates &&
-      json.candidates[0] &&
-      json.candidates[0].content &&
-      json.candidates[0].content.parts &&
-      json.candidates[0].content.parts[0];
-    const audioData = part && part.inlineData && part.inlineData.data;
-    const mimeType = part && part.inlineData && part.inlineData.mimeType;
+    const parts = json?.candidates?.[0]?.content?.parts || [];
+    const audioPart = parts.find(
+      (p) => p?.inlineData?.data && p?.inlineData?.mimeType
+    );
+
+    const audioData = audioPart?.inlineData?.data;
+    const mimeType = audioPart?.inlineData?.mimeType;
 
     if (!audioData || !mimeType) {
       return {
@@ -123,13 +144,21 @@ exports.handler = async (event) => {
         ...HEADERS,
         "Cache-Control": "public, max-age=86400"
       },
-      body: JSON.stringify({ data: audioData, mimeType })
+      body: JSON.stringify({
+        data: audioData,
+        mimeType,
+        voice: requestedVoice,
+        lang
+      })
     };
   } catch (err) {
     return {
       statusCode: 502,
       headers: HEADERS,
-      body: JSON.stringify({ error: "Failed to reach Gemini TTS", message: String(err && err.message || err) })
+      body: JSON.stringify({
+        error: "Failed to reach Gemini TTS",
+        message: String(err?.message || err)
+      })
     };
   }
 };

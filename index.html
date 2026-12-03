@@ -1106,7 +1106,11 @@
       if (!QUESTION_BANK[cropKey]) return;
       selectedCrop = cropKey;
       document.querySelectorAll(".crop-btn").forEach(b => b.classList.remove("selected"));
-      btnEl.classList.add("selected");
+      if (btnEl) btnEl.classList.add("selected");
+      else {
+        const matchBtn = document.querySelector(`.crop-btn[data-crop="${cropKey}"]`);
+        if (matchBtn) matchBtn.classList.add("selected");
+      }
     }
 
     function showScreen(id) {
@@ -1134,6 +1138,9 @@
       });
     }
 
+    });
+
+    
     let welcomePlayedAuto = false;
     let welcomeInProgress = false;
     async function triggerWelcomeNow(forceReplay = false) {
@@ -1149,32 +1156,59 @@
       welcomeInProgress = false;
       if (st) st.textContent = "✅ स्वागत पूर्ण — नोंदणी करून हॉट-सीटवर जा";
     }
-    window.addEventListener("DOMContentLoaded", () => {
+    function scheduleImmediateWelcome() {
       setTimeout(() => {
-        triggerWelcomeNow(false);
-      }, 950);
-      document.addEventListener("pointerdown", () => {
         if (!welcomePlayedAuto && !welcomeInProgress) {
           triggerWelcomeNow(false);
         }
-      }, { once: true });
-    });
+      }, 250);
+      const unlockOnce = () => {
+        if (!welcomePlayedAuto && !welcomeInProgress) {
+          triggerWelcomeNow(false);
+        }
+      };
+      document.addEventListener("pointerdown", unlockOnce, { once: true });
+      document.addEventListener("keydown", unlockOnce, { once: true });
+    }
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", scheduleImmediateWelcome, { once: true });
+    } else {
+      scheduleImmediateWelcome();
+    }
 
     async function startQuiz() {
       if (!welcomeInProgress) stopCurrentAudio();
-      currentIdx = 0;
       const nameInput = document.getElementById("inpName").value.trim();
       playerName = nameInput || "प्रगतशील शेतकरी";
-      const cropObj = QUESTION_BANK[selectedCrop];
-      activeQuestions = cropObj.questions.map(q => ({ ...q, options: { ...q.options } }));
+      const cropKey = selectedCrop || "grapes";
+      const cropObj = QUESTION_BANK[cropKey] || QUESTION_BANK.grapes;
+      activeQuestions = cropObj.questions.slice(0, 15).map((q, idx) => ({
+        ...q,
+        options: { ...q.options },
+        qKey: cropKey === "grapes" ? `q_grp${String(idx + 1).padStart(2, "0")}` : `q_oni${String(idx + 1).padStart(2, "0")}`,
+        rKey: cropKey === "grapes" ? `r_grp${String(idx + 1).padStart(2, "0")}` : `r_oni${String(idx + 1).padStart(2, "0")}`
+      }));
       currentIdx = 0;
       safeStage = 0;
       isFlipped = false;
       lifelinesUsed = { "5050": false, poll: false, expert: false, flip: false };
 
       ["ll5050", "llPoll", "llExpert", "llFlip"].forEach(id => {
-        document.getElementById(id).disabled = false;
+        const el = document.getElementById(id);
+        if (el) el.disabled = false;
       });
+
+      document.getElementById("lblPlayerName").textContent = playerName;
+      document.getElementById("lblCropName").textContent = cropObj.name;
+      document.getElementById("lblSafePoints").textContent = "०";
+
+      showScreen("screenGame");
+      renderLadder();
+
+      document.getElementById("anchorText").textContent = "सूत्रसंचालक: हॉट-सीटवर स्वागत आहे! प्रश्न १ सुरू होत आहे...";
+      await playClip("hotseat_intro");
+      await loadQuestion();
+    });
 
       document.getElementById("lblPlayerName").textContent = playerName;
       document.getElementById("lblCropName").textContent = cropObj.name;

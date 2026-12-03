@@ -29,7 +29,7 @@
       flex-direction: column;
     }
     header {
-      background: rgba(7, 11, 30, 0.9);
+      background: rgba(7, 11, 30, 0.92);
       border-bottom: 2px solid var(--border-gold);
       padding: 12px 20px;
       display: flex;
@@ -37,6 +37,9 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
     }
     .brand {
       display: flex;
@@ -89,15 +92,110 @@
     .screen { display: none; }
     .screen.active { display: block; }
 
+    /* Krishithon Neon Crest & Banner */
+    .k-neon-logo-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin: 8px auto 18px;
+      padding: 16px 20px;
+      max-width: 580px;
+      border-radius: 18px;
+      background: rgba(11, 18, 46, 0.94);
+      border: 2px solid #00f5d4;
+      box-shadow: 0 0 14px rgba(0, 245, 212, 0.55), 0 0 28px rgba(255, 0, 127, 0.25);
+      animation: kNeonFramePulse 3.2s infinite alternate;
+    }
+    @keyframes kNeonFramePulse {
+      0% {
+        border-color: #00f5d4;
+        box-shadow: 0 0 12px rgba(0, 245, 212, 0.6), 0 0 24px rgba(255, 0, 127, 0.22);
+      }
+      100% {
+        border-color: #ffbe0b;
+        box-shadow: 0 0 18px rgba(255, 190, 11, 0.72), 0 0 32px rgba(0, 245, 212, 0.42);
+      }
+    }
+    .k-neon-crest {
+      width: 68px;
+      height: 68px;
+      margin-bottom: 6px;
+      filter: drop-shadow(0 0 8px rgba(0, 245, 212, 0.8)) drop-shadow(0 0 16px rgba(255, 190, 11, 0.55));
+    }
+    .k-neon-en {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #22c55e;
+      line-height: 1.05;
+      text-shadow: 0 0 10px rgba(34, 197, 94, 0.9), 0 0 22px rgba(0, 245, 212, 0.65);
+    }
+    .k-neon-en sup {
+      font-size: 0.7rem;
+      color: #ffbe0b;
+      text-shadow: 0 0 8px #ffbe0b;
+    }
+    .k-neon-line {
+      width: 210px;
+      height: 2.5px;
+      margin: 5px auto;
+      background: linear-gradient(90deg, #ff007f, #ffbe0b, #00f5d4);
+      box-shadow: 0 0 10px rgba(0, 245, 212, 0.8);
+      border-radius: 999px;
+    }
+    .k-neon-mr {
+      font-size: 1.85rem;
+      font-weight: 900;
+      color: #ff4d6d;
+      line-height: 1.15;
+      text-shadow: 0 0 10px rgba(255, 77, 109, 0.85), 0 0 22px rgba(255, 190, 11, 0.45);
+    }
+    .k-neon-sub {
+      margin-top: 6px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 1.3px;
+      color: #72efdd;
+      text-shadow: 0 0 10px rgba(114, 239, 221, 0.7);
+    }
+    .k-neon-pillars {
+      margin-top: 7px;
+      padding: 4px 12px;
+      border-radius: 6px;
+      background: rgba(20, 83, 45, 0.9);
+      border: 1px solid #00f5d4;
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      box-shadow: 0 0 12px rgba(0, 245, 212, 0.45);
+    }
+    .k-welcome-strip {
+      margin-top: 12px;
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(0, 245, 212, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      color: #e2e8f0;
+    }
+
     /* Registration & Crop Selection */
     .welcome-card {
       max-width: 780px;
-      margin: 18px auto;
+      margin: 14px auto;
       background: var(--bg-panel);
       border: 1.5px solid var(--border-gold);
       border-radius: 16px;
       padding: 26px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 0 16px rgba(0, 245, 212, 0.18), 0 14px 36px rgba(0, 0, 0, 0.5);
     }
     .welcome-card h2 {
       color: var(--gold);
@@ -115,7 +213,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 14px;
-      margin-bottom: 22px;
+      margin-bottom: 16px;
     }
     label {
       display: block;
@@ -136,7 +234,7 @@
     .crop-section-title {
       font-size: 1.05rem;
       color: var(--gold);
-      margin-bottom: 12px;
+      margin: 10px 0 12px;
       font-weight: 700;
     }
     .crop-grid {
@@ -161,7 +259,7 @@
     .crop-btn.selected {
       border-color: var(--gold);
       background: linear-gradient(135deg, #1f3375, #122052);
-      box-shadow: 0 0 18px rgba(245, 197, 66, 0.3);
+      box-shadow: 0 0 14px rgba(0, 245, 212, 0.55), 0 0 24px rgba(255, 0, 127, 0.25);
     }
     .crop-btn:disabled {
       opacity: 0.48;
@@ -191,7 +289,7 @@
       color: #090d22;
       font-size: 1.15rem;
       font-weight: 800;
-      box-shadow: 0 8px 24px rgba(245, 197, 66, 0.35);
+      box-shadow: 0 0 14px rgba(0, 245, 212, 0.55), 0 0 24px rgba(255, 0, 127, 0.25);
     }
     .btn-primary:hover {
       filter: brightness(1.06);
@@ -214,6 +312,7 @@
       display: flex;
       flex-direction: column;
       gap: 16px;
+      box-shadow: 0 0 16px rgba(0, 245, 212, 0.18), 0 14px 36px rgba(0, 0, 0, 0.5);
     }
     .top-bar {
       display: flex;
@@ -300,7 +399,7 @@
       line-height: 1.55;
       font-weight: 700;
       text-align: center;
-      box-shadow: inset 0 0 24px rgba(245, 197, 66, 0.12);
+      box-shadow: 0 0 16px rgba(255, 190, 11, 0.35), inset 0 0 22px rgba(0, 245, 212, 0.14);
     }
     .options-grid {
       display: grid;
@@ -325,6 +424,7 @@
     .opt-btn:hover:not(:disabled) {
       border-color: var(--gold);
       background: #1d3070;
+      box-shadow: 0 0 14px rgba(0, 245, 212, 0.55), 0 0 24px rgba(255, 0, 127, 0.25);
     }
     .opt-btn:disabled {
       cursor: not-allowed;
@@ -404,6 +504,7 @@
       border: 1.5px solid var(--border-gold);
       border-radius: 16px;
       padding: 14px;
+      box-shadow: 0 0 16px rgba(0, 245, 212, 0.18), 0 14px 36px rgba(0, 0, 0, 0.5);
     }
     .ladder-title {
       text-align: center;
@@ -450,6 +551,7 @@
       border-radius: 18px;
       padding: 28px;
       text-align: center;
+      box-shadow: 0 0 16px rgba(0, 245, 212, 0.18), 0 14px 36px rgba(0, 0, 0, 0.5);
     }
     .summary-card h2 {
       color: var(--gold);
@@ -465,103 +567,6 @@
       font-size: 1.05rem;
     }
   </style>
-
-    
-    
-
-    
-    
-
-    <style id="krishithon-neon-jazz">
-      .k-neon-logo-box {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        margin: 12px auto 18px;
-        padding: 16px 20px;
-        max-width: 560px;
-        border-radius: 18px;
-        background: rgba(11, 18, 46, 0.92);
-        border: 2px solid #00f5d4;
-        box-shadow: 0 0 14px rgba(0, 245, 212, 0.55), 0 0 28px rgba(255, 0, 127, 0.25);
-        animation: kNeonFramePulse 3.2s infinite alternate;
-      }
-      @keyframes kNeonFramePulse {
-        0% {
-          border-color: #00f5d4;
-          box-shadow: 0 0 12px rgba(0, 245, 212, 0.6), 0 0 24px rgba(255, 0, 127, 0.22);
-        }
-        100% {
-          border-color: #ffbe0b;
-          box-shadow: 0 0 18px rgba(255, 190, 11, 0.72), 0 0 32px rgba(0, 245, 212, 0.42);
-        }
-      }
-      .k-neon-crest {
-        width: 68px;
-        height: 68px;
-        margin-bottom: 6px;
-        filter: drop-shadow(0 0 8px rgba(0, 245, 212, 0.8)) drop-shadow(0 0 16px rgba(255, 190, 11, 0.55));
-      }
-      .k-neon-en {
-        font-family: Georgia, "Times New Roman", serif;
-        font-size: 2.2rem;
-        font-weight: 800;
-        color: #22c55e;
-        line-height: 1.05;
-        text-shadow: 0 0 10px rgba(34, 197, 94, 0.9), 0 0 22px rgba(0, 245, 212, 0.65);
-      }
-      .k-neon-en sup {
-        font-size: 0.7rem;
-        color: #ffbe0b;
-        text-shadow: 0 0 8px #ffbe0b;
-      }
-      .k-neon-line {
-        width: 210px;
-        height: 2.5px;
-        margin: 5px auto;
-        background: linear-gradient(90deg, #ff007f, #ffbe0b, #00f5d4);
-        box-shadow: 0 0 10px rgba(0, 245, 212, 0.8);
-        border-radius: 999px;
-      }
-      .k-neon-mr {
-        font-size: 1.85rem;
-        font-weight: 900;
-        color: #ff4d6d;
-        line-height: 1.15;
-        text-shadow: 0 0 10px rgba(255, 77, 109, 0.85), 0 0 22px rgba(255, 190, 11, 0.45);
-      }
-      .k-neon-sub {
-        margin-top: 6px;
-        font-size: 0.82rem;
-        font-weight: 800;
-        letter-spacing: 1.3px;
-        color: #72efdd;
-        text-shadow: 0 0 10px rgba(114, 239, 221, 0.7);
-      }
-      .k-neon-pillars {
-        margin-top: 7px;
-        padding: 4px 12px;
-        border-radius: 6px;
-        background: rgba(20, 83, 45, 0.9);
-        border: 1px solid #00f5d4;
-        color: #ffffff;
-        font-size: 0.72rem;
-        font-weight: 700;
-        letter-spacing: 1px;
-        box-shadow: 0 0 12px rgba(0, 245, 212, 0.45);
-      }
-      .welcome-card, .stage-panel, .ladder-panel, .summary-card {
-        box-shadow: 0 0 16px rgba(0, 245, 212, 0.18), 0 14px 36px rgba(0, 0, 0, 0.5) !important;
-      }
-      .question-box {
-        box-shadow: 0 0 16px rgba(255, 190, 11, 0.35), inset 0 0 22px rgba(0, 245, 212, 0.14) !important;
-      }
-      .opt-btn:hover:not(:disabled), .crop-btn.selected, .btn-primary {
-        box-shadow: 0 0 14px rgba(0, 245, 212, 0.55), 0 0 24px rgba(255, 0, 127, 0.25) !important;
-      }
-    </style>
-    
 </head>
 <body>
   <header>
@@ -570,38 +575,35 @@
       <h1>कोण बनेल प्रगतशील शेतकरी?</h1>
     </div>
     <div class="header-controls">
-      <button class="btn-sm" onclick="openProtectedParticipantsModal()">🔐 स्पर्धक डेटा</button>
-      <button class="btn-sm" id="btnToggleAudio" onclick="toggleMute()">🔊 आवाज चालू</button>
-      <button class="btn-sm" onclick="goHome()">🏠 मुख्य स्क्रीन</button>
+      <button type="button" class="btn-sm" onclick="openProtectedParticipantsModal()">Admin</button>
+      <button type="button" class="btn-sm" id="btnToggleAudio" onclick="toggleMute()">🔊 आवाज चालू</button>
+      <button type="button" class="btn-sm" onclick="goHome()">🏠 मुख्य स्क्रीन</button>
     </div>
   </header>
 
   <main>
     <!-- SCREEN 1: Registration & Crop Selection -->
     <section id="screenHome" class="screen active">
+      <div class="k-neon-logo-box" id="krishithonNeonLogo">
+        <svg class="k-neon-crest" viewBox="0 0 120 120" aria-hidden="true">
+          <path d="M60 104 C59 76, 58 56, 60 32" stroke="#00f5d4" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <path d="M60 72 C34 70, 18 52, 24 32 C42 35, 55 50, 60 72 Z" fill="#16a34a"/>
+          <path d="M56 84 C32 84, 16 70, 18 54 C34 56, 48 66, 56 84 Z" fill="#991b1b"/>
+          <path d="M60 68 C86 66, 102 48, 96 28 C78 31, 65 46, 60 68 Z" fill="#22c55e"/>
+          <path d="M64 82 C88 82, 104 68, 102 52 C86 54, 72 64, 64 82 Z" fill="#b91c1c"/>
+          <path d="M60 44 C50 28, 52 14, 60 7 C68 14, 70 28, 60 44 Z" fill="#ffbe0b"/>
+        </svg>
+        <div class="k-neon-en">krishithon<sup>®</sup></div>
+        <div class="k-neon-line"></div>
+        <div class="k-neon-mr">कृषीथॉन</div>
+        <div class="k-neon-sub">INDIA'S PREMIER AGRICULTURE EXPO</div>
+        <div class="k-neon-pillars">KNOWLEDGE - INNOVATION - BUSINESS</div>
+        <div class="k-welcome-strip">
+          <span id="autoWelcomeStatus">🎙️ स्वागत निवेदन सुरू होत आहे...</span>
+          <button type="button" class="btn-sm" onclick="triggerWelcomeNow(true)">🔊 स्वागत ऐका</button>
+        </div>
+      </div>
 
-    <div class="k-neon-logo-box" id="krishithonNeonLogo">
-      <svg class="k-neon-crest" viewBox="0 0 120 120" aria-hidden="true">
-        <path d="M60 104 C59 76, 58 56, 60 32" stroke="#00f5d4" stroke-width="6" fill="none" stroke-linecap="round"/>
-        <path d="M60 72 C34 70, 18 52, 24 32 C42 35, 55 50, 60 72 Z" fill="#16a34a"/>
-        <path d="M56 84 C32 84, 16 70, 18 54 C34 56, 48 66, 56 84 Z" fill="#991b1b"/>
-        <path d="M60 68 C86 66, 102 48, 96 28 C78 31, 65 46, 60 68 Z" fill="#22c55e"/>
-        <path d="M64 82 C88 82, 104 68, 102 52 C86 54, 72 64, 64 82 Z" fill="#b91c1c"/>
-        <path d="M60 44 C50 28, 52 14, 60 7 C68 14, 70 28, 60 44 Z" fill="#ffbe0b"/>
-      </svg>
-      <div class="k-neon-en">krishithon<sup>®</sup></div>
-      <div class="k-neon-line"></div>
-      <div class="k-neon-mr">कृषीथॉन</div>
-      <div class="k-neon-sub">INDIA'S PREMIER AGRICULTURE EXPO</div>
-      <div class="k-neon-pillars">KNOWLEDGE - INNOVATION - BUSINESS</div>
-    </div>
-    
-
-    
-    
-
-    
-    
       <div class="welcome-card">
         <h2>प्रगतशील शेतकरी ज्ञान स्पर्धा — नाशिक २०२६</h2>
         <p class="subtitle">आपली माहिती भरा आणि उपलब्ध पिकाचा विभाग निवडून हॉट-सीटवर या!</p>
@@ -634,8 +636,7 @@
           </div>
         </div>
 
-        </div>
-        <div class="form-grid" style="margin-top:-8px;">
+        <div class="form-grid">
           <div>
             <label for="inpFirm">संस्था / कंपनी / फर्म / FPO नाव (ऐच्छिक)</label>
             <input type="text" id="inpFirm" placeholder="उदा. सह्याद्री / फर्म किंवा संस्थेचे नाव" />
@@ -684,34 +685,34 @@
               टप्पा: <strong id="lblStage">१ / १५</strong> | सुरक्षित गुण: <strong id="lblSafePoints">०</strong>
             </div>
             <div class="lifelines">
-              <button class="ll-btn" id="ll5050" onclick="useLifeline('5050')">५०-५०</button>
-              <button class="ll-btn" id="llPoll" onclick="useLifeline('poll')">प्रेक्षक कौल</button>
-              <button class="ll-btn" id="llExpert" onclick="useLifeline('expert')">तज्ज्ञ सल्ला</button>
-              <button class="ll-btn" id="llFlip" onclick="useLifeline('flip')">प्रश्न बदला</button>
+              <button type="button" class="ll-btn" id="ll5050" onclick="useLifeline('5050')">५०-५०</button>
+              <button type="button" class="ll-btn" id="llPoll" onclick="useLifeline('poll')">प्रेक्षक कौल</button>
+              <button type="button" class="ll-btn" id="llExpert" onclick="useLifeline('expert')">तज्ज्ञ सल्ला</button>
+              <button type="button" class="ll-btn" id="llFlip" onclick="useLifeline('flip')">प्रश्न बदला</button>
             </div>
             <div class="timer-ring paused" id="timerRing" title="प्रश्न वाचन पूर्ण झाल्यावर ६० सेकंद सुरू होतील">६०</div>
           </div>
 
           <div class="anchor-banner">
             <span id="anchorText">सूत्रसंचालक: प्रश्न काळजीपूर्वक ऐका...</span>
-            <button class="btn-sm" onclick="replayCurrentQuestion()">🔁 प्रश्न पुन्हा ऐका</button>
+            <button type="button" class="btn-sm" onclick="replayCurrentQuestion()">🔁 प्रश्न पुन्हा ऐका</button>
           </div>
 
           <div class="question-box" id="questionText">प्रश्न लोड होत आहे...</div>
 
           <div class="options-grid" id="optionsGrid">
-            <button class="opt-btn" id="optA" onclick="selectOption('A')"><span class="opt-letter">A.</span><span id="txtA"></span></button>
-            <button class="opt-btn" id="optB" onclick="selectOption('B')"><span class="opt-letter">B.</span><span id="txtB"></span></button>
-            <button class="opt-btn" id="optC" onclick="selectOption('C')"><span class="opt-letter">C.</span><span id="txtC"></span></button>
-            <button class="opt-btn" id="optD" onclick="selectOption('D')"><span class="opt-letter">D.</span><span id="txtD"></span></button>
+            <button type="button" class="opt-btn" id="optA" onclick="selectOption('A')"><span class="opt-letter">A.</span><span id="txtA"></span></button>
+            <button type="button" class="opt-btn" id="optB" onclick="selectOption('B')"><span class="opt-letter">B.</span><span id="txtB"></span></button>
+            <button type="button" class="opt-btn" id="optC" onclick="selectOption('C')"><span class="opt-letter">C.</span><span id="txtC"></span></button>
+            <button type="button" class="opt-btn" id="optD" onclick="selectOption('D')"><span class="opt-letter">D.</span><span id="txtD"></span></button>
           </div>
 
           <div class="explanation-box" id="explanationBox"></div>
 
           <div class="action-row">
-            <button class="btn-quit" id="btnQuit" onclick="quitGame()">खेळ थांबवा (Quit)</button>
-          <button type="button" id="btnRestart" class="btn-primary" style="display:none;margin-top:10px;" onclick="startQuiz()">🔄 पुन्हा खेळ सुरू करा (Restart)</button>
-            <button class="btn-next" id="btnNext" onclick="nextQuestion()">पुढील प्रश्न ➔</button>
+            <button type="button" class="btn-quit" id="btnQuit" onclick="quitGame()">खेळ थांबवा (Quit)</button>
+            <button type="button" id="btnRestart" class="btn-primary" style="display:none;margin-top:10px;" onclick="startQuiz()">🔄 पुन्हा खेळ सुरू करा (Restart)</button>
+            <button type="button" class="btn-next" id="btnNext" onclick="nextQuestion()">पुढील प्रश्न ➔</button>
           </div>
         </div>
 
@@ -993,7 +994,103 @@
     };
 
     // Audio & Web Audio API Engine
-    let manifestMap = {"welcome": "audio/ElevenLabs_audio_elevenlabs-v4_[warmly] नमस्का_2026-12-02T14_03_34.mp3", "hotseat_intro": "audio/ElevenLabs_audio_elevenlabs-v4_[dramatic] ऐतिह_2026-12-02T14_33_13.mp3", "pre_2": "audio/ElevenLabs_audio_elevenlabs-v4_[giggles] जरा ज_2026-12-02T14_03_41.mp3", "pre_3": "audio/ElevenLabs_audio_elevenlabs-v4_[warmly] खूप छा_2026-12-02T14_03_47.mp3", "pre_4": "audio/ElevenLabs_audio_elevenlabs-v4_[impressed] शाब_2026-12-02T14_03_40.mp3", "pre_5": "audio/ElevenLabs_audio_elevenlabs-v4_[impressed] अप्_2026-12-02T14_25_35.mp3", "pre_6": "audio/ElevenLabs_audio_elevenlabs-v4_[excited] कमाल _2026-12-02T14_25_06.mp3", "pre_7": "audio/ElevenLabs_audio_elevenlabs-v4_[impressed] खूप_2026-12-02T14_25_06.mp3", "pre_8": "audio/ElevenLabs_audio_elevenlabs-v4_[warmly] प्रत्य_2026-12-02T14_25_21.mp3", "pre_9": "audio/ElevenLabs_audio_elevenlabs-v4_[dramatic] आता _2026-12-02T14_32_52.mp3", "pre_10": "audio/ElevenLabs_audio_elevenlabs-v4_[impressed] खूप_2026-12-02T14_32_54.mp3", "pre_11": "audio/ElevenLabs_audio_elevenlabs-v4_[dramatic] अप्र_2026-12-02T14_32_43.mp3", "pre_12": "audio/ElevenLabs_audio_elevenlabs-v4_[dramatic] अद्भ_2026-12-02T14_32_43.mp3", "pre_13": "audio/ElevenLabs_audio_elevenlabs-v4_[excited] सुरक्_2026-12-02T13_29_05.mp3", "pre_14": "audio/ElevenLabs_audio_elevenlabs-v4_[excited] कमाल _2026-12-02T13_29_10.mp3", "pre_15": "audio/ElevenLabs_audio_elevenlabs-v3_[dramatic pause_2026-12-02T14_49_16.mp3", "sec_20": "audio/ElevenLabs_audio_elevenlabs-v3_[calm] शांतपणे _2026-12-02T14_49_21.mp3", "sec_10": "audio/ElevenLabs_audio_elevenlabs-v3_[urgent] फक्त द_2026-12-02T14_49_20.mp3", "lock_A": "audio/ElevenLabs_audio_elevenlabs-v3_[dramatic] संगण_2026-12-02T14_49_18.mp3", "lock_B": "audio/ElevenLabs_audio_elevenlabs-v3_[dramatic] संगण_2026-12-02T14_49_14.mp3", "lock_C": "audio/ElevenLabs_audio_elevenlabs-v3_[dramatic] संगण_2026-12-02T14_53_33.mp3", "lock_D": "audio/ElevenLabs_audio_elevenlabs-v3_[dramatic] संगण_2026-12-02T14_53_18.mp3", "correct_1": "audio/ElevenLabs_audio_elevenlabs-v3_[impressed] वाह_2026-12-02T14_53_18.mp3", "correct_2": "audio/ElevenLabs_audio_elevenlabs-v3_[excited] शाब्ब_2026-12-02T14_53_38.mp3", "correct_3": "audio/ElevenLabs_audio_elevenlabs-v3_[excited] अद्भु_2026-12-02T14_53_23.mp3", "correct_safe": "audio/ElevenLabs_audio_elevenlabs-v3_[excited] अप्रत_2026-12-02T15_04_16.mp3", "correct_grand": "audio/ElevenLabs_audio_elevenlabs-v3_[amazed] अद्भुत_2026-12-02T15_04_15.mp3", "wrong": "audio/ElevenLabs_audio_elevenlabs-v3_[sympathetic] अ_2026-12-02T15_04_29.mp3", "timeout": "audio/ElevenLabs_audio_elevenlabs-v3_[gentle] अरेरे,_2026-12-02T15_04_12.mp3", "quit": "audio/ElevenLabs_audio_elevenlabs-v3_[warmly] उत्तम _2026-12-02T15_09_38.mp3", "ll_5050": "audio/ElevenLabs_audio_elevenlabs-v3_[approving] चाण_2026-12-02T15_09_41.mp3", "ll_poll": "audio/ElevenLabs_audio_elevenlabs-v3_[curious] अगदी _2026-12-02T15_09_25.mp3", "ll_expert": "audio/ElevenLabs_audio_elevenlabs-v3_[respectful] अत_2026-12-02T15_09_28.mp3", "ll_flip": "audio/ElevenLabs_audio_elevenlabs-v3_[reassuring] का_2026-12-02T15_09_24.mp3", "q_grp01": "audio/ElevenLabs_audio_elevenlabs-v3_[calm] निफाड, द_2026-12-02T15_26_27.mp3", "q_grp02": "audio/ElevenLabs_audio_elevenlabs-v3_[calm] नाशिकच्य_2026-12-02T15_26_34.mp3", "q_grp03": "audio/ElevenLabs_audio_elevenlabs-v3_[calm] खरड छाटण_2026-12-02T15_26_41.mp3", "q_grp04": "audio/ElevenLabs_audio_elevenlabs-v3_[calm] द्राक्ष _2026-12-02T15_26_26.mp3", "q_grp05": "audio/ElevenLabs_audio_elevenlabs-v3_[calm] द्राक्षा_2026-12-02T15_26_49.mp3", "q_grp06": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] द्राक्ष _2026-12-03T04_51_19.mp3", "q_grp07": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] द्राक्ष _2026-12-03T04_51_30.mp3", "q_grp08": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] निर्यातक_2026-12-03T04_51_44.mp3", "q_grp09": "audio/ElevenLabs_audio_elevenlabs-v4_नाशिकच्या द्राक_2026-12-02T12_09_23.mp3", "q_grp10": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] द्राक्ष _2026-12-03T04_51_27.mp3", "q_grp11": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] द्राक्ष _2026-12-03T05_05_29.mp3", "q_grp12": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] द्राक्ष _2026-12-03T05_05_29 (1).mp3", "q_grp13": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] द्राक्ष _2026-12-03T05_05_40.mp3", "q_grp14": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] द्राक्षे_2026-12-03T05_06_13.mp3", "q_grp15": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] काढणीनंत_2026-12-03T05_05_44.mp3", "r_grp01": "audio/ElevenLabs_audio_elevenlabs-v3_[impressed] अचू_2026-12-02T15_42_18.mp3", "r_grp02": "audio/ElevenLabs_audio_elevenlabs-v3_[warmly] बरोबर _2026-12-02T15_41_48.mp3", "r_grp03": "audio/ElevenLabs_audio_elevenlabs-v3_[calm] अगदी योग_2026-12-02T15_41_49.mp3", "r_grp04": "audio/ElevenLabs_audio_elevenlabs-v3_[calm] अचूक उत्_2026-12-02T15_42_01.mp3", "r_grp05": "audio/ElevenLabs_audio_elevenlabs-v3_[impressed] अगद_2026-12-02T15_42_03.mp3", "r_grp06": "audio/ElevenLabs_audio_elevenlabs-v4_[warmly] बरोबर _2026-12-03T05_00_23.mp3", "r_grp07": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] अचूक उत्_2026-12-03T05_00_52.mp3", "r_grp08": "audio/ElevenLabs_audio_elevenlabs-v4_[impressed] अगद_2026-12-03T05_00_22.mp3", "r_grp09": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] अचूक उत्_2026-12-03T05_00_51.mp3", "r_grp10": "audio/ElevenLabs_audio_elevenlabs-v4_[impressed] अगद_2026-12-03T05_00_31.mp3", "r_grp11": "audio/ElevenLabs_audio_elevenlabs-v4_[warmly] बरोबर _2026-12-03T05_13_32.mp3", "r_grp12": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] अचूक उत्_2026-12-03T05_13_19.mp3", "r_grp13": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] अगदी योग_2026-12-03T05_13_19.mp3", "r_grp14": "audio/ElevenLabs_audio_elevenlabs-v4_[warmly] अचूक उ_2026-12-03T05_13_05.mp3", "r_grp15": "audio/ElevenLabs_audio_elevenlabs-v4_[impressed] अगद_2026-12-03T05_13_06.mp3", "q_oni01": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] महाराष्ट_2026-12-03T05_18_36.mp3", "q_oni02": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] कांद्याच_2026-12-03T05_18_31.mp3", "q_oni03": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] कांदा पि_2026-12-03T05_18_37.mp3", "q_oni04": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] काढणीनंत_2026-12-03T05_18_45.mp3", "q_oni05": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] कांदा चा_2026-12-03T05_18_31.mp3", "q_oni06": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] कांदा पि_2026-12-03T05_29_44.mp3", "q_oni07": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] कांदा ला_2026-12-03T05_29_32.mp3", "q_oni08": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] कांदा पि_2026-12-03T05_29_39.mp3", "q_oni09": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] कांदा का_2026-12-03T05_30_00.mp3", "q_oni10": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] बाजारपेठ_2026-12-03T05_29_34.mp3", "q_oni11": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] कांदा ला_2026-12-03T05_40_26.mp3", "q_oni12": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] कांदा पि_2026-12-03T05_40_41.mp3", "q_oni13": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] कांदा शे_2026-12-03T05_40_27.mp3", "q_oni14": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] कांदा का_2026-12-03T05_40_34.mp3", "q_oni15": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] कांदा चा_2026-12-03T05_40_39.mp3", "r_oni01": "audio/ElevenLabs_audio_elevenlabs-v4_[warmly] बरोबर _2026-12-03T05_22_17.mp3", "r_oni02": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] अचूक उत्_2026-12-03T05_22_12.mp3", "r_oni03": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] अगदी योग_2026-12-03T05_22_26.mp3", "r_oni04": "audio/ElevenLabs_audio_elevenlabs-v4_[warmly] अचूक उ_2026-12-03T05_22_12.mp3", "r_oni05": "audio/ElevenLabs_audio_elevenlabs-v4_[impressed] अगद_2026-12-03T05_22_16.mp3", "r_oni06": "audio/ElevenLabs_audio_elevenlabs-v4_[warmly] बरोबर _2026-12-03T05_37_26.mp3", "r_oni07": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] अचूक उत्_2026-12-03T05_37_31.mp3", "r_oni08": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] अगदी योग_2026-12-03T05_37_32.mp3", "r_oni09": "audio/ElevenLabs_audio_elevenlabs-v4_[warmly] अचूक उ_2026-12-03T05_37_44.mp3", "r_oni10": "audio/ElevenLabs_audio_elevenlabs-v4_[impressed] अगद_2026-12-03T05_37_38.mp3", "r_oni11": "audio/ElevenLabs_audio_elevenlabs-v4_[warmly] बरोबर _2026-12-03T05_48_39.mp3", "r_oni12": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] अचूक उत्_2026-12-03T05_48_48.mp3", "r_oni13": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] अगदी योग_2026-12-03T05_48_38.mp3", "r_oni14": "audio/ElevenLabs_audio_elevenlabs-v4_[warmly] अचूक उ_2026-12-03T05_48_42.mp3", "r_oni15": "audio/ElevenLabs_audio_elevenlabs-v4_[impressed] अगद_2026-12-03T05_48_53.mp3"};
+    let manifestMap = {
+      "welcome": "audio/ElevenLabs_audio_elevenlabs-v4_[warmly] नमस्का_2026-12-02T14_03_34.mp3",
+      "hotseat_intro": "audio/ElevenLabs_audio_elevenlabs-v4_[dramatic] ऐतिह_2026-12-02T14_33_13.mp3",
+      "pre_2": "audio/ElevenLabs_audio_elevenlabs-v4_[giggles] जरा ज_2026-12-02T14_03_41.mp3",
+      "pre_3": "audio/ElevenLabs_audio_elevenlabs-v4_[warmly] खूप छा_2026-12-02T14_03_47.mp3",
+      "pre_4": "audio/ElevenLabs_audio_elevenlabs-v4_[impressed] शाब_2026-12-02T14_03_40.mp3",
+      "pre_5": "audio/ElevenLabs_audio_elevenlabs-v4_[impressed] अप्_2026-12-02T14_25_35.mp3",
+      "pre_6": "audio/ElevenLabs_audio_elevenlabs-v4_[excited] कमाल _2026-12-02T14_25_06.mp3",
+      "pre_7": "audio/ElevenLabs_audio_elevenlabs-v4_[impressed] खूप_2026-12-02T14_25_06.mp3",
+      "pre_8": "audio/ElevenLabs_audio_elevenlabs-v4_[warmly] प्रत्य_2026-12-02T14_25_21.mp3",
+      "pre_9": "audio/ElevenLabs_audio_elevenlabs-v4_[dramatic] आता _2026-12-02T14_32_52.mp3",
+      "pre_10": "audio/ElevenLabs_audio_elevenlabs-v4_[impressed] खूप_2026-12-02T14_32_54.mp3",
+      "pre_11": "audio/ElevenLabs_audio_elevenlabs-v4_[dramatic] अप्र_2026-12-02T14_32_43.mp3",
+      "pre_12": "audio/ElevenLabs_audio_elevenlabs-v4_[dramatic] अद्भ_2026-12-02T14_32_43.mp3",
+      "pre_13": "audio/ElevenLabs_audio_elevenlabs-v4_[excited] सुरक्_2026-12-02T13_29_05.mp3",
+      "pre_14": "audio/ElevenLabs_audio_elevenlabs-v4_[excited] कमाल _2026-12-02T13_29_10.mp3",
+      "pre_15": "audio/ElevenLabs_audio_elevenlabs-v3_[dramatic pause_2026-12-02T14_49_16.mp3",
+      "sec_20": "audio/ElevenLabs_audio_elevenlabs-v3_[calm] शांतपणे _2026-12-02T14_49_21.mp3",
+      "sec_10": "audio/ElevenLabs_audio_elevenlabs-v3_[urgent] फक्त द_2026-12-02T14_49_20.mp3",
+      "lock_A": "audio/ElevenLabs_audio_elevenlabs-v3_[dramatic] संगण_2026-12-02T14_49_18.mp3",
+      "lock_B": "audio/ElevenLabs_audio_elevenlabs-v3_[dramatic] संगण_2026-12-02T14_49_14.mp3",
+      "lock_C": "audio/ElevenLabs_audio_elevenlabs-v3_[dramatic] संगण_2026-12-02T14_53_33.mp3",
+      "lock_D": "audio/ElevenLabs_audio_elevenlabs-v3_[dramatic] संगण_2026-12-02T14_53_18.mp3",
+      "correct_1": "audio/ElevenLabs_audio_elevenlabs-v3_[impressed] वाह_2026-12-02T14_53_18.mp3",
+      "correct_2": "audio/ElevenLabs_audio_elevenlabs-v3_[excited] शाब्ब_2026-12-02T14_53_38.mp3",
+      "correct_3": "audio/ElevenLabs_audio_elevenlabs-v3_[excited] अद्भु_2026-12-02T14_53_23.mp3",
+      "correct_safe": "audio/ElevenLabs_audio_elevenlabs-v3_[excited] अप्रत_2026-12-02T15_04_16.mp3",
+      "correct_grand": "audio/ElevenLabs_audio_elevenlabs-v3_[amazed] अद्भुत_2026-12-02T15_04_15.mp3",
+      "wrong": "audio/ElevenLabs_audio_elevenlabs-v3_[sympathetic] अ_2026-12-02T15_04_29.mp3",
+      "timeout": "audio/ElevenLabs_audio_elevenlabs-v3_[gentle] अरेरे,_2026-12-02T15_04_12.mp3",
+      "quit": "audio/ElevenLabs_audio_elevenlabs-v3_[warmly] उत्तम _2026-12-02T15_09_38.mp3",
+      "ll_5050": "audio/ElevenLabs_audio_elevenlabs-v3_[approving] चाण_2026-12-02T15_09_41.mp3",
+      "ll_poll": "audio/ElevenLabs_audio_elevenlabs-v3_[curious] अगदी _2026-12-02T15_09_25.mp3",
+      "ll_expert": "audio/ElevenLabs_audio_elevenlabs-v3_[respectful] अत_2026-12-02T15_09_28.mp3",
+      "ll_flip": "audio/ElevenLabs_audio_elevenlabs-v3_[reassuring] का_2026-12-02T15_09_24.mp3",
+      "q_grp01": "audio/ElevenLabs_audio_elevenlabs-v3_[calm] निफाड, द_2026-12-02T15_26_27.mp3",
+      "q_grp02": "audio/ElevenLabs_audio_elevenlabs-v3_[calm] नाशिकच्य_2026-12-02T15_26_34.mp3",
+      "q_grp03": "audio/ElevenLabs_audio_elevenlabs-v3_[calm] खरड छाटण_2026-12-02T15_26_41.mp3",
+      "q_grp04": "audio/ElevenLabs_audio_elevenlabs-v3_[calm] द्राक्ष _2026-12-02T15_26_26.mp3",
+      "q_grp05": "audio/ElevenLabs_audio_elevenlabs-v3_[calm] द्राक्षा_2026-12-02T15_26_49.mp3",
+      "q_grp06": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] द्राक्ष _2026-12-03T04_51_19.mp3",
+      "q_grp07": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] द्राक्ष _2026-12-03T04_51_30.mp3",
+      "q_grp08": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] निर्यातक_2026-12-03T04_51_44.mp3",
+      "q_grp09": "audio/ElevenLabs_audio_elevenlabs-v4_नाशिकच्या द्राक_2026-12-02T12_09_23.mp3",
+      "q_grp10": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] द्राक्ष _2026-12-03T04_51_27.mp3",
+      "q_grp11": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] द्राक्ष _2026-12-03T05_05_29.mp3",
+      "q_grp12": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] द्राक्ष _2026-12-03T05_05_29 (1).mp3",
+      "q_grp13": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] द्राक्ष _2026-12-03T05_05_40.mp3",
+      "q_grp14": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] द्राक्षे_2026-12-03T05_06_13.mp3",
+      "q_grp15": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] काढणीनंत_2026-12-03T05_05_44.mp3",
+      "r_grp01": "audio/ElevenLabs_audio_elevenlabs-v3_[impressed] अचू_2026-12-02T15_42_18.mp3",
+      "r_grp02": "audio/ElevenLabs_audio_elevenlabs-v3_[warmly] बरोबर _2026-12-02T15_41_48.mp3",
+      "r_grp03": "audio/ElevenLabs_audio_elevenlabs-v3_[calm] अगदी योग_2026-12-02T15_41_49.mp3",
+      "r_grp04": "audio/ElevenLabs_audio_elevenlabs-v3_[calm] अचूक उत्_2026-12-02T15_42_01.mp3",
+      "r_grp05": "audio/ElevenLabs_audio_elevenlabs-v3_[impressed] अगद_2026-12-02T15_42_03.mp3",
+      "r_grp06": "audio/ElevenLabs_audio_elevenlabs-v4_[warmly] बरोबर _2026-12-03T05_00_23.mp3",
+      "r_grp07": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] अचूक उत्_2026-12-03T05_00_52.mp3",
+      "r_grp08": "audio/ElevenLabs_audio_elevenlabs-v4_[impressed] अगद_2026-12-03T05_00_22.mp3",
+      "r_grp09": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] अचूक उत्_2026-12-03T05_00_51.mp3",
+      "r_grp10": "audio/ElevenLabs_audio_elevenlabs-v4_[impressed] अगद_2026-12-03T05_00_31.mp3",
+      "r_grp11": "audio/ElevenLabs_audio_elevenlabs-v4_[warmly] बरोबर _2026-12-03T05_13_32.mp3",
+      "r_grp12": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] अचूक उत्_2026-12-03T05_13_19.mp3",
+      "r_grp13": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] अगदी योग_2026-12-03T05_13_19.mp3",
+      "r_grp14": "audio/ElevenLabs_audio_elevenlabs-v4_[warmly] अचूक उ_2026-12-03T05_13_05.mp3",
+      "r_grp15": "audio/ElevenLabs_audio_elevenlabs-v4_[impressed] अगद_2026-12-03T05_13_06.mp3",
+      "q_oni01": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] महाराष्ट_2026-12-03T05_18_36.mp3",
+      "q_oni02": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] कांद्याच_2026-12-03T05_18_31.mp3",
+      "q_oni03": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] कांदा पि_2026-12-03T05_18_37.mp3",
+      "q_oni04": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] काढणीनंत_2026-12-03T05_18_45.mp3",
+      "q_oni05": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] कांदा चा_2026-12-03T05_18_31.mp3",
+      "q_oni06": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] कांदा पि_2026-12-03T05_29_44.mp3",
+      "q_oni07": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] कांदा ला_2026-12-03T05_29_32.mp3",
+      "q_oni08": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] कांदा पि_2026-12-03T05_29_39.mp3",
+      "q_oni09": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] कांदा का_2026-12-03T05_30_00.mp3",
+      "q_oni10": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] बाजारपेठ_2026-12-03T05_29_34.mp3",
+      "q_oni11": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] कांदा ला_2026-12-03T05_40_26.mp3",
+      "q_oni12": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] कांदा पि_2026-12-03T05_40_41.mp3",
+      "q_oni13": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] कांदा शे_2026-12-03T05_40_27.mp3",
+      "q_oni14": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] कांदा का_2026-12-03T05_40_34.mp3",
+      "q_oni15": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] कांदा चा_2026-12-03T05_40_39.mp3",
+      "r_oni01": "audio/ElevenLabs_audio_elevenlabs-v4_[warmly] बरोबर _2026-12-03T05_22_17.mp3",
+      "r_oni02": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] अचूक उत्_2026-12-03T05_22_12.mp3",
+      "r_oni03": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] अगदी योग_2026-12-03T05_22_26.mp3",
+      "r_oni04": "audio/ElevenLabs_audio_elevenlabs-v4_[warmly] अचूक उ_2026-12-03T05_22_12.mp3",
+      "r_oni05": "audio/ElevenLabs_audio_elevenlabs-v4_[impressed] अगद_2026-12-03T05_22_16.mp3",
+      "r_oni06": "audio/ElevenLabs_audio_elevenlabs-v4_[warmly] बरोबर _2026-12-03T05_37_26.mp3",
+      "r_oni07": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] अचूक उत्_2026-12-03T05_37_31.mp3",
+      "r_oni08": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] अगदी योग_2026-12-03T05_37_32.mp3",
+      "r_oni09": "audio/ElevenLabs_audio_elevenlabs-v4_[warmly] अचूक उ_2026-12-03T05_37_44.mp3",
+      "r_oni10": "audio/ElevenLabs_audio_elevenlabs-v4_[impressed] अगद_2026-12-03T05_37_38.mp3",
+      "r_oni11": "audio/ElevenLabs_audio_elevenlabs-v4_[warmly] बरोबर _2026-12-03T05_48_39.mp3",
+      "r_oni12": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] अचूक उत्_2026-12-03T05_48_48.mp3",
+      "r_oni13": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] अगदी योग_2026-12-03T05_48_38.mp3",
+      "r_oni14": "audio/ElevenLabs_audio_elevenlabs-v4_[warmly] अचूक उ_2026-12-03T05_48_42.mp3",
+      "r_oni15": "audio/ElevenLabs_audio_elevenlabs-v4_[impressed] अगद_2026-12-03T05_48_53.mp3"
+    };
+
     let isMuted = false;
     let currentAudio = null;
     let audioPlayToken = 0;
@@ -1012,16 +1109,13 @@
     let safeStage = 0;
     let lifelinesUsed = { "5050": false, poll: false, expert: false, flip: false };
 
-    // Load manifest.json on startup
+    // Sync manifest.json on startup without wiping embedded fallback
     fetch("manifest.json?v=" + Date.now())
       .then(r => r.json())
       .then(data => {
         if (data && data.files) Object.assign(manifestMap, data.files);
       })
-      .catch(() => {
-        // Fallback path map
-        manifestMap = {};
-      });
+      .catch(() => {});
 
     function getAudioPath(key) {
       if (manifestMap && manifestMap[key]) return manifestMap[key];
@@ -1060,7 +1154,6 @@
         };
         audio.onended = finish;
         audio.onerror = () => {
-          // Graceful fallback if an MP3 file hasn't been placed in audio/ yet
           setTimeout(finish, 450);
         };
         audio.play().catch(() => {
@@ -1069,7 +1162,6 @@
       });
     }
 
-    // Subtle KBC-style Web Audio API synthesizer stingers (non-intrusive)
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     function playSynthStinger(type) {
       if (isMuted) return;
@@ -1118,8 +1210,9 @@
       if (!QUESTION_BANK[cropKey]) return;
       selectedCrop = cropKey;
       document.querySelectorAll(".crop-btn").forEach(b => b.classList.remove("selected"));
-      if (btnEl) btnEl.classList.add("selected");
-      else {
+      if (btnEl) {
+        btnEl.classList.add("selected");
+      } else {
         const matchBtn = document.querySelector(`.crop-btn[data-crop="${cropKey}"]`);
         if (matchBtn) matchBtn.classList.add("selected");
       }
@@ -1128,6 +1221,7 @@
     function showScreen(id) {
       document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
       document.getElementById(id).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function goHome() {
@@ -1150,7 +1244,7 @@
       });
     }
 
-    
+    // Immediate Welcome Commentary on App Launch
     let welcomePlayedAuto = false;
     let welcomeInProgress = false;
     async function triggerWelcomeNow(forceReplay = false) {
@@ -1169,27 +1263,34 @@
         await playClip("welcome");
       } catch (e) {}
       welcomeInProgress = false;
-      if (st) st.textContent = "✅ स्वागत पूर्ण — नोंदणी करून हॉट-सीटवर जा";
+      if (st) st.textContent = "✅ स्वागत पूर्ण — नोंदणी करून हॉट-सीटवर या";
     }
+
     function runAppStartWelcome() {
       triggerWelcomeNow(false);
       const unlockOnGesture = () => {
         if (!welcomePlayedAuto && !welcomeInProgress) {
           triggerWelcomeNow(false);
-        } else if (currentAudio && currentAudio.paused && !isMuted && currentIdx === 0 && document.getElementById("screenHome").classList.contains("active")) {
+        } else if (
+          currentAudio &&
+          currentAudio.paused &&
+          !isMuted &&
+          document.getElementById("screenHome").classList.contains("active")
+        ) {
           currentAudio.play().catch(() => {});
         }
       };
       document.addEventListener("pointerdown", unlockOnGesture, { once: true });
       document.addEventListener("keydown", unlockOnGesture, { once: true });
     }
+
     if (document.readyState === "loading") {
       document.addEventListener("DOMContentLoaded", runAppStartWelcome, { once: true });
     } else {
       runAppStartWelcome();
     }
 
-    
+    // Admin Password-Protected Participant Storage ("Aura1211")
     const PARTICIPANT_STORAGE_KEY = "krishithon_2026_participants_v1";
     const ADMIN_DATA_PASSWORD = "Aura1211";
 
@@ -1221,7 +1322,7 @@
     }
 
     function openProtectedParticipantsModal() {
-      const pwd = prompt("🔐 स्पर्धकांची माहिती पाहण्यासाठी पासवर्ड टाका:");
+      const pwd = prompt("🔐 Admin पासवर्ड प्रविष्ट करा:");
       if (pwd === null) return;
       if (pwd !== ADMIN_DATA_PASSWORD) {
         alert("❌ चुकीचा पासवर्ड! (Invalid Password)");
@@ -1263,7 +1364,7 @@
       modal.innerHTML = `
         <div style="background:#10193a;border:2px solid #00f5d4;border-radius:16px;max-width:960px;width:100%;max-height:85vh;overflow:auto;padding:20px;box-shadow:0 0 28px rgba(0,245,212,0.35);">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
-            <h3 style="color:#f5c542;font-size:1.15rem;">🔒 नोंदणीकृत स्पर्धक डेटा (${records.length})</h3>
+            <h3 style="color:#f5c542;font-size:1.15rem;">🔒 Admin — नोंदणीकृत स्पर्धक माहिती (${records.length})</h3>
             <div style="display:flex;gap:8px;">
               <button type="button" class="btn-sm" onclick="downloadParticipantsCsv()">⬇️ CSV डाउनलोड</button>
               <button type="button" class="btn-sm" style="background:#7f1d1d;border-color:#f87171;" onclick="closeProtectedParticipantsModal()">✕ बंद करा</button>
@@ -1305,8 +1406,7 @@
         );
         lines.push(vals.join(","));
       });
-      const blob = new Blob(["﻿" + lines.join("
-")], { type: "text/csv;charset=utf-8;" });
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
@@ -1315,9 +1415,12 @@
       URL.revokeObjectURL(url);
     }
 
+    // Hotseat Launch & Deterministic Q1 -> Q15 Flow
     async function startQuiz() {
       stopCurrentAudio();
       clearInterval(timerInterval);
+      welcomeInProgress = false;
+
       const nameInput = document.getElementById("inpName").value.trim();
       playerName = nameInput || "प्रगतशील शेतकरी";
       const villageVal = (document.getElementById("inpVillage")?.value || "").trim();
@@ -1340,6 +1443,7 @@
         qKey: cropKey === "grapes" ? `q_grp${String(idx + 1).padStart(2, "0")}` : `q_oni${String(idx + 1).padStart(2, "0")}`,
         rKey: cropKey === "grapes" ? `r_grp${String(idx + 1).padStart(2, "0")}` : `r_oni${String(idx + 1).padStart(2, "0")}`
       }));
+
       currentIdx = 0;
       safeStage = 0;
       isFlipped = false;
@@ -1350,29 +1454,8 @@
         if (el) el.disabled = false;
       });
 
-      const postBox = document.getElementById("postGameActions");
-      if (postBox) postBox.style.display = "none";
-
-      document.getElementById("lblPlayerName").textContent = playerName;
-      document.getElementById("lblCropName").textContent = cropObj.name;
-      document.getElementById("lblSafePoints").textContent = "०";
-
-      showScreen("screenGame");
-      renderLadder();
-
-      document.getElementById("anchorText").textContent = "सूत्रसंचालक: हॉट-सीटवर स्वागत आहे! प्रश्न १ सुरू होत आहे...";
-      await playClip("hotseat_intro");
-      await loadQuestion();
-    }));
-      currentIdx = 0;
-      safeStage = 0;
-      isFlipped = false;
-      lifelinesUsed = { "5050": false, poll: false, expert: false, flip: false };
-
-      ["ll5050", "llPoll", "llExpert", "llFlip"].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.disabled = false;
-      });
+      const rBtn = document.getElementById("btnRestart");
+      if (rBtn) rBtn.style.display = "none";
 
       document.getElementById("lblPlayerName").textContent = playerName;
       document.getElementById("lblCropName").textContent = cropObj.name;
@@ -1413,7 +1496,7 @@
         document.getElementById("txt" + letter).textContent = item.options[letter];
       });
 
-      // Play pre_2 .. pre_15 prelude for questions 2 to 15
+      // Play pre_2 .. pre_15 prelude ONLY for questions 2 to 15 (never on Q1)
       const stepNum = currentIdx + 1;
       if (currentIdx > 0 && stepNum >= 2) {
         document.getElementById("anchorText").textContent = `सूत्रसंचालक: टप्पा ${stepNum} साठी सज्ज व्हा...`;
@@ -1504,7 +1587,6 @@
       playSynthStinger("lock");
       document.getElementById("anchorText").textContent = `ऑप्शन ${chosen} लॉक केला आहे...`;
 
-      // Play lock_A .. lock_D
       await playClip(`lock_${chosen}`);
 
       const item = activeQuestions[currentIdx];
@@ -1577,7 +1659,6 @@
         document.getElementById("ll5050").disabled = true;
         await playClip("ll_5050");
         const wrongLetters = ["A", "B", "C", "D"].filter(l => l !== item.ans);
-        // Hide two wrong options
         wrongLetters.slice(0, 2).forEach(l => {
           const b = document.getElementById("opt" + l);
           b.classList.add("hidden-5050");
@@ -1622,7 +1703,7 @@
       canAnswer = false;
       const rBtn = document.getElementById("btnRestart");
       if (rBtn) rBtn.style.display = "inline-block";
-      clearInterval(timerInterval);
+
       const cropLabel = QUESTION_BANK[selectedCrop].name;
       const titleEl = document.getElementById("sumTitle");
       const subEl = document.getElementById("sumSubtitle");

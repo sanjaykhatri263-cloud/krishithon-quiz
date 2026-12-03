@@ -570,6 +570,7 @@
       <h1>कोण बनेल प्रगतशील शेतकरी?</h1>
     </div>
     <div class="header-controls">
+      <button class="btn-sm" onclick="openProtectedParticipantsModal()">🔐 स्पर्धक डेटा</button>
       <button class="btn-sm" id="btnToggleAudio" onclick="toggleMute()">🔊 आवाज चालू</button>
       <button class="btn-sm" onclick="goHome()">🏠 मुख्य स्क्रीन</button>
     </div>
@@ -617,16 +618,27 @@
           <div>
             <label for="inpRole">व्यवसाय / भूमिका</label>
             <select id="inpRole">
-              <option value="प्रगतशील शेतकरी (बागायतदार / द्राक्ष-कांदा उत्पादक)">प्रगतशील शेतकरी (बागायतदार / द्राक्ष-कांदा उत्पादक)</option>
-              <option value="लघु व मध्यम शेतकरी (पारंपरिक / कोरडवाहू शेती)">लघु व मध्यम शेतकरी (पारंपरिक / कोरडवाहू शेती)</option>
-              <option value="सेंद्रिय / नैसर्गिक शेती उत्पादक">सेंद्रिय / नैसर्गिक शेती उत्पादक</option>
-              <option value="कृषी पदवीधर / पदविका / कृषी विद्यार्थी">कृषी पदवीधर / पदविका / कृषी विद्यार्थी</option>
+              <option value="प्रगतशील शेतकरी — बागायतदार (द्राक्ष / कांदा / डाळिंब / फळबाग)">प्रगतशील शेतकरी — बागायतदार (द्राक्ष / कांदा / डाळिंब / फळबाग)</option>
+              <option value="लघु व मध्यम शेतकरी — बागायत / जिरायती / मिश्र शेती">लघु व मध्यम शेतकरी — बागायत / जिरायती / मिश्र शेती</option>
+              <option value="सेंद्रिय / नैसर्गिक / शून्य-बजेट शेती उत्पादक">सेंद्रिय / नैसर्गिक / शून्य-बजेट शेती उत्पादक</option>
+              <option value="कृषी पदवीधर / पदविका / कृषी संशोधन विद्यार्थी">कृषी पदवीधर / पदविका / कृषी संशोधन विद्यार्थी</option>
               <option value="कृषी सल्लागार / कृषी तज्ज्ञ / विस्तार अधिकारी">कृषी सल्लागार / कृषी तज्ज्ञ / विस्तार अधिकारी</option>
-              <option value="कृषी निविष्ठा विक्रेता / डीलर (खते, बियाणे, औषधे)">कृषी निविष्ठा विक्रेता / डीलर (खते, बियाणे, औषधे)</option>
-              <option value="कृषी उद्योजक / एफपीओ (FPO) / प्रक्रियादार">कृषी उद्योजक / एफपीओ (FPO) / प्रक्रियादार</option>
-              <option value="कृषी निर्यातदार / व्यापारी / खरेदीदार">कृषी निर्यातदार / व्यापारी / खरेदीदार</option>
+              <option value="कृषी निविष्ठा विक्रेता / डीलर (खते, बियाणे, जैविक/रासायनिक निविष्ठा)">कृषी निविष्ठा विक्रेता / डीलर (खते, बियाणे, जैविक/रासायनिक निविष्ठा)</option>
+              <option value="कृषी उद्योजक / एफपीओ (FPO) / शेतकरी कंपनी संचालक">कृषी उद्योजक / एफपीओ (FPO) / शेतकरी कंपनी संचालक</option>
+              <option value="कृषी प्रक्रियादार / कोल्ड स्टोरेज / पॅकहाऊस संचालक">कृषी प्रक्रियादार / कोल्ड स्टोरेज / पॅकहाऊस संचालक</option>
+              <option value="कृषी निर्यातदार / व्यापारी / अडते / खरेदीदार">कृषी निर्यातदार / व्यापारी / अडते / खरेदीदार</option>
+              <option value="सिंचन / शेती अवजारे / ड्रोन / कृषी तंत्रज्ञान व्यावसायिक">सिंचन / शेती अवजारे / ड्रोन / कृषी तंत्रज्ञान व्यावसायिक</option>
+              <option value="बँकिंग / विमा / सहकारी संस्था / सामाजिक-कृषी प्रतिनिधी">बँकिंग / विमा / सहकारी संस्था / सामाजिक-कृषी प्रतिनिधी</option>
               <option value="इतर / कृषीप्रेमी नागरिक">इतर / कृषीप्रेमी नागरिक</option>
             </select>
+          </div>
+        </div>
+
+        </div>
+        <div class="form-grid" style="margin-top:-8px;">
+          <div>
+            <label for="inpFirm">संस्था / कंपनी / फर्म / FPO नाव (ऐच्छिक)</label>
+            <input type="text" id="inpFirm" placeholder="उदा. सह्याद्री / फर्म किंवा संस्थेचे नाव" />
           </div>
         </div>
 
@@ -1138,8 +1150,6 @@
       });
     }
 
-    });
-
     
     let welcomePlayedAuto = false;
     let welcomeInProgress = false;
@@ -1151,43 +1161,209 @@
       const st = document.getElementById("autoWelcomeStatus");
       if (st) st.textContent = "🎙️ स्वागत निवेदन सुरू आहे...";
       try {
+        if (audioCtx && audioCtx.state === "suspended") {
+          await audioCtx.resume();
+        }
+      } catch (e) {}
+      try {
         await playClip("welcome");
       } catch (e) {}
       welcomeInProgress = false;
       if (st) st.textContent = "✅ स्वागत पूर्ण — नोंदणी करून हॉट-सीटवर जा";
     }
-    function scheduleImmediateWelcome() {
-      setTimeout(() => {
+    function runAppStartWelcome() {
+      triggerWelcomeNow(false);
+      const unlockOnGesture = () => {
         if (!welcomePlayedAuto && !welcomeInProgress) {
           triggerWelcomeNow(false);
-        }
-      }, 250);
-      const unlockOnce = () => {
-        if (!welcomePlayedAuto && !welcomeInProgress) {
-          triggerWelcomeNow(false);
+        } else if (currentAudio && currentAudio.paused && !isMuted && currentIdx === 0 && document.getElementById("screenHome").classList.contains("active")) {
+          currentAudio.play().catch(() => {});
         }
       };
-      document.addEventListener("pointerdown", unlockOnce, { once: true });
-      document.addEventListener("keydown", unlockOnce, { once: true });
+      document.addEventListener("pointerdown", unlockOnGesture, { once: true });
+      document.addEventListener("keydown", unlockOnGesture, { once: true });
     }
     if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", scheduleImmediateWelcome, { once: true });
+      document.addEventListener("DOMContentLoaded", runAppStartWelcome, { once: true });
     } else {
-      scheduleImmediateWelcome();
+      runAppStartWelcome();
+    }
+
+    
+    const PARTICIPANT_STORAGE_KEY = "krishithon_2026_participants_v1";
+    const ADMIN_DATA_PASSWORD = "Aura1211";
+
+    function getStoredParticipants() {
+      try {
+        const raw = localStorage.getItem(PARTICIPANT_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function recordParticipantRegistration(entry) {
+      const list = getStoredParticipants();
+      const record = {
+        id: "P-" + Date.now().toString(36).toUpperCase(),
+        timestamp: new Date().toLocaleString("en-IN"),
+        name: entry.name || "प्रगतशील शेतकरी",
+        village: entry.village || "—",
+        role: entry.role || "—",
+        firm: entry.firm || "—",
+        crop: entry.crop || "—"
+      };
+      list.push(record);
+      try {
+        localStorage.setItem(PARTICIPANT_STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    function openProtectedParticipantsModal() {
+      const pwd = prompt("🔐 स्पर्धकांची माहिती पाहण्यासाठी पासवर्ड टाका:");
+      if (pwd === null) return;
+      if (pwd !== ADMIN_DATA_PASSWORD) {
+        alert("❌ चुकीचा पासवर्ड! (Invalid Password)");
+        return;
+      }
+      renderProtectedParticipantsPanel();
+    }
+
+    function renderProtectedParticipantsPanel() {
+      const records = getStoredParticipants();
+      let modal = document.getElementById("protectedParticipantsModal");
+      if (!modal) {
+        modal = document.createElement("div");
+        modal.id = "protectedParticipantsModal";
+        modal.style.cssText =
+          "position:fixed;inset:0;z-index:9999;background:rgba(4,7,18,0.88);display:flex;align-items:center;justify-content:center;padding:16px;";
+        document.body.appendChild(modal);
+      }
+
+      const rowsHtml = records.length
+        ? records
+            .slice()
+            .reverse()
+            .map(
+              (r, i) => `
+              <tr style="border-bottom:1px solid rgba(148,163,184,0.25);">
+                <td style="padding:8px;">${records.length - i}</td>
+                <td style="padding:8px;white-space:nowrap;">${r.timestamp || ""}</td>
+                <td style="padding:8px;font-weight:700;color:#f5c542;">${r.name || ""}</td>
+                <td style="padding:8px;">${r.village || ""}</td>
+                <td style="padding:8px;">${r.role || ""}</td>
+                <td style="padding:8px;">${r.firm || ""}</td>
+                <td style="padding:8px;">${r.crop || ""}</td>
+              </tr>`
+            )
+            .join("")
+        : `<tr><td colspan="7" style="padding:16px;text-align:center;color:#94a3b8;">अद्याप कोणतीही नोंदणी जतन केलेली नाही.</td></tr>`;
+
+      modal.innerHTML = `
+        <div style="background:#10193a;border:2px solid #00f5d4;border-radius:16px;max-width:960px;width:100%;max-height:85vh;overflow:auto;padding:20px;box-shadow:0 0 28px rgba(0,245,212,0.35);">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+            <h3 style="color:#f5c542;font-size:1.15rem;">🔒 नोंदणीकृत स्पर्धक डेटा (${records.length})</h3>
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="btn-sm" onclick="downloadParticipantsCsv()">⬇️ CSV डाउनलोड</button>
+              <button type="button" class="btn-sm" style="background:#7f1d1d;border-color:#f87171;" onclick="closeProtectedParticipantsModal()">✕ बंद करा</button>
+            </div>
+          </div>
+          <div style="overflow-x:auto;">
+            <table style="width:100%;border-collapse:collapse;font-size:0.86rem;color:#f8fafc;">
+              <thead>
+                <tr style="background:#15224f;color:#72efdd;text-align:left;">
+                  <th style="padding:8px;">#</th>
+                  <th style="padding:8px;">वेळ</th>
+                  <th style="padding:8px;">नाव</th>
+                  <th style="padding:8px;">गाव / तालुका / जिल्हा</th>
+                  <th style="padding:8px;">व्यवसाय / भूमिका</th>
+                  <th style="padding:8px;">संस्था / फर्म</th>
+                  <th style="padding:8px;">पीक</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+      modal.style.display = "flex";
+    }
+
+    function closeProtectedParticipantsModal() {
+      const modal = document.getElementById("protectedParticipantsModal");
+      if (modal) modal.style.display = "none";
+    }
+
+    function downloadParticipantsCsv() {
+      const records = getStoredParticipants();
+      const headers = ["Timestamp", "Name", "Village", "Role", "Firm", "Crop"];
+      const lines = [headers.join(",")];
+      records.forEach(r => {
+        const vals = [r.timestamp, r.name, r.village, r.role, r.firm, r.crop].map(
+          v => `"${String(v ?? "").replace(/"/g, '""')}"`
+        );
+        lines.push(vals.join(","));
+      });
+      const blob = new Blob(["﻿" + lines.join("
+")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "krishithon_2026_participants.csv";
+      a.click();
+      URL.revokeObjectURL(url);
     }
 
     async function startQuiz() {
-      if (!welcomeInProgress) stopCurrentAudio();
+      stopCurrentAudio();
+      clearInterval(timerInterval);
       const nameInput = document.getElementById("inpName").value.trim();
       playerName = nameInput || "प्रगतशील शेतकरी";
+      const villageVal = (document.getElementById("inpVillage")?.value || "").trim();
+      const roleVal = (document.getElementById("inpRole")?.value || "").trim();
+      const firmVal = (document.getElementById("inpFirm")?.value || "").trim();
       const cropKey = selectedCrop || "grapes";
       const cropObj = QUESTION_BANK[cropKey] || QUESTION_BANK.grapes;
+
+      recordParticipantRegistration({
+        name: playerName,
+        village: villageVal,
+        role: roleVal,
+        firm: firmVal,
+        crop: cropObj.name
+      });
+
       activeQuestions = cropObj.questions.slice(0, 15).map((q, idx) => ({
         ...q,
         options: { ...q.options },
         qKey: cropKey === "grapes" ? `q_grp${String(idx + 1).padStart(2, "0")}` : `q_oni${String(idx + 1).padStart(2, "0")}`,
         rKey: cropKey === "grapes" ? `r_grp${String(idx + 1).padStart(2, "0")}` : `r_oni${String(idx + 1).padStart(2, "0")}`
       }));
+      currentIdx = 0;
+      safeStage = 0;
+      isFlipped = false;
+      lifelinesUsed = { "5050": false, poll: false, expert: false, flip: false };
+
+      ["ll5050", "llPoll", "llExpert", "llFlip"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.disabled = false;
+      });
+
+      const postBox = document.getElementById("postGameActions");
+      if (postBox) postBox.style.display = "none";
+
+      document.getElementById("lblPlayerName").textContent = playerName;
+      document.getElementById("lblCropName").textContent = cropObj.name;
+      document.getElementById("lblSafePoints").textContent = "०";
+
+      showScreen("screenGame");
+      renderLadder();
+
+      document.getElementById("anchorText").textContent = "सूत्रसंचालक: हॉट-सीटवर स्वागत आहे! प्रश्न १ सुरू होत आहे...";
+      await playClip("hotseat_intro");
+      await loadQuestion();
+    }));
       currentIdx = 0;
       safeStage = 0;
       isFlipped = false;
@@ -1208,20 +1384,6 @@
       document.getElementById("anchorText").textContent = "सूत्रसंचालक: हॉट-सीटवर स्वागत आहे! प्रश्न १ सुरू होत आहे...";
       await playClip("hotseat_intro");
       await loadQuestion();
-    });
-
-      document.getElementById("lblPlayerName").textContent = playerName;
-      document.getElementById("lblCropName").textContent = cropObj.name;
-      document.getElementById("lblSafePoints").textContent = "०";
-
-      showScreen("screenGame");
-      renderLadder();
-
-      document.getElementById("anchorText").textContent = "सूत्रसंचालक: हॉट-सीटवर स्वागत आहे! खेळ सुरू होत आहे...";
-      document.getElementById("anchorText").textContent = "सूत्रसंचालक: हॉट-सीटवर स्वागत आहे! खेळ सुरू होत आहे...";
-      document.getElementById("anchorText").textContent = "सूत्रसंचालक: हॉट-सीटवर स्वागत आहे! प्रश्न १ सुरू होत आहे...";
-      await playClip("hotseat_intro");
-      loadQuestion();
     }
 
     async function loadQuestion() {

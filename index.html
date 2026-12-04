@@ -696,7 +696,7 @@
           </div>
         </div>
 
-        <div class="crop-section-title">कोण बनेल करोडपती शेतकरी? — पीक विभाग निवडा (सध्या २ प्रमुख पिके सक्रिय आहेत):</div>
+        <div class="crop-section-title">KBC</div>
         <p style="font-size:0.84rem;color:#cbd5e1;margin:-6px 0 12px;padding:8px 12px;border-radius:8px;background:rgba(7,13,36,0.78);border-left:3px solid #f5c542;">
           <strong>Disclaimer:</strong> No real money involved &amp; is ment for knowledge (कोणतेही प्रत्यक्ष पैसे गुंतवलेले नाहीत; हा उपक्रम केवळ ज्ञानासाठी आहे).
         </p>
@@ -1341,7 +1341,7 @@
       });
     }
 
-    // Welcome Commentary: Plays on App Open (or first Home tap) & on "पुन्हा ऐका" button; strictly disabled once Hotseat starts
+    // Zero-lag Welcome Commentary on App Open + Replay via "पुन्हा ऐका"
     let welcomePlayedSuccess = false;
     let welcomeInProgress = false;
     let gameStarted = false;
@@ -1353,6 +1353,19 @@
         document.removeEventListener(evt, welcomeGestureHandler, { capture: true });
       });
       welcomeGestureHandler = null;
+    }
+
+    function primeWelcomeAudioElement() {
+      const player = document.getElementById("globalAudioPlayer");
+      if (!player || isMuted) return null;
+      const targetUrl = getAudioPath("welcome");
+      if (!player.src || !player.src.endsWith(encodeURI(manifestMap["welcome"] || "").split("/").pop())) {
+        try {
+          player.src = targetUrl;
+          player.load();
+        } catch (e) {}
+      }
+      return player;
     }
 
     async function triggerWelcomeNow(forceReplay = false) {
@@ -1381,54 +1394,11 @@
 
       try {
         if (audioCtx && audioCtx.state === "suspended") {
-          await audioCtx.resume();
+          audioCtx.resume().catch(() => {});
         }
       } catch (e) {}
 
-      let result = "blocked";
-      if (!forceReplay && typeof preloadedWelcomeAudio !== "undefined" && preloadedWelcomeAudio && preloadedWelcomeAudio.src) {
-        stopCurrentAudio();
-        const myToken = audioPlayToken;
-        result = await new Promise((resolve) => {
-          if (isMuted) {
-            setTimeout(() => resolve("muted"), 150);
-            return;
-          }
-          const player = document.getElementById("globalAudioPlayer") || preloadedWelcomeAudio;
-          currentAudio = player;
-          let settled = false;
-          const finish = (status = "ended") => {
-            if (!settled && myToken === audioPlayToken) {
-              settled = true;
-              player.onended = null;
-              player.onerror = null;
-              if (status !== "ended") {
-                try { player.pause(); player.removeAttribute("src"); player.load(); } catch (e) {}
-              }
-              currentAudio = null;
-              resolve(status);
-            }
-          };
-          player.onended = () => finish("ended");
-          player.onerror = () => finish("error");
-          try {
-            if (player.src !== preloadedWelcomeAudio.src) {
-              player.src = preloadedWelcomeAudio.src;
-            }
-            const p = player.play();
-            if (p && typeof p.then === "function") {
-              p.catch(() => finish("blocked"));
-            }
-          } catch (e) {
-            finish("blocked");
-          }
-        });
-        if (result === "error") {
-          result = await playClip("welcome");
-        }
-      } else {
-        result = await playClip("welcome");
-      }
+      const result = await playClip("welcome");
       welcomeInProgress = false;
 
       if (!document.getElementById("screenHome")?.classList.contains("active") || (gameStarted && !forceReplay)) {
@@ -1449,6 +1419,7 @@
     }
 
     function runAppStartWelcome() {
+      primeWelcomeAudioElement();
       triggerWelcomeNow(false);
 
       welcomeGestureHandler = (ev) => {
@@ -1461,6 +1432,7 @@
           return;
         }
         if (document.getElementById("screenHome")?.classList.contains("active")) {
+          // Kick off playback immediately on first gesture with zero extra delay
           triggerWelcomeNow(false);
         } else {
           detachWelcomeGestureListeners();
@@ -1476,20 +1448,6 @@
       document.addEventListener("DOMContentLoaded", runAppStartWelcome, { once: true });
     } else {
       runAppStartWelcome();
-    }
-
-    // Admin Password-Protected Participant Storage ("Aura1211")
-    const PARTICIPANT_STORAGE_KEY = "krishithon_2026_participants_v1";
-    const ADMIN_DATA_PASSWORD = "Aura1211";
-
-    function getStoredParticipants() {
-      try {
-        const raw = localStorage.getItem(PARTICIPANT_STORAGE_KEY);
-        const parsed = raw ? JSON.parse(raw) : [];
-        return Array.isArray(parsed) ? parsed : [];
-      } catch (e) {
-        return [];
-      }
     }
 
     function recordParticipantRegistration(entry) {

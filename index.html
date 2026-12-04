@@ -1342,17 +1342,23 @@
     let lifelinesUsed = { "5050": false, poll: false, expert: false, flip: false };
     let summaryReady = false;
 
-    // Sync manifest.json on startup only for keys not already locked in manifestMap
-    fetch("manifest.json?v=" + Date.now())
-      .then(r => r.json())
-      .then(data => {
-        if (data && data.files) {
-          Object.keys(data.files).forEach(k => {
-            if (!manifestMap[k]) manifestMap[k] = data.files[k];
-          });
-        }
+    // Load manifest.json as the authoritative audio map before any quiz audio can play.
+    // The embedded map remains a fallback only if the network request fails.
+    const manifestReady = fetch("manifest.json?v=" + Date.now(), { cache: "no-store" })
+      .then(response => {
+        if (!response.ok) throw new Error("Audio manifest HTTP " + response.status);
+        return response.json();
       })
-      .catch(() => {});
+      .then(data => {
+        if (!data || !data.files) throw new Error("Audio manifest has no files map");
+        Object.assign(manifestMap, data.files);
+        console.info("KRISHITHON audio manifest loaded:", Object.keys(data.files).length, "audio keys");
+        return true;
+      })
+      .catch(error => {
+        console.warn("Using embedded audio map; manifest load failed:", error);
+        return false;
+      });
 
     function getAudioPath(key) {
       let raw = "";
@@ -1837,6 +1843,10 @@
       clearInterval(timerInterval);
       quizRunToken++;
       const myRun = quizRunToken;
+
+      // Do not start the quiz until the authoritative audio map has loaded (or failed).
+      await manifestReady;
+      if (myRun !== quizRunToken) return;
 
       const nameInput = document.getElementById("inpName").value.trim();
       playerName = nameInput || "प्रगतशील शेतकरी";

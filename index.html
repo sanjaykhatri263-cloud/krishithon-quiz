@@ -658,7 +658,7 @@
       </div>
 
       <div class="welcome-card">
-        <h2>कोण बनेल करोडपती शेतकरी? (Kon Banel Crorepati Shetkari)</h2>
+        <h2>KBC</h2>
         <p class="subtitle">आपली माहिती भरा आणि उपलब्ध पिकाचा विभाग निवडून हॉट-सीटवर या!</p>
 
         <div class="form-grid">
@@ -1618,6 +1618,8 @@
 
       const rBtn = document.getElementById("btnRestart");
       if (rBtn) rBtn.style.display = "none";
+      const expBox = document.getElementById("explanationBox");
+      if (expBox) { expBox.style.display = "none"; expBox.innerHTML = ""; }
 
       document.getElementById("lblPlayerName").textContent = playerName;
       document.getElementById("lblCropName").textContent = cropObj.name;
@@ -1662,6 +1664,7 @@
       ["A", "B", "C", "D"].forEach(letter => {
         const btn = document.getElementById("opt" + letter);
         btn.className = "opt-btn";
+        btn.classList.remove("hidden-5050", "locked", "correct", "wrong");
         btn.disabled = true;
         document.getElementById("txt" + letter).textContent = item.options[letter];
       });

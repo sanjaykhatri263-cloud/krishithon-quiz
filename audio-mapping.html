@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KRISHITHON Audio Mapping Checker</title>
+<style>
+:root{color-scheme:dark;--bg:#080d20;--panel:#121d3c;--gold:#f5c542;--muted:#aab6d3;--line:#304064}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#080d20,#14224a);color:#f7f8ff;font:16px system-ui,sans-serif}
+header{padding:20px 16px;background:#080d20;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+h1{font-size:21px;margin:0 0 6px;color:var(--gold)}p{margin:5px 0;color:var(--muted);font-size:14px}
+main{max-width:850px;margin:auto;padding:14px}
+.notice{background:#182747;border:1px solid #52678d;padding:12px;border-radius:12px;margin-bottom:14px}
+.tabs{display:flex;gap:8px;margin:12px 0}.tabs button,.action{border:0;border-radius:9px;padding:11px 14px;font-weight:700;background:#26385e;color:white}
+.tabs button.active,.action.primary{background:var(--gold);color:#171717}
+.clip{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}
+.cliptop{display:flex;justify-content:space-between;gap:10px;align-items:center}.key{font-weight:800;color:var(--gold)}
+.filename{font-size:12px;color:var(--muted);overflow-wrap:anywhere;margin:8px 0}
+audio{width:100%;height:40px;margin:6px 0}
+select{width:100%;padding:12px;border-radius:8px;background:#081329;color:white;border:1px solid #61749a;font-size:16px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.action{cursor:pointer}
+#output{width:100%;min-height:170px;background:#050a18;color:#b9f7d7;border:1px solid var(--line);border-radius:9px;padding:10px;font:12px monospace}
+small{color:var(--muted)}.hidden{display:none}
+</style></head>
+<body>
+<header><h1>KRISHITHON – Audio Mapping Checker</h1><p>Listen to each recording and select the question it actually speaks.</p></header>
+<main>
+<div class="notice"><b>How to use:</b><p>Tap Play on a recording. Listen to the spoken question, then select its correct question number. Do this for Grapes and Onion. At the end, tap <b>Export verified mapping</b> and send the text to ChatGPT. This page does not change your live quiz.</p></div>
+<div class="tabs"><button id="grapesTab" class="active" onclick="showCrop('grp')">🍇 Grapes</button><button id="onionTab" onclick="showCrop('oni')">🧅 Onion</button></div>
+<div id="status">Loading audio list…</div><div id="clips"></div>
+<div class="actions"><button class="action primary" onclick="exportMap()">Export verified mapping</button><button class="action" onclick="resetCrop()">Reset this crop</button></div>
+<textarea id="output" placeholder="Your verified mapping will appear here…"></textarea>
+<p><small>Tip: The filename is shown only to help distinguish recordings. It is not assumed to indicate the spoken question.</small></p>
+</main>
+<script>
+let manifest={},crop='grp',assignments={};
+const labels={grp:'Grapes',oni:'Onion'};
+function key(c,n){return 'q_'+c+String(n).padStart(2,'0')}
+function showCrop(c){crop=c;document.getElementById('grapesTab').classList.toggle('active',c==='grp');document.getElementById('onionTab').classList.toggle('active',c==='oni');render()}
+function render(){
+ const host=document.getElementById('clips');host.innerHTML='';
+ const keys=Object.keys(manifest.files||{}).filter(k=>k.startsWith('q_'+crop)).sort();
+ document.getElementById('status').textContent=labels[crop]+' — '+keys.length+' recordings';
+ keys.forEach(k=>{
+  const path=manifest.files[k],saved=assignments[k]||k;
+  const card=document.createElement('section');card.className='clip';
+  const top=document.createElement('div');top.className='cliptop';
+  const title=document.createElement('span');title.className='key';title.textContent='Current key: '+k;
+  const assigned=document.createElement('span');assigned.textContent='Maps to: '+(assignments[k]||'not changed');assigned.style.fontSize='12px';assigned.style.color='#b9f7d7';
+  top.append(title,assigned);card.append(top);
+  const file=document.createElement('div');file.className='filename';file.textContent=path.split('/').pop();card.append(file);
+  const audio=document.createElement('audio');audio.controls=true;audio.preload='none';audio.src=path;card.append(audio);
+  const select=document.createElement('select');
+  for(let n=1;n<=15;n++){const opt=document.createElement('option');opt.value=key(crop,n);opt.textContent=labels[crop]+' question '+n;select.append(opt)}
+  select.value=saved;select.addEventListener('change',()=>{assignments[k]=select.value;assigned.textContent='Maps to: '+select.value;});
+  card.append(select);host.append(card);
+ });
+}
+function resetCrop(){Object.keys(assignments).filter(k=>k.startsWith('q_'+crop)).forEach(k=>delete assignments[k]);render()}
+function exportMap(){
+ const out={note:'Each source key is the existing manifest key; value is the verified logical question key.',assignments};
+ document.getElementById('output').value=JSON.stringify(out,null,2);
+ document.getElementById('output').scrollIntoView({behavior:'smooth',block:'center'});
+}
+fetch('./manifest.json?mappingcheck='+Date.now()).then(r=>{if(!r.ok)throw Error('manifest not found');return r.json()}).then(m=>{manifest=m;render()}).catch(e=>{document.getElementById('status').textContent='Could not load manifest.json: '+e.message});
+</script>
+</body></html>

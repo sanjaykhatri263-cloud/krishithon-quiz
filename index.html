@@ -1911,7 +1911,9 @@
       updateProgressBar();
 
       document.getElementById("anchorText").textContent = "सूत्रसंचालक: हॉट-सीटवर स्वागत आहे! प्रश्न १ सुरू होत आहे...";
-      await playClip("hotseat_intro");
+      // No dedicated Hotseat intro asset is currently available. Do not reuse the
+      // incorrectly mapped ऐतिहासिक… clip; proceed directly to Q1 audio.
+      console.info("Hotseat intro skipped: no dedicated intro audio asset.");
       if (myRun !== quizRunToken || !document.getElementById("screenGame")?.classList.contains("active")) return;
       // Reassert Q1 after the intro; no stale navigation can advance the new run.
       currentIdx = 0;

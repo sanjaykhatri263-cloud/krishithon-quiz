@@ -723,7 +723,7 @@
           </button>
         </div>
 
-        <button type="button" class="btn-primary" onclick="startQuiz()">हॉट-सीटवर खेळ सुरू करा ▶</button>
+        <button type="button" id="btnStartHotseat" class="btn-primary" onclick="startQuiz()">हॉट-सीटवर खेळ सुरू करा ▶</button>
       </div>
     </section>
 
@@ -1161,11 +1161,15 @@
     let safeStage = 0;
     let lifelinesUsed = { "5050": false, poll: false, expert: false, flip: false };
 
-    // Sync manifest.json on startup without wiping embedded fallback
+    // Sync manifest.json on startup only for keys not already locked in manifestMap
     fetch("manifest.json?v=" + Date.now())
       .then(r => r.json())
       .then(data => {
-        if (data && data.files) Object.assign(manifestMap, data.files);
+        if (data && data.files) {
+          Object.keys(data.files).forEach(k => {
+            if (!manifestMap[k]) manifestMap[k] = data.files[k];
+          });
+        }
       })
       .catch(() => {});
 
@@ -1302,14 +1306,19 @@
       });
     }
 
-    // Welcome Commentary: Plays on Main Screen ONLY; cancels immediately if Hotseat is clicked
+    // Preload welcome audio immediately on script evaluation
+    const preloadedWelcomeAudio = new Audio(getAudioPath("welcome"));
+    preloadedWelcomeAudio.preload = "auto";
+
+    // Welcome Commentary: Starts immediately when app opens; never plays after Hotseat starts
     let welcomePlayedSuccess = false;
     let welcomeInProgress = false;
     let gameStarted = false;
 
     async function triggerWelcomeNow(forceReplay = false) {
       const homeActive = document.getElementById("screenHome")?.classList.contains("active");
-      if (!homeActive || (gameStarted && !forceReplay)) return;
+      if (!homeActive) return;
+      if (gameStarted && !forceReplay) return;
       if (welcomeInProgress) return;
       if (welcomePlayedSuccess && !forceReplay) return;
 
@@ -1326,11 +1335,12 @@
       const result = await playClip("welcome");
       welcomeInProgress = false;
 
-      // Do not update or continue if user already moved into the quiz screen
-      if (!document.getElementById("screenHome")?.classList.contains("active")) return;
+      if (!document.getElementById("screenHome")?.classList.contains("active") || (gameStarted && !forceReplay)) {
+        return;
+      }
 
       if (result === "blocked") {
-        if (st) st.textContent = "👆 स्वागत ऐकण्यासाठी स्क्रीनवर कुठेही स्पर्श करा किंवा 'स्वागत ऐका' दाबा";
+        if (st) st.textContent = "👆 स्वागत ऐकण्यासाठी स्क्रीनवर स्पर्श करा किंवा 'स्वागत ऐका' दाबा";
       } else {
         welcomePlayedSuccess = true;
         if (st) st.textContent = "✅ स्वागत पूर्ण — नोंदणी करून हॉट-सीटवर या";
@@ -1339,18 +1349,24 @@
 
     function runAppStartWelcome() {
       triggerWelcomeNow(false);
+      setTimeout(() => {
+        if (!gameStarted && !welcomePlayedSuccess && !welcomeInProgress) {
+          triggerWelcomeNow(false);
+        }
+      }, 150);
 
       const unlockOnFirstTap = (ev) => {
         if (gameStarted || welcomePlayedSuccess || welcomeInProgress) return;
-        // If user clicked directly on Hotseat button, let startQuiz() take over immediately without playing welcome
-        if (ev && ev.target && ev.target.closest && ev.target.closest("#btnStartHotseat")) return;
+        const target = ev && ev.target;
+        if (target && target.closest && (target.closest("#btnStartHotseat") || target.closest("header"))) return;
         if (document.getElementById("screenHome")?.classList.contains("active")) {
           triggerWelcomeNow(false);
         }
       };
 
-      document.addEventListener("pointerdown", unlockOnFirstTap, { capture: true });
-      document.addEventListener("keydown", unlockOnFirstTap, { capture: true });
+      ["pointerdown", "touchstart", "click", "keydown"].forEach(evt => {
+        document.addEventListener(evt, unlockOnFirstTap, { capture: true, passive: true });
+      });
     }
 
     if (document.readyState === "loading") {

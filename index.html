@@ -210,6 +210,42 @@
       color: #e2e8f0;
     }
 
+    .kbc-title { display: flex; flex-direction: column; align-items: center; line-height: 1.25; }
+    .kbc-title .kbc-mr { font-size: 1.15rem; font-weight: 700; }
+    .kbc-title .kbc-en { font-size: 2.2rem; font-weight: 900; letter-spacing: 3px; }
+
+    .splash-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: radial-gradient(circle at top, #172663 0%, rgba(4, 7, 21, 0.97) 72%);
+    }
+    .splash-gate.splash-hidden { display: none; }
+    .splash-card {
+      max-width: 460px;
+      width: 100%;
+      text-align: center;
+      background: var(--bg-panel);
+      border: 1.5px solid rgba(0, 245, 212, 0.55);
+      border-radius: 18px;
+      padding: 26px;
+      box-shadow: 0 0 22px rgba(0, 245, 212, 0.2), 0 16px 40px rgba(0, 0, 0, 0.55);
+    }
+    .splash-title { color: var(--gold); font-size: 1.4rem; font-weight: 800; margin-bottom: 10px; }
+    .splash-card p { color: #cbd5e1; font-size: 0.95rem; margin-bottom: 18px; }
+    .splash-card .btn-primary { width: 100%; }
+    .splash-skip {
+      margin-top: 12px;
+      background: none;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      text-decoration: underline;
+    }
+
     /* Registration & Crop Selection */
     .welcome-card {
       max-width: 780px;
@@ -622,6 +658,14 @@
 </head>
 <body>
   <audio id="globalAudioPlayer" preload="auto" playsinline></audio>
+  <div id="splashGate" class="splash-gate">
+    <div class="splash-card">
+      <div class="splash-title">🎙️ स्वागत निवेदन</div>
+      <p>आवाज सुरू करण्यासाठी एकदा बटण दाबा. ब्राउझर नियमांनुसार पहिल्या स्पर्शानंतरच आवाज सुरू होतो.</p>
+      <button type="button" class="btn-primary" onclick="playWelcome()">▶ स्वागत ऐका</button>
+      <button type="button" class="splash-skip" onclick="hideSplash()">वगळा ➔</button>
+    </div>
+  </div>
   <header>
     <div class="brand">
       <span class="badge">KRISHITHON 2026</span>
@@ -652,13 +696,13 @@
         <div class="k-neon-sub">INDIA'S PREMIER AGRICULTURE EXPO</div>
         <div class="k-neon-pillars">KNOWLEDGE - INNOVATION - BUSINESS</div>
         <div class="k-welcome-strip">
-          <span id="autoWelcomeStatus">🎙️ स्वागत निवेदन सुरू होत आहे...</span>
+          <span id="autoWelcomeStatus">🎙️ स्वागत निवेदनासाठी 'स्वागत ऐका' दाबा</span>
           <button type="button" id="btnReplayWelcome" class="btn-sm" onclick="triggerWelcomeNow(true)">🔊 पुन्हा ऐका</button>
         </div>
       </div>
 
       <div class="welcome-card">
-        <h2>KBC</h2>
+        <h2 class="kbc-title"><span class="kbc-mr">कोण बनेल</span><span class="kbc-en">KBC</span><span class="kbc-mr">प्रगतशील शेतकरी?</span></h2>
         <p class="subtitle">आपली माहिती भरा आणि उपलब्ध पिकाचा विभाग निवडून हॉट-सीटवर या!</p>
 
         <div class="form-grid">
@@ -767,7 +811,6 @@
 
           <div class="action-row">
             <button type="button" class="btn-quit" id="btnQuit" onclick="quitGame()">खेळ थांबवा (Quit)</button>
-            <button type="button" id="btnRestart" class="btn-primary" style="display:none;margin-top:10px;" onclick="startQuiz()">🔄 पुन्हा खेळ सुरू करा (Restart)</button>
             <button type="button" class="btn-next" id="btnNext" onclick="nextQuestion()">पुढील प्रश्न ➔</button>
           </div>
         </div>
@@ -785,6 +828,7 @@
         <h2 id="sumTitle">अभिनंदन!</h2>
         <p id="sumSubtitle" class="subtitle"></p>
         <div class="summary-stats" id="sumStats"></div>
+        <button type="button" id="btnRestart" class="btn-primary" style="display:none;margin-top:10px;" onclick="startQuiz()">🔄 पुन्हा खेळ सुरू करा (Restart)</button>
         <button type="button" class="btn-primary" onclick="goHome()">पुन्हा खेळा / नवीन स्पर्धक</button>
       </div>
     </section>
@@ -830,7 +874,7 @@
             exp: "संतुलित अन्नद्रव्ये व पाण्याचे योग्य नियोजन. यामुळे वेलींतील अन्नरसाचा समतोल राहून घड जिरण्याचे प्रमाण कमी होते."
           },
           {
-            qKey: "q_grp03", rKey: "r_grp03",
+            qKey: "q_grp05", rKey: "r_grp03",
             q: "द्राक्ष छाटणीदरम्यान कात्री व साधनांचे निर्जंतुकीकरण करणे का आवश्यक असते?",
             options: { A: "रोगांचा प्रसार रोखण्यासाठी", B: "कात्री धारदार राहण्यासाठी", C: "वेलीची उंची वाढवण्यासाठी", D: "पानांचा रंग बदलण्यासाठी" },
             ans: "A",
@@ -844,7 +888,7 @@
             exp: "शेतातील उष्णता काढून टिकवणक्षमता वाढवण्यासाठी. प्री-कूलिंगमुळे द्राक्षांची श्वसनक्रिया मंदावते आणि वाहतूक व निर्यातीदरम्यान घड ताजे राहतात."
           },
           {
-            qKey: "q_grp05", rKey: "r_grp05",
+            qKey: "q_grp03", rKey: "r_grp05",
             q: "खरड छाटणीनंतर सुदृढ व एकसमान घड निर्मितीसाठी कोणती क्रिया अत्यंत महत्त्वाची मानली जाते?",
             options: { A: "तण वाढू देणे", B: "खते बंद करणे", C: "सब-केन व्यवस्थापन", D: "जादा पाणी देणे" },
             ans: "C",
@@ -922,7 +966,7 @@
           }
         ],
         flipQuestion: {
-          qKey: "q_grp05", rKey: "r_grp05",
+          qKey: "q_grp03", rKey: "r_grp05",
           q: "खरड छाटणीनंतर सुदृढ व एकसमान घड निर्मितीसाठी कोणती क्रिया अत्यंत महत्त्वाची मानली जाते?",
           options: { A: "तण वाढू देणे", B: "खते बंद करणे", C: "सब-केन व्यवस्थापन", D: "जादा पाणी देणे" },
           ans: "C",
@@ -1050,102 +1094,14 @@
     };
 
     // Audio & Web Audio API Engine
-    let manifestMap = {
-      "welcome": "audio/ElevenLabs_audio_elevenlabs-v4_[warmly] नमस्का_2026-12-02T14_03_34.mp3",
-      "hotseat_intro": "audio/ElevenLabs_audio_elevenlabs-v4_[dramatic] ऐतिह_2026-12-02T14_33_13.mp3",
-      "pre_2": "audio/ElevenLabs_audio_elevenlabs-v4_[giggles] जरा ज_2026-12-02T14_03_41.mp3",
-      "pre_3": "audio/ElevenLabs_audio_elevenlabs-v4_[warmly] खूप छा_2026-12-02T14_03_47.mp3",
-      "pre_4": "audio/ElevenLabs_audio_elevenlabs-v4_[impressed] शाब_2026-12-02T14_03_40.mp3",
-      "pre_5": "audio/ElevenLabs_audio_elevenlabs-v4_[impressed] अप्_2026-12-02T14_25_35.mp3",
-      "pre_6": "audio/ElevenLabs_audio_elevenlabs-v4_[excited] कमाल _2026-12-02T14_25_06.mp3",
-      "pre_7": "audio/ElevenLabs_audio_elevenlabs-v4_[impressed] खूप_2026-12-02T14_25_06.mp3",
-      "pre_8": "audio/ElevenLabs_audio_elevenlabs-v4_[warmly] प्रत्य_2026-12-02T14_25_21.mp3",
-      "pre_9": "audio/ElevenLabs_audio_elevenlabs-v4_[dramatic] आता _2026-12-02T14_32_52.mp3",
-      "pre_10": "audio/ElevenLabs_audio_elevenlabs-v4_[impressed] खूप_2026-12-02T14_32_54.mp3",
-      "pre_11": "audio/ElevenLabs_audio_elevenlabs-v4_[dramatic] अप्र_2026-12-02T14_32_43.mp3",
-      "pre_12": "audio/ElevenLabs_audio_elevenlabs-v4_[dramatic] अद्भ_2026-12-02T14_32_43.mp3",
-      "pre_13": "audio/ElevenLabs_audio_elevenlabs-v4_[excited] सुरक्_2026-12-02T13_29_05.mp3",
-      "pre_14": "audio/ElevenLabs_audio_elevenlabs-v4_[excited] कमाल _2026-12-02T13_29_10.mp3",
-      "pre_15": "audio/ElevenLabs_audio_elevenlabs-v3_[dramatic pause_2026-12-02T14_49_16.mp3",
-      "sec_20": "audio/ElevenLabs_audio_elevenlabs-v3_[calm] शांतपणे _2026-12-02T14_49_21.mp3",
-      "sec_10": "audio/ElevenLabs_audio_elevenlabs-v3_[urgent] फक्त द_2026-12-02T14_49_20.mp3",
-      "lock_A": "audio/ElevenLabs_audio_elevenlabs-v3_[dramatic] संगण_2026-12-02T14_49_18.mp3",
-      "lock_B": "audio/ElevenLabs_audio_elevenlabs-v3_[dramatic] संगण_2026-12-02T14_49_14.mp3",
-      "lock_C": "audio/ElevenLabs_audio_elevenlabs-v3_[dramatic] संगण_2026-12-02T14_53_33.mp3",
-      "lock_D": "audio/ElevenLabs_audio_elevenlabs-v3_[dramatic] संगण_2026-12-02T14_53_18.mp3",
-      "correct_1": "audio/ElevenLabs_audio_elevenlabs-v3_[impressed] वाह_2026-12-02T14_53_18.mp3",
-      "correct_2": "audio/ElevenLabs_audio_elevenlabs-v3_[excited] शाब्ब_2026-12-02T14_53_38.mp3",
-      "correct_3": "audio/ElevenLabs_audio_elevenlabs-v3_[excited] अद्भु_2026-12-02T14_53_23.mp3",
-      "correct_safe": "audio/ElevenLabs_audio_elevenlabs-v3_[excited] अप्रत_2026-12-02T15_04_16.mp3",
-      "correct_grand": "audio/ElevenLabs_audio_elevenlabs-v3_[amazed] अद्भुत_2026-12-02T15_04_15.mp3",
-      "wrong": "audio/ElevenLabs_audio_elevenlabs-v3_[sympathetic] अ_2026-12-02T15_04_29.mp3",
-      "timeout": "audio/ElevenLabs_audio_elevenlabs-v3_[gentle] अरेरे,_2026-12-02T15_04_12.mp3",
-      "quit": "audio/ElevenLabs_audio_elevenlabs-v3_[warmly] उत्तम _2026-12-02T15_09_38.mp3",
-      "ll_5050": "audio/ElevenLabs_audio_elevenlabs-v3_[approving] चाण_2026-12-02T15_09_41.mp3",
-      "ll_poll": "audio/ElevenLabs_audio_elevenlabs-v3_[curious] अगदी _2026-12-02T15_09_25.mp3",
-      "ll_expert": "audio/ElevenLabs_audio_elevenlabs-v3_[respectful] अत_2026-12-02T15_09_28.mp3",
-      "ll_flip": "audio/ElevenLabs_audio_elevenlabs-v3_[reassuring] का_2026-12-02T15_09_24.mp3",
-      "q_grp01": "audio/ElevenLabs_audio_elevenlabs-v3_[calm] निफाड, द_2026-12-02T15_26_27.mp3",
-      "q_grp02": "audio/ElevenLabs_audio_elevenlabs-v3_[calm] नाशिकच्य_2026-12-02T15_26_34.mp3",
-      "q_grp03": "audio/ElevenLabs_audio_elevenlabs-v3_[calm] खरड छाटण_2026-12-02T15_26_41.mp3",
-      "q_grp04": "audio/ElevenLabs_audio_elevenlabs-v3_[calm] द्राक्ष _2026-12-02T15_26_26.mp3",
-      "q_grp05": "audio/ElevenLabs_audio_elevenlabs-v3_[calm] द्राक्षा_2026-12-02T15_26_49.mp3",
-      "q_grp06": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] द्राक्ष _2026-12-03T04_51_19.mp3",
-      "q_grp07": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] द्राक्ष _2026-12-03T04_51_30.mp3",
-      "q_grp08": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] निर्यातक_2026-12-03T04_51_44.mp3",
-      "q_grp09": "audio/ElevenLabs_audio_elevenlabs-v4_नाशिकच्या द्राक_2026-12-02T12_09_23.mp3",
-      "q_grp10": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] द्राक्ष _2026-12-03T04_51_27.mp3",
-      "q_grp11": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] द्राक्ष _2026-12-03T05_05_29.mp3",
-      "q_grp12": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] द्राक्ष _2026-12-03T05_05_29 (1).mp3",
-      "q_grp13": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] द्राक्ष _2026-12-03T05_05_40.mp3",
-      "q_grp14": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] द्राक्षे_2026-12-03T05_06_13.mp3",
-      "q_grp15": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] काढणीनंत_2026-12-03T05_05_44.mp3",
-      "r_grp01": "audio/ElevenLabs_audio_elevenlabs-v3_[impressed] अचू_2026-12-02T15_42_18.mp3",
-      "r_grp02": "audio/ElevenLabs_audio_elevenlabs-v3_[warmly] बरोबर _2026-12-02T15_41_48.mp3",
-      "r_grp03": "audio/ElevenLabs_audio_elevenlabs-v3_[calm] अगदी योग_2026-12-02T15_41_49.mp3",
-      "r_grp04": "audio/ElevenLabs_audio_elevenlabs-v3_[calm] अचूक उत्_2026-12-02T15_42_01.mp3",
-      "r_grp05": "audio/ElevenLabs_audio_elevenlabs-v3_[impressed] अगद_2026-12-02T15_42_03.mp3",
-      "r_grp06": "audio/ElevenLabs_audio_elevenlabs-v4_[warmly] बरोबर _2026-12-03T05_00_23.mp3",
-      "r_grp07": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] अचूक उत्_2026-12-03T05_00_52.mp3",
-      "r_grp08": "audio/ElevenLabs_audio_elevenlabs-v4_[impressed] अगद_2026-12-03T05_00_22.mp3",
-      "r_grp09": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] अचूक उत्_2026-12-03T05_00_51.mp3",
-      "r_grp10": "audio/ElevenLabs_audio_elevenlabs-v4_[impressed] अगद_2026-12-03T05_00_31.mp3",
-      "r_grp11": "audio/ElevenLabs_audio_elevenlabs-v4_[warmly] बरोबर _2026-12-03T05_13_32.mp3",
-      "r_grp12": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] अचूक उत्_2026-12-03T05_13_19.mp3",
-      "r_grp13": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] अगदी योग_2026-12-03T05_13_19.mp3",
-      "r_grp14": "audio/ElevenLabs_audio_elevenlabs-v4_[warmly] अचूक उ_2026-12-03T05_13_05.mp3",
-      "r_grp15": "audio/ElevenLabs_audio_elevenlabs-v4_[impressed] अगद_2026-12-03T05_13_06.mp3",
-      "q_oni01": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] महाराष्ट_2026-12-03T05_18_36.mp3",
-      "q_oni02": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] कांद्याच_2026-12-03T05_18_31.mp3",
-      "q_oni03": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] कांदा पि_2026-12-03T05_18_37.mp3",
-      "q_oni04": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] काढणीनंत_2026-12-03T05_18_45.mp3",
-      "q_oni05": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] कांदा चा_2026-12-03T05_18_31.mp3",
-      "q_oni06": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] कांदा पि_2026-12-03T05_29_44.mp3",
-      "q_oni07": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] कांदा ला_2026-12-03T05_29_32.mp3",
-      "q_oni08": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] कांदा पि_2026-12-03T05_29_39.mp3",
-      "q_oni09": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] कांदा का_2026-12-03T05_30_00.mp3",
-      "q_oni10": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] बाजारपेठ_2026-12-03T05_29_34.mp3",
-      "q_oni11": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] कांदा ला_2026-12-03T05_40_26.mp3",
-      "q_oni12": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] कांदा पि_2026-12-03T05_40_41.mp3",
-      "q_oni13": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] कांदा शे_2026-12-03T05_40_27.mp3",
-      "q_oni14": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] कांदा का_2026-12-03T05_40_34.mp3",
-      "q_oni15": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] कांदा चा_2026-12-03T05_40_39.mp3",
-      "r_oni01": "audio/ElevenLabs_audio_elevenlabs-v4_[warmly] बरोबर _2026-12-03T05_22_17.mp3",
-      "r_oni02": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] अचूक उत्_2026-12-03T05_22_12.mp3",
-      "r_oni03": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] अगदी योग_2026-12-03T05_22_26.mp3",
-      "r_oni04": "audio/ElevenLabs_audio_elevenlabs-v4_[warmly] अचूक उ_2026-12-03T05_22_12.mp3",
-      "r_oni05": "audio/ElevenLabs_audio_elevenlabs-v4_[impressed] अगद_2026-12-03T05_22_16.mp3",
-      "r_oni06": "audio/ElevenLabs_audio_elevenlabs-v4_[warmly] बरोबर _2026-12-03T05_37_26.mp3",
-      "r_oni07": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] अचूक उत्_2026-12-03T05_37_31.mp3",
-      "r_oni08": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] अगदी योग_2026-12-03T05_37_32.mp3",
-      "r_oni09": "audio/ElevenLabs_audio_elevenlabs-v4_[warmly] अचूक उ_2026-12-03T05_37_44.mp3",
-      "r_oni10": "audio/ElevenLabs_audio_elevenlabs-v4_[impressed] अगद_2026-12-03T05_37_38.mp3",
-      "r_oni11": "audio/ElevenLabs_audio_elevenlabs-v4_[warmly] बरोबर _2026-12-03T05_48_39.mp3",
-      "r_oni12": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] अचूक उत्_2026-12-03T05_48_48.mp3",
-      "r_oni13": "audio/ElevenLabs_audio_elevenlabs-v4_[calm] अगदी योग_2026-12-03T05_48_38.mp3",
-      "r_oni14": "audio/ElevenLabs_audio_elevenlabs-v4_[warmly] अचूक उ_2026-12-03T05_48_42.mp3",
-      "r_oni15": "audio/ElevenLabs_audio_elevenlabs-v4_[impressed] अगद_2026-12-03T05_48_53.mp3"
-    };
+    // Audio keys -> files: manifest.json is the single source of truth (written by sync_manifest.py)
+    let manifestMap = {};
+    const manifestReady = fetch("manifest.json?v=" + Date.now(), { cache: "no-store" })
+      .then(r => r.json())
+      .then(data => {
+        if (data && data.files) manifestMap = data.files;
+      })
+      .catch(() => console.warn("manifest.json could not be loaded; default audio names will be used"));
 
     let isMuted = false;
     let currentAudio = null;
@@ -1164,18 +1120,7 @@
     let played10 = false;
     let safeStage = 0;
     let lifelinesUsed = { "5050": false, poll: false, expert: false, flip: false };
-
-    // Sync manifest.json on startup only for keys not already locked in manifestMap
-    fetch("manifest.json?v=" + Date.now())
-      .then(r => r.json())
-      .then(data => {
-        if (data && data.files) {
-          Object.keys(data.files).forEach(k => {
-            if (!manifestMap[k]) manifestMap[k] = data.files[k];
-          });
-        }
-      })
-      .catch(() => {});
+    let lifelineBusy = false;
 
     function getAudioPath(key) {
       let raw = "";
@@ -1185,7 +1130,7 @@
       return encodeURI(raw);
     }
 
-    function stopCurrentAudio() {
+    function stopClipPlayer() {
       audioPlayToken++;
       const player = document.getElementById("globalAudioPlayer");
       if (player) {
@@ -1205,6 +1150,16 @@
         } catch (e) {}
       }
       currentAudio = null;
+    }
+
+    function stopCurrentAudio() {
+      stopClipPlayer();
+      try {
+        if (!welcomeAudio.paused) {
+          welcomeAudio.pause();
+          setWelcomeStatus("⏹ स्वागत निवेदन थांबवले — 'पुन्हा ऐका' दाबून पुन्हा ऐका");
+        }
+      } catch (e) {}
     }
 
     function playClip(key) {
@@ -1318,12 +1273,44 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
+    // Clears every on-screen quiz element so nothing from an earlier run can show up in a new one
+    function resetGameUI() {
+      clearInterval(timerInterval);
+      canAnswer = false;
+      lifelineBusy = false;
+      document.getElementById("questionText").textContent = "प्रश्न लोड होत आहे...";
+      ["A", "B", "C", "D"].forEach(letter => {
+        const btn = document.getElementById("opt" + letter);
+        btn.className = "opt-btn";
+        btn.disabled = true;
+        document.getElementById("txt" + letter).textContent = "";
+      });
+      const expBox = document.getElementById("explanationBox");
+      expBox.style.display = "none";
+      expBox.innerHTML = "";
+      document.getElementById("btnNext").style.display = "none";
+      document.getElementById("btnQuit").disabled = false;
+      document.getElementById("lblStage").textContent = "1 / 15";
+      const ring = document.getElementById("timerRing");
+      ring.textContent = "६०";
+      ring.className = "timer-ring paused";
+    }
+
+    function renderQuestion(item, idx) {
+      document.getElementById("questionText").textContent = `प्रश्न ${idx + 1}: ${item.q}`;
+      ["A", "B", "C", "D"].forEach(letter => {
+        const btn = document.getElementById("opt" + letter);
+        btn.className = "opt-btn";
+        btn.disabled = true;
+        document.getElementById("txt" + letter).textContent = item.options[letter];
+      });
+    }
+
     function goHome() {
+      quizRunToken++; // cancels any quiz flow still waiting on audio or timers
       clearInterval(timerInterval);
       stopCurrentAudio();
-      canAnswer = false;
-      welcomeInProgress = false;
-      gameStarted = false;
+      resetGameUI();
       showScreen("screenHome");
     }
 
@@ -1341,113 +1328,76 @@
       });
     }
 
-    // Zero-lag Welcome Commentary on App Open + Replay via "पुन्हा ऐका"
-    let welcomePlayedSuccess = false;
-    let welcomeInProgress = false;
-    let gameStarted = false;
-    let welcomeGestureHandler = null;
+    // ===== Welcome commentary =====
+    // Browsers allow sound only after a tap, so the welcome starts from the splash button.
+    // The clip is preloaded when the page opens, so the tap plays it immediately (no re-download, no lag).
+    const welcomeAudio = new Audio();
+    welcomeAudio.preload = "auto";
+    welcomeAudio.addEventListener("ended", () => {
+      setWelcomeStatus("✅ स्वागत पूर्ण — नोंदणी करून हॉट-सीटवर या");
+    });
+    welcomeAudio.addEventListener("error", () => {
+      setWelcomeStatus('⚠️ स्वागत ऑडिओ लोड झाला नाही — "पुन्हा ऐका" दाबा');
+    });
 
-    function detachWelcomeGestureListeners() {
-      if (!welcomeGestureHandler) return;
-      ["pointerdown", "touchstart", "click", "keydown"].forEach(evt => {
-        document.removeEventListener(evt, welcomeGestureHandler, { capture: true });
-      });
-      welcomeGestureHandler = null;
-    }
-
-    function primeWelcomeAudioElement() {
-      const player = document.getElementById("globalAudioPlayer");
-      if (!player || isMuted) return null;
-      const targetUrl = getAudioPath("welcome");
-      if (!player.src || !player.src.endsWith(encodeURI(manifestMap["welcome"] || "").split("/").pop())) {
-        try {
-          player.src = targetUrl;
-          player.load();
-        } catch (e) {}
-      }
-      return player;
-    }
-
-    async function triggerWelcomeNow(forceReplay = false) {
-      const homeActive = document.getElementById("screenHome")?.classList.contains("active");
-      if (!homeActive) {
-        detachWelcomeGestureListeners();
-        return;
-      }
-      if (forceReplay) {
-        gameStarted = false;
-        welcomeInProgress = false;
-      }
-      if (gameStarted && !forceReplay) {
-        detachWelcomeGestureListeners();
-        return;
-      }
-      if (welcomeInProgress) return;
-      if (welcomePlayedSuccess && !forceReplay) {
-        detachWelcomeGestureListeners();
-        return;
-      }
-
-      welcomeInProgress = true;
+    function setWelcomeStatus(text) {
       const st = document.getElementById("autoWelcomeStatus");
-      if (st) st.textContent = "🎙️ स्वागत निवेदन सुरू आहे...";
+      if (st) st.textContent = text;
+    }
 
-      try {
-        if (audioCtx && audioCtx.state === "suspended") {
-          audioCtx.resume().catch(() => {});
-        }
-      } catch (e) {}
+    function hideSplash() {
+      const gate = document.getElementById("splashGate");
+      if (gate) gate.classList.add("splash-hidden");
+    }
 
-      const result = await playClip("welcome");
-      welcomeInProgress = false;
-
-      if (!document.getElementById("screenHome")?.classList.contains("active") || (gameStarted && !forceReplay)) {
-        detachWelcomeGestureListeners();
+    async function playWelcome() {
+      hideSplash();
+      if (isMuted) {
+        setWelcomeStatus("🔇 आवाज बंद आहे — 'आवाज चालू' दाबून पुन्हा ऐका");
         return;
       }
-
-      if (result === "blocked") {
-        if (st) st.textContent = '🔊 स्वागत निवेदन ऐकण्यासाठी स्क्रीनवर स्पर्श करा किंवा "पुन्हा ऐका" दाबा';
-      } else if (result === "error") {
-        detachWelcomeGestureListeners();
-        if (st) st.textContent = '⚠️ स्वागत ऑडिओ लोड झाला नाही — "पुन्हा ऐका" दाबून पुन्हा प्रयत्न करा';
-      } else {
-        welcomePlayedSuccess = true;
-        detachWelcomeGestureListeners();
-        if (st) st.textContent = "✅ स्वागत पूर्ण — नोंदणी करून हॉट-सीटवर या";
+      await manifestReady;
+      const wanted = getAudioPath("welcome");
+      if (welcomeAudio.getAttribute("src") !== wanted || welcomeAudio.error) {
+        welcomeAudio.src = wanted;
+        welcomeAudio.load();
+      }
+      stopClipPlayer();
+      try {
+        if (audioCtx.state === "suspended") audioCtx.resume();
+      } catch (e) {}
+      welcomeAudio.currentTime = 0;
+      setWelcomeStatus("🎙️ स्वागत निवेदन सुरू आहे...");
+      try {
+        await welcomeAudio.play();
+      } catch (err) {
+        if (err && err.name === "AbortError") return; // interrupted by Start or by another clip
+        console.warn("Welcome audio could not start:", err);
+        setWelcomeStatus('⚠️ स्वागत ऑडिओ सुरू झाला नाही — "पुन्हा ऐका" दाबा');
       }
     }
 
-    function runAppStartWelcome() {
-      primeWelcomeAudioElement();
-      triggerWelcomeNow(false);
-
-      welcomeGestureHandler = (ev) => {
-        if (gameStarted || welcomePlayedSuccess || welcomeInProgress) {
-          if (gameStarted || welcomePlayedSuccess) detachWelcomeGestureListeners();
-          return;
-        }
-        const target = ev && ev.target;
-        if (target && target.closest && (target.closest("#btnStartHotseat") || target.closest("#btnReplayWelcome") || target.closest("#btnToggleAudio") || target.closest("[onclick*='openProtectedParticipantsModal']"))) {
-          return;
-        }
-        if (document.getElementById("screenHome")?.classList.contains("active")) {
-          // Kick off playback immediately on first gesture with zero extra delay
-          triggerWelcomeNow(false);
-        } else {
-          detachWelcomeGestureListeners();
-        }
-      };
-
-      ["pointerdown", "touchstart", "click", "keydown"].forEach(evt => {
-        document.addEventListener(evt, welcomeGestureHandler, { capture: true, passive: true });
-      });
+    function triggerWelcomeNow() {
+      playWelcome();
     }
 
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", runAppStartWelcome, { once: true });
-    } else {
-      runAppStartWelcome();
+    // Preload the welcome clip as soon as the manifest is known
+    manifestReady.then(() => {
+      welcomeAudio.src = getAudioPath("welcome");
+      welcomeAudio.load();
+    });
+
+    // ===== Participant registrations (browser storage until the admin database is connected) =====
+    const PARTICIPANT_STORAGE_KEY = "krishithon_participants_v1";
+    // Admin stays locked until the admin password is checked against a database (no password is stored in this file).
+    const ADMIN_DATA_PASSWORD = null;
+
+    function getStoredParticipants() {
+      try {
+        return JSON.parse(localStorage.getItem(PARTICIPANT_STORAGE_KEY) || "[]");
+      } catch (e) {
+        return [];
+      }
     }
 
     function recordParticipantRegistration(entry) {
@@ -1468,6 +1418,10 @@
     }
 
     function openProtectedParticipantsModal() {
+      if (!ADMIN_DATA_PASSWORD) {
+        alert("🔒 Admin प्रवेश सध्या बंद आहे. पासवर्ड डेटाबेसमध्ये जोडल्यानंतर सुरू होईल.");
+        return;
+      }
       const pwd = prompt("🔐 Admin पासवर्ड प्रविष्ट करा:");
       if (pwd === null) return;
       if (pwd !== ADMIN_DATA_PASSWORD) {
@@ -1565,14 +1519,12 @@
     let quizRunToken = 0;
 
     async function startQuiz() {
-      gameStarted = true;
-      detachWelcomeGestureListeners();
-      welcomeInProgress = false;
-      welcomePlayedSuccess = true;
+      const myRun = ++quizRunToken;
+      hideSplash();
       stopCurrentAudio();
       clearInterval(timerInterval);
-      quizRunToken++;
-      const myRun = quizRunToken;
+      await manifestReady;
+      if (myRun !== quizRunToken) return;
 
       const nameInput = document.getElementById("inpName").value.trim();
       playerName = nameInput || "प्रगतशील शेतकरी";
@@ -1594,22 +1546,25 @@
         crop: cropObj.name
       });
 
-      // Strictly lock Grapes to q_grp01..q_grp15 (and Onion to q_oni01..q_oni15) in exact 0..14 order
+      // Audio tags live in QUESTION_BANK (qKey/rKey on each question, flipQuestion included).
+      // The numbered defaults only fill a question that has no tag.
       const prefix = cropKey === "onion" ? "oni" : "grp";
       activeQuestions = cropObj.questions.slice(0, 15).map((q, idx) => {
         const num2 = String(idx + 1).padStart(2, "0");
         return {
           ...q,
           options: { ...q.options },
-          qKey: `q_${prefix}${num2}`,
-          rKey: `r_${prefix}${num2}`
+          qKey: q.qKey || `q_${prefix}${num2}`,
+          rKey: q.rKey || `r_${prefix}${num2}`
         };
       });
 
+      // Fresh state for every run: always starts at question 1
       currentIdx = 0;
       safeStage = 0;
       isFlipped = false;
       lifelinesUsed = { "5050": false, poll: false, expert: false, flip: false };
+      lifelineBusy = false;
 
       ["ll5050", "llPoll", "llExpert", "llFlip"].forEach(id => {
         const el = document.getElementById(id);
@@ -1618,8 +1573,7 @@
 
       const rBtn = document.getElementById("btnRestart");
       if (rBtn) rBtn.style.display = "none";
-      const expBox = document.getElementById("explanationBox");
-      if (expBox) { expBox.style.display = "none"; expBox.innerHTML = ""; }
+      resetGameUI();
 
       document.getElementById("lblPlayerName").textContent = playerName;
       document.getElementById("lblCropName").textContent = cropObj.name;
@@ -1659,30 +1613,31 @@
       renderLadder();
 
       const item = activeQuestions[currentIdx];
-      document.getElementById("questionText").textContent = `प्रश्न ${currentIdx + 1}: ${item.q}`;
+      const stepNum = currentIdx + 1;
 
+      // Question text stays hidden until its own audio starts (no stale text from an earlier run)
+      document.getElementById("questionText").textContent = "प्रश्न लोड होत आहे...";
       ["A", "B", "C", "D"].forEach(letter => {
         const btn = document.getElementById("opt" + letter);
-        btn.className = "opt-btn";
-        btn.classList.remove("hidden-5050", "locked", "correct", "wrong");
+        btn.className = "opt-btn"; // clears the previous question's correct/wrong colours during the lead-in
         btn.disabled = true;
-        document.getElementById("txt" + letter).textContent = item.options[letter];
+        document.getElementById("txt" + letter).textContent = "";
       });
 
-      // Play pre_2 .. pre_15 prelude ONLY for questions 2 to 15 (strictly never on Q1 / currentIdx === 0)
-      const stepNum = currentIdx + 1;
-      if (currentIdx > 0 && stepNum >= 2 && stepNum <= 15) {
+      // Lead-in pre_2 .. pre_15 only for questions 2 to 15 (never before Q1)
+      if (currentIdx > 0) {
         document.getElementById("anchorText").textContent = `सूत्रसंचालक: टप्पा ${stepNum} साठी सज्ज व्हा...`;
         await playClip(`pre_${stepNum}`);
         if (myRun !== quizRunToken || !document.getElementById("screenGame")?.classList.contains("active")) return;
       }
 
-      // Play exact question audio (q_grp01..15 or q_oni01..15)
+      // Question text, options and question audio start together
+      renderQuestion(item, currentIdx);
       document.getElementById("anchorText").textContent = "सूत्रसंचालक: प्रश्न आणि पर्याय लक्षपूर्वक ऐका...";
       await playClip(item.qKey);
       if (myRun !== quizRunToken || !document.getElementById("screenGame")?.classList.contains("active")) return;
 
-      // Enable answering and start 60-second timer ONLY AFTER question audio finishes
+      // Answers unlock and the 60-second timer starts only after the question audio ends
       ["A", "B", "C", "D"].forEach(letter => {
         document.getElementById("opt" + letter).disabled = false;
       });
@@ -1729,6 +1684,7 @@
 
     async function handleTimeout() {
       if (!canAnswer) return;
+      const myRun = quizRunToken;
       canAnswer = false;
       ["A", "B", "C", "D"].forEach(l => document.getElementById("opt" + l).disabled = true);
       document.getElementById("btnQuit").disabled = true;
@@ -1739,18 +1695,23 @@
       document.getElementById("anchorText").textContent = "वेळ संपली!";
 
       await playClip("timeout");
+      if (myRun !== quizRunToken) return;
       await playClip(item.rKey);
+      if (myRun !== quizRunToken) return;
 
       const expBox = document.getElementById("explanationBox");
       expBox.className = "explanation-box error";
       expBox.innerHTML = `<strong>⏰ वेळ संपली! अचूक उत्तर: ऑप्शन ${item.ans}</strong><br/>${item.exp}`;
       expBox.style.display = "block";
 
-      setTimeout(() => endGame("timeout"), 1800);
+      setTimeout(() => {
+        if (myRun === quizRunToken) endGame("timeout");
+      }, 1800);
     }
 
     async function selectOption(chosen) {
-      if (!canAnswer) return;
+      if (!canAnswer || lifelineBusy) return;
+      const myRun = quizRunToken;
       canAnswer = false;
       clearInterval(timerInterval);
 
@@ -1763,6 +1724,7 @@
       document.getElementById("anchorText").textContent = `ऑप्शन ${chosen} लॉक केला आहे...`;
 
       await playClip(`lock_${chosen}`);
+      if (myRun !== quizRunToken) return;
 
       const item = activeQuestions[currentIdx];
       const isRight = chosen === item.ans;
@@ -1785,7 +1747,9 @@
 
         document.getElementById("anchorText").textContent = "अभिनंदन! अगदी अचूक उत्तर!";
         await playClip(praiseKey);
+        if (myRun !== quizRunToken) return;
         await playClip(item.rKey);
+        if (myRun !== quizRunToken) return;
 
         const expBox = document.getElementById("explanationBox");
         expBox.className = "explanation-box";
@@ -1793,7 +1757,9 @@
         expBox.style.display = "block";
 
         if (stepNum === 15) {
-          setTimeout(() => endGame("grand_win"), 1600);
+          setTimeout(() => {
+            if (myRun === quizRunToken) endGame("grand_win");
+          }, 1600);
         } else {
           document.getElementById("btnNext").style.display = "inline-block";
         }
@@ -1805,18 +1771,23 @@
 
         document.getElementById("anchorText").textContent = "चूक उत्तर! योग्य माहिती ऐका...";
         await playClip("wrong");
+        if (myRun !== quizRunToken) return;
         await playClip(item.rKey);
+        if (myRun !== quizRunToken) return;
 
         const expBox = document.getElementById("explanationBox");
         expBox.className = "explanation-box error";
         expBox.innerHTML = `<strong>❌ चूक उत्तर! अचूक उत्तर: ऑप्शन ${item.ans}</strong><br/>${item.exp}`;
         expBox.style.display = "block";
 
-        setTimeout(() => endGame("wrong"), 1800);
+        setTimeout(() => {
+          if (myRun === quizRunToken) endGame("wrong");
+        }, 1800);
       }
     }
 
     function nextQuestion() {
+      document.getElementById("btnNext").style.display = "none";
       currentIdx++;
       if (currentIdx < activeQuestions.length) {
         loadQuestion();
@@ -1826,6 +1797,17 @@
     }
 
     async function useLifeline(type) {
+      if (!canAnswer || lifelineBusy || lifelinesUsed[type]) return;
+      lifelineBusy = true;
+      try {
+        await runLifeline(type);
+      } finally {
+        lifelineBusy = false;
+      }
+    }
+
+    async function runLifeline(type) {
+      const myRun = quizRunToken;
       if (!canAnswer || lifelinesUsed[type]) return;
       lifelinesUsed[type] = true;
       const item = activeQuestions[currentIdx];
@@ -1833,6 +1815,7 @@
       if (type === "5050") {
         document.getElementById("ll5050").disabled = true;
         await playClip("ll_5050");
+        if (myRun !== quizRunToken || !canAnswer) return;
         const wrongLetters = ["A", "B", "C", "D"].filter(l => l !== item.ans);
         wrongLetters.slice(0, 2).forEach(l => {
           const b = document.getElementById("opt" + l);
@@ -1843,6 +1826,7 @@
       } else if (type === "poll") {
         document.getElementById("llPoll").disabled = true;
         await playClip("ll_poll");
+        if (myRun !== quizRunToken || !canAnswer) return;
         const expBox = document.getElementById("explanationBox");
         expBox.className = "explanation-box";
         expBox.innerHTML = `<strong>📊 प्रेक्षक कौल निकाल:</strong> सभागृहातील ६८% शेतकऱ्यांनी <strong>ऑप्शन ${item.ans}</strong> ला पसंती दिली आहे.`;
@@ -1850,6 +1834,7 @@
       } else if (type === "expert") {
         document.getElementById("llExpert").disabled = true;
         await playClip("ll_expert");
+        if (myRun !== quizRunToken || !canAnswer) return;
         const expBox = document.getElementById("explanationBox");
         expBox.className = "explanation-box";
         expBox.innerHTML = `<strong>👨‍🌾 कृषी तज्ज्ञांचा सल्ला:</strong> या प्रश्नासाठी <strong>ऑप्शन ${item.ans}</strong> हा शास्त्रीयदृष्ट्या सर्वात योग्य पर्याय आहे.`;
@@ -1858,6 +1843,7 @@
         document.getElementById("llFlip").disabled = true;
         clearInterval(timerInterval);
         await playClip("ll_flip");
+        if (myRun !== quizRunToken || !canAnswer) return;
         const backup = QUESTION_BANK[selectedCrop].flipQuestion;
         activeQuestions[currentIdx] = { ...backup, options: { ...backup.options } };
         loadQuestion();
@@ -1865,10 +1851,14 @@
     }
 
     async function quitGame() {
-      if (!canAnswer) return;
+      // Quit works at any point in a question, including while its audio plays; it is off only once an answer is locked
+      if (document.getElementById("btnQuit").disabled) return;
+      document.getElementById("btnQuit").disabled = true;
+      const myRun = ++quizRunToken; // stops the question flow that is still waiting on audio or timers
       canAnswer = false;
       clearInterval(timerInterval);
       await playClip("quit");
+      if (myRun !== quizRunToken) return;
       endGame("quit");
     }
 

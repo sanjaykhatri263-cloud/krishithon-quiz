@@ -115,6 +115,150 @@
       border-color: #ffbe0b;
       box-shadow: 0 0 14px rgba(0, 245, 212, 0.55);
     }
+    .btn-sm:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* ===== Clear step navigation ===== */
+    .main-nav {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+      flex: 1 1 100%;
+      width: 100%;
+      padding-top: 10px;
+      border-top: 1px solid rgba(0, 245, 212, 0.22);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .main-nav::-webkit-scrollbar { display: none; }
+    .nav-step {
+      flex: 1 1 0;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      background: rgba(11, 19, 48, 0.9);
+      border: 1.5px solid rgba(0, 245, 212, 0.28);
+      color: var(--text-muted);
+      text-align: left;
+      transition: all 0.2s ease;
+    }
+    .nav-step:hover:not(:disabled):not(.active) {
+      border-color: #00f5d4;
+      color: var(--text-main);
+      background: #1b2f73;
+      box-shadow: 0 0 14px rgba(0, 245, 212, 0.4);
+    }
+    .nav-step .nav-num {
+      flex: 0 0 auto;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 0.8rem;
+      font-weight: 900;
+      background: rgba(0, 245, 212, 0.16);
+      border: 1px solid rgba(0, 245, 212, 0.5);
+      color: #72efdd;
+    }
+    .nav-step .nav-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+      font-size: 0.92rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .nav-step .nav-text small {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      opacity: 0.75;
+      margin-top: 2px;
+    }
+    .nav-step.active {
+      background: linear-gradient(135deg, #00f5d4, #ffbe0b);
+      border-color: #ffe066;
+      color: #060a1c;
+      box-shadow: 0 0 18px rgba(0, 245, 212, 0.7), 0 0 28px rgba(255, 190, 11, 0.35);
+      cursor: default;
+    }
+    .nav-step.active .nav-num {
+      background: #060a1c;
+      border-color: #060a1c;
+      color: #ffbe0b;
+    }
+    .nav-step.active .nav-text small { opacity: 0.85; }
+    .nav-step:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+    .nav-step:focus-visible,
+    .btn-sm:focus-visible {
+      outline: 3px solid #ffbe0b;
+      outline-offset: 2px;
+    }
+
+    /* Quiz progress indicator */
+    .quiz-progress {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .quiz-progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.3px;
+    }
+    .quiz-progress-head strong { color: var(--gold); }
+    .quiz-progress-track {
+      height: 8px;
+      border-radius: 999px;
+      background: #070d24;
+      border: 1px solid rgba(0, 245, 212, 0.3);
+      overflow: hidden;
+    }
+    .quiz-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #00f5d4, #ffbe0b, #ff007f);
+      box-shadow: 0 0 12px rgba(0, 245, 212, 0.75);
+      transition: width 0.45s ease;
+    }
+
+    /* Summary actions */
+    .summary-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .summary-home-btn {
+      width: 100%;
+      padding: 12px;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    @media (max-width: 640px) {
+      header { padding: 10px 12px; }
+      h1 { font-size: 1.05rem; }
+      .nav-step { gap: 6px; padding: 8px 6px; }
+      .nav-step .nav-text { font-size: 0.8rem; }
+      .nav-step .nav-text small { display: none; }
+      .nav-step .nav-num { width: 20px; height: 20px; font-size: 0.72rem; }
+    }
     main {
       flex: 1;
       max-width: 1220px;
@@ -630,8 +774,26 @@
     <div class="header-controls">
       <button type="button" class="btn-sm" onclick="openProtectedParticipantsModal()">Admin</button>
       <button type="button" class="btn-sm" id="btnToggleAudio" onclick="toggleMute()">🔊 आवाज चालू</button>
-      <button type="button" class="btn-sm" onclick="goHome()">🏠 मुख्य स्क्रीन</button>
     </div>
+
+    <!-- Clear step navigation -->
+    <nav class="main-nav" aria-label="खेळ टप्पे">
+      <button type="button" class="nav-step active" id="navHome" data-screen="screenHome" aria-current="step"
+              onclick="goHome()">
+        <span class="nav-num">१</span>
+        <span class="nav-text">नोंदणी<small>नाव व पीक निवड</small></span>
+      </button>
+      <button type="button" class="nav-step" id="navGame" data-screen="screenGame" disabled
+              onclick="returnToGame()">
+        <span class="nav-num">२</span>
+        <span class="nav-text">हॉट-सीट<small>१५ प्रश्न</small></span>
+      </button>
+      <button type="button" class="nav-step" id="navSummary" data-screen="screenSummary" disabled
+              onclick="returnToSummary()">
+        <span class="nav-num">३</span>
+        <span class="nav-text">निकाल<small>गुण व टप्पा</small></span>
+      </button>
+    </nav>
   </header>
 
   <main>
@@ -749,6 +911,17 @@
             <div class="timer-ring paused" id="timerRing" title="प्रश्न वाचन पूर्ण झाल्यावर ६० सेकंद सुरू होतील">६०</div>
           </div>
 
+          <div class="quiz-progress">
+            <div class="quiz-progress-head">
+              <span aria-hidden="true">प्रगती</span>
+              <strong id="progressLabel" role="status" aria-live="polite">प्रश्न १ / १५</strong>
+            </div>
+            <div class="quiz-progress-track" role="progressbar" id="progressTrack"
+                 aria-valuemin="0" aria-valuemax="15" aria-valuenow="0" aria-label="खेळ प्रगती">
+              <div class="quiz-progress-fill" id="progressFill"></div>
+            </div>
+          </div>
+
           <div class="anchor-banner">
             <span id="anchorText">सूत्रसंचालक: प्रश्न काळजीपूर्वक ऐका...</span>
             <button type="button" class="btn-sm" onclick="replayCurrentQuestion()">🔁 प्रश्न पुन्हा ऐका</button>
@@ -785,7 +958,10 @@
         <h2 id="sumTitle">अभिनंदन!</h2>
         <p id="sumSubtitle" class="subtitle"></p>
         <div class="summary-stats" id="sumStats"></div>
-        <button type="button" class="btn-primary" onclick="goHome()">पुन्हा खेळा / नवीन स्पर्धक</button>
+        <div class="summary-actions">
+          <button type="button" id="btnSummaryRestart" class="btn-primary" onclick="startQuiz()">🔄 पुन्हा खेळा (Restart)</button>
+          <button type="button" class="btn-sm summary-home-btn" onclick="goHome()">🏠 नवीन स्पर्धक नोंदणी (मुख्य स्क्रीन)</button>
+        </div>
       </div>
     </section>
   </main>
@@ -1164,6 +1340,7 @@
     let played10 = false;
     let safeStage = 0;
     let lifelinesUsed = { "5050": false, poll: false, expert: false, flip: false };
+    let summaryReady = false;
 
     // Sync manifest.json on startup only for keys not already locked in manifestMap
     fetch("manifest.json?v=" + Date.now())
@@ -1315,15 +1492,79 @@
       document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
       const target = document.getElementById(id);
       if (target) target.classList.add("active");
+      updateNavState(id);
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
+    // Keep the header step navigation in sync with the visible screen
+    function updateNavState(activeScreenId) {
+      document.querySelectorAll(".nav-step").forEach(btn => {
+        const isActive = btn.dataset.screen === activeScreenId;
+        btn.classList.toggle("active", isActive);
+        if (isActive) btn.setAttribute("aria-current", "step");
+        else btn.removeAttribute("aria-current");
+      });
+
+      const navHome = document.getElementById("navHome");
+      const navGame = document.getElementById("navGame");
+      const navSummary = document.getElementById("navSummary");
+
+      // Step 1 (registration) is always reachable
+      if (navHome) navHome.disabled = false;
+      // Step 2 (hot-seat) only while a quiz run exists and has not finished
+      if (navGame) navGame.disabled = activeQuestions.length === 0 || summaryReady;
+      // Step 3 (result) only after a run has finished
+      if (navSummary) navSummary.disabled = !summaryReady;
+
+      if (navHome) {
+        const done = activeQuestions.length > 0;
+        navHome.querySelector("small").textContent = done ? "पूर्ण — पुन्हा बदला" : "नाव व पीक निवड";
+      }
+    }
+
+    function returnToGame() {
+      if (!activeQuestions.length) return;
+      showScreen("screenGame");
+    }
+
+    function returnToSummary() {
+      if (!summaryReady) return;
+      showScreen("screenSummary");
+    }
+
+    function updateProgressBar() {
+      const total = 15;
+      const done = Math.min(Math.max(currentIdx, 0), total);
+      const pct = Math.round((done / total) * 100);
+      const fill = document.getElementById("progressFill");
+      const track = document.getElementById("progressTrack");
+      const label = document.getElementById("progressLabel");
+      if (fill) fill.style.width = pct + "%";
+      if (track) track.setAttribute("aria-valuenow", String(done));
+      if (label) {
+        label.textContent =
+          currentIdx >= total
+            ? "सर्व १५ प्रश्न पूर्ण 🏆"
+            : `प्रश्न ${currentIdx + 1} / 15`;
+      }
+    }
+
     function goHome() {
+      const midRun = activeQuestions.length > 0 && !summaryReady;
+      if (midRun) {
+        const ok = confirm("तुमचा सध्याचा खेळ सोडून मुख्य स्क्रीनवर जायचे आहे का? (प्रगती जतन होणार नाही)");
+        if (!ok) return;
+      }
       clearInterval(timerInterval);
       stopCurrentAudio();
       canAnswer = false;
       welcomeInProgress = false;
       gameStarted = false;
+      // Abandon the run so the header navigation can never point at a half-played stage
+      activeQuestions = [];
+      currentIdx = 0;
+      summaryReady = false;
+      updateProgressBar();
       showScreen("screenHome");
     }
 
@@ -1448,6 +1689,20 @@
       document.addEventListener("DOMContentLoaded", runAppStartWelcome, { once: true });
     } else {
       runAppStartWelcome();
+    }
+
+    // Admin Password-Protected Participant Storage
+    const PARTICIPANT_STORAGE_KEY = "krishithon_2026_participants_v1";
+    const ADMIN_DATA_PASSWORD = "Aura1211";
+
+    function getStoredParticipants() {
+      try {
+        const raw = localStorage.getItem(PARTICIPANT_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
     }
 
     function recordParticipantRegistration(entry) {
@@ -1609,6 +1864,7 @@
       currentIdx = 0;
       safeStage = 0;
       isFlipped = false;
+      summaryReady = false;
       lifelinesUsed = { "5050": false, poll: false, expert: false, flip: false };
 
       ["ll5050", "llPoll", "llExpert", "llFlip"].forEach(id => {
@@ -1627,6 +1883,7 @@
 
       showScreen("screenGame");
       renderLadder();
+      updateProgressBar();
 
       document.getElementById("anchorText").textContent = "सूत्रसंचालक: हॉट-सीटवर स्वागत आहे! प्रश्न १ सुरू होत आहे...";
       await playClip("hotseat_intro");
@@ -1657,6 +1914,8 @@
       document.getElementById("btnNext").style.display = "none";
       document.getElementById("btnQuit").disabled = false;
       renderLadder();
+      updateProgressBar();
+      updateNavState("screenGame");
 
       const item = activeQuestions[currentIdx];
       document.getElementById("questionText").textContent = `प्रश्न ${currentIdx + 1}: ${item.q}`;
@@ -1907,6 +2166,9 @@
         <strong>पूर्ण झालेले प्रश्न:</strong> ${reason === "grand_win" ? 15 : currentIdx} / 15<br/>
         <strong>अंतिम सुरक्षित टप्पा:</strong> ${finalStageText}
       `;
+      if (reason === "grand_win") currentIdx = 15;
+      summaryReady = true;
+      updateProgressBar();
       showScreen("screenSummary");
     }
   </script>

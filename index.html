@@ -1827,6 +1827,8 @@
     let quizRunToken = 0;
     let startInProgress = false;
     let canAdvanceQuestion = false;
+    // Invalidates any older asynchronous question/prelude sequence.
+    let questionLoadToken = 0;
 
     async function startQuiz() {
       if (startInProgress) return;
@@ -1842,6 +1844,7 @@
       stopCurrentAudio();
       clearInterval(timerInterval);
       quizRunToken++;
+      questionLoadToken++;
       const myRun = quizRunToken;
 
       // Do not start the quiz until the authoritative audio map has loaded (or failed).
@@ -1922,6 +1925,9 @@
 
     async function loadQuestion() {
       const myRun = quizRunToken;
+      const myLoad = ++questionLoadToken;
+      const questionIdx = currentIdx;
+      const isCurrentLoad = () => myLoad === questionLoadToken && myRun === quizRunToken && currentIdx === questionIdx;
       clearInterval(timerInterval);
       canAnswer = false;
       canAdvanceQuestion = false;
@@ -1949,8 +1955,11 @@
       updateProgressBar();
       updateNavState("screenGame");
 
-      const item = activeQuestions[currentIdx];
-      document.getElementById("questionText").textContent = `प्रश्न ${currentIdx + 1}: ${item.q}`;
+      if (!isCurrentLoad()) return;
+      const item = activeQuestions[questionIdx];
+      if (!item) return;
+      console.info("Quiz question load:", { crop: selectedCrop, question: questionIdx + 1, qKey: item.qKey, load: myLoad, run: myRun });
+      document.getElementById("questionText").textContent = `प्रश्न ${questionIdx + 1}: ${item.q}`;
 
       ["A", "B", "C", "D"].forEach(letter => {
         const btn = document.getElementById("opt" + letter);
@@ -1961,17 +1970,19 @@
       });
 
       // Play pre_2 .. pre_15 prelude ONLY for questions 2 to 15 (strictly never on Q1 / currentIdx === 0)
-      const stepNum = currentIdx + 1;
-      if (currentIdx > 0 && stepNum >= 2 && stepNum <= 15) {
+      const stepNum = questionIdx + 1;
+      if (questionIdx > 0 && stepNum >= 2 && stepNum <= 15) {
         document.getElementById("anchorText").textContent = `सूत्रसंचालक: टप्पा ${stepNum} साठी सज्ज व्हा...`;
+        console.info("Quiz prelude request:", `pre_${stepNum}`, { question: questionIdx + 1, load: myLoad, run: myRun });
         await playClip(`pre_${stepNum}`);
-        if (myRun !== quizRunToken || !document.getElementById("screenGame")?.classList.contains("active")) return;
+        if (!isCurrentLoad() || !document.getElementById("screenGame")?.classList.contains("active")) return;
       }
 
       // Play exact question audio (q_grp01..15 or q_oni01..15)
       document.getElementById("anchorText").textContent = "सूत्रसंचालक: प्रश्न आणि पर्याय लक्षपूर्वक ऐका...";
+      console.info("Quiz question audio request:", item.qKey, { question: questionIdx + 1, load: myLoad, run: myRun });
       await playClip(item.qKey);
-      if (myRun !== quizRunToken || !document.getElementById("screenGame")?.classList.contains("active")) return;
+      if (!isCurrentLoad() || !document.getElementById("screenGame")?.classList.contains("active")) return;
 
       // Enable answering and start 60-second timer ONLY AFTER question audio finishes
       ["A", "B", "C", "D"].forEach(letter => {

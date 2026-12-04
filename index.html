@@ -652,7 +652,7 @@
         <div class="k-neon-pillars">KNOWLEDGE - INNOVATION - BUSINESS</div>
         <div class="k-welcome-strip">
           <span id="autoWelcomeStatus">🎙️ स्वागत निवेदन सुरू होत आहे...</span>
-          <button type="button" class="btn-sm" onclick="triggerWelcomeNow(true)">🔊 स्वागत ऐका</button>
+          <button type="button" id="btnReplayWelcome" class="btn-sm" onclick="triggerWelcomeNow(true)">🔊 पुन्हा ऐका</button>
         </div>
       </div>
 
@@ -1289,6 +1289,7 @@
       stopCurrentAudio();
       canAnswer = false;
       welcomeInProgress = false;
+      gameStarted = false;
       showScreen("screenHome");
     }
 
@@ -1318,6 +1319,7 @@
     async function triggerWelcomeNow(forceReplay = false) {
       const homeActive = document.getElementById("screenHome")?.classList.contains("active");
       if (!homeActive) return;
+      if (forceReplay) { gameStarted = false; }
       if (gameStarted && !forceReplay) return;
       if (welcomeInProgress) return;
       if (welcomePlayedSuccess && !forceReplay) return;
@@ -1340,7 +1342,7 @@
       }
 
       if (result === "blocked") {
-        if (st) st.textContent = "🔊 स्वागत निवेदन ऐकण्यासाठी स्क्रीनवर कुठेही स्पर्श करा (किंवा उजवीकडील बटण दाबा)";
+        if (st) st.textContent = "🔊 स्वागत निवेदन ऐकण्यासाठी स्क्रीनवर स्पर्श करा किंवा "पुन्हा ऐका" दाबा";
       } else {
         welcomePlayedSuccess = true;
         if (st) st.textContent = "✅ स्वागत पूर्ण — नोंदणी करून हॉट-सीटवर या";

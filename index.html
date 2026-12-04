@@ -621,6 +621,7 @@
   </style>
 </head>
 <body>
+  <audio id="globalAudioPlayer" preload="auto" playsinline></audio>
   <header>
     <div class="brand">
       <span class="badge">KRISHITHON 2026</span>
@@ -1174,20 +1175,29 @@
       .catch(() => {});
 
     function getAudioPath(key) {
-      if (manifestMap && manifestMap[key]) return manifestMap[key];
-      if (key.startsWith("lock_")) return "audio/" + key.toLowerCase() + ".mp3";
-      return "audio/" + key + ".mp3";
+      let raw = "";
+      if (manifestMap && manifestMap[key]) raw = manifestMap[key];
+      else if (key.startsWith("lock_")) raw = "audio/" + key.toLowerCase() + ".mp3";
+      else raw = "audio/" + key + ".mp3";
+      return encodeURI(raw);
     }
 
     function stopCurrentAudio() {
       audioPlayToken++;
-      if (currentAudio) {
+      const player = document.getElementById("globalAudioPlayer");
+      if (player) {
+        try {
+          player.pause();
+          player.currentTime = 0;
+        } catch (e) {}
+      }
+      if (currentAudio && currentAudio !== player) {
         try {
           currentAudio.pause();
           currentAudio.currentTime = 0;
         } catch (e) {}
-        currentAudio = null;
       }
+      currentAudio = null;
     }
 
     function playClip(key) {
@@ -1195,29 +1205,40 @@
       const myToken = audioPlayToken;
       return new Promise((resolve) => {
         if (isMuted || !key) {
-          setTimeout(resolve, 250);
+          setTimeout(() => resolve("muted"), 200);
           return;
         }
-        const audio = new Audio(getAudioPath(key));
-        currentAudio = audio;
+        const player = document.getElementById("globalAudioPlayer") || new Audio();
+        const srcUrl = getAudioPath(key);
+        currentAudio = player;
         let settled = false;
-        const finish = () => {
+        const finish = (status = "ended") => {
           if (!settled && myToken === audioPlayToken) {
             settled = true;
+            player.onended = null;
+            player.onerror = null;
             currentAudio = null;
-            resolve();
+            resolve(status);
           }
         };
-        audio.onended = finish;
-        audio.onerror = () => {
-          setTimeout(finish, 450);
+        player.onended = () => finish("ended");
+        player.onerror = () => {
+          console.warn("Audio load error for key:", key, srcUrl);
+          finish("error");
         };
-        audio.play().catch(() => {
-          if (myToken === audioPlayToken) {
-            currentAudio = null;
-            resolve("blocked");
+        try {
+          player.src = srcUrl;
+          player.load();
+          const playPromise = player.play();
+          if (playPromise && typeof playPromise.then === "function") {
+            playPromise.catch((err) => {
+              console.warn("Audio play blocked/failed for key:", key, err);
+              finish("blocked");
+            });
           }
-        });
+        } catch (e) {
+          finish("blocked");
+        }
       });
     }
 
@@ -1307,11 +1328,7 @@
       });
     }
 
-    // Preload welcome audio immediately on script evaluation
-    const preloadedWelcomeAudio = new Audio(getAudioPath("welcome"));
-    preloadedWelcomeAudio.preload = "auto";
-
-    // Welcome Commentary: Starts immediately when app opens; never plays after Hotseat starts
+    // Welcome Commentary: Plays immediately on app open & replays on "पुन्हा ऐका" button
     let welcomePlayedSuccess = false;
     let welcomeInProgress = false;
     let gameStarted = false;
@@ -1319,7 +1336,10 @@
     async function triggerWelcomeNow(forceReplay = false) {
       const homeActive = document.getElementById("screenHome")?.classList.contains("active");
       if (!homeActive) return;
-      if (forceReplay) { gameStarted = false; }
+      if (forceReplay) {
+        gameStarted = false;
+        welcomeInProgress = false;
+      }
       if (gameStarted && !forceReplay) return;
       if (welcomeInProgress) return;
       if (welcomePlayedSuccess && !forceReplay) return;
@@ -1342,7 +1362,9 @@
       }
 
       if (result === "blocked") {
-        if (st) st.textContent = "🔊 स्वागत निवेदन ऐकण्यासाठी स्क्रीनवर स्पर्श करा किंवा "पुन्हा ऐका" दाबा";
+        if (st) st.textContent = '🔊 स्वागत निवेदन ऐकण्यासाठी स्क्रीनवर स्पर्श करा किंवा "पुन्हा ऐका" दाबा';
+      } else if (result === "error") {
+        if (st) st.textContent = '⚠️ स्वागत ऑडिओ फाईल लोड झाली नाही — "पुन्हा ऐका" दाबून पुन्हा प्रयत्न करा';
       } else {
         welcomePlayedSuccess = true;
         if (st) st.textContent = "✅ स्वागत पूर्ण — नोंदणी करून हॉट-सीटवर या";
@@ -1351,16 +1373,11 @@
 
     function runAppStartWelcome() {
       triggerWelcomeNow(false);
-      setTimeout(() => {
-        if (!gameStarted && !welcomePlayedSuccess && !welcomeInProgress) {
-          triggerWelcomeNow(false);
-        }
-      }, 150);
 
       const unlockOnFirstTap = (ev) => {
         if (gameStarted || welcomePlayedSuccess || welcomeInProgress) return;
         const target = ev && ev.target;
-        if (target && target.closest && (target.closest("#btnStartHotseat") || target.closest("#btnToggleAudio") || target.closest("[onclick*='openProtectedParticipantsModal']"))) return;
+        if (target && target.closest && (target.closest("#btnStartHotseat") || target.closest("#btnReplayWelcome") || target.closest("#btnToggleAudio") || target.closest("[onclick*='openProtectedParticipantsModal']"))) return;
         if (document.getElementById("screenHome")?.classList.contains("active")) {
           triggerWelcomeNow(false);
         }
@@ -1375,20 +1392,6 @@
       document.addEventListener("DOMContentLoaded", runAppStartWelcome, { once: true });
     } else {
       runAppStartWelcome();
-    }
-
-    // Admin Password-Protected Participant Storage ("Aura1211")
-    const PARTICIPANT_STORAGE_KEY = "krishithon_2026_participants_v1";
-    const ADMIN_DATA_PASSWORD = "Aura1211";
-
-    function getStoredParticipants() {
-      try {
-        const raw = localStorage.getItem(PARTICIPANT_STORAGE_KEY);
-        const parsed = raw ? JSON.parse(raw) : [];
-        return Array.isArray(parsed) ? parsed : [];
-      } catch (e) {
-        return [];
-      }
     }
 
     function recordParticipantRegistration(entry) {

@@ -1340,7 +1340,7 @@
       }
 
       if (result === "blocked") {
-        if (st) st.textContent = "👆 स्वागत ऐकण्यासाठी स्क्रीनवर स्पर्श करा किंवा 'स्वागत ऐका' दाबा";
+        if (st) st.textContent = "🔊 स्वागत निवेदन ऐकण्यासाठी स्क्रीनवर कुठेही स्पर्श करा (किंवा उजवीकडील बटण दाबा)";
       } else {
         welcomePlayedSuccess = true;
         if (st) st.textContent = "✅ स्वागत पूर्ण — नोंदणी करून हॉट-सीटवर या";
@@ -1358,7 +1358,7 @@
       const unlockOnFirstTap = (ev) => {
         if (gameStarted || welcomePlayedSuccess || welcomeInProgress) return;
         const target = ev && ev.target;
-        if (target && target.closest && (target.closest("#btnStartHotseat") || target.closest("header"))) return;
+        if (target && target.closest && (target.closest("#btnStartHotseat") || target.closest("#btnToggleAudio") || target.closest("[onclick*='openProtectedParticipantsModal']"))) return;
         if (document.getElementById("screenHome")?.classList.contains("active")) {
           triggerWelcomeNow(false);
         }

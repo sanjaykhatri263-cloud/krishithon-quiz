@@ -1189,6 +1189,10 @@
         try {
           player.pause();
           player.currentTime = 0;
+          player.onended = null;
+          player.onerror = null;
+          player.removeAttribute("src");
+          player.load();
         } catch (e) {}
       }
       if (currentAudio && currentAudio !== player) {
@@ -1217,6 +1221,13 @@
             settled = true;
             player.onended = null;
             player.onerror = null;
+            if (status !== "ended") {
+              try {
+                player.pause();
+                player.removeAttribute("src");
+                player.load();
+              } catch (e) {}
+            }
             currentAudio = null;
             resolve(status);
           }
@@ -1228,7 +1239,6 @@
         };
         try {
           player.src = srcUrl;
-          player.load();
           const playPromise = player.play();
           if (playPromise && typeof playPromise.then === "function") {
             playPromise.catch((err) => {
@@ -1328,21 +1338,39 @@
       });
     }
 
-    // Welcome Commentary: Plays immediately on app open & replays on "पुन्हा ऐका" button
+    // Welcome Commentary: Plays on App Open (or first Home tap) & on "पुन्हा ऐका" button; strictly disabled once Hotseat starts
     let welcomePlayedSuccess = false;
     let welcomeInProgress = false;
     let gameStarted = false;
+    let welcomeGestureHandler = null;
+
+    function detachWelcomeGestureListeners() {
+      if (!welcomeGestureHandler) return;
+      ["pointerdown", "touchstart", "click", "keydown"].forEach(evt => {
+        document.removeEventListener(evt, welcomeGestureHandler, { capture: true });
+      });
+      welcomeGestureHandler = null;
+    }
 
     async function triggerWelcomeNow(forceReplay = false) {
       const homeActive = document.getElementById("screenHome")?.classList.contains("active");
-      if (!homeActive) return;
+      if (!homeActive) {
+        detachWelcomeGestureListeners();
+        return;
+      }
       if (forceReplay) {
         gameStarted = false;
         welcomeInProgress = false;
       }
-      if (gameStarted && !forceReplay) return;
+      if (gameStarted && !forceReplay) {
+        detachWelcomeGestureListeners();
+        return;
+      }
       if (welcomeInProgress) return;
-      if (welcomePlayedSuccess && !forceReplay) return;
+      if (welcomePlayedSuccess && !forceReplay) {
+        detachWelcomeGestureListeners();
+        return;
+      }
 
       welcomeInProgress = true;
       const st = document.getElementById("autoWelcomeStatus");
@@ -1358,15 +1386,18 @@
       welcomeInProgress = false;
 
       if (!document.getElementById("screenHome")?.classList.contains("active") || (gameStarted && !forceReplay)) {
+        detachWelcomeGestureListeners();
         return;
       }
 
       if (result === "blocked") {
         if (st) st.textContent = '🔊 स्वागत निवेदन ऐकण्यासाठी स्क्रीनवर स्पर्श करा किंवा "पुन्हा ऐका" दाबा';
       } else if (result === "error") {
-        if (st) st.textContent = '⚠️ स्वागत ऑडिओ फाईल लोड झाली नाही — "पुन्हा ऐका" दाबून पुन्हा प्रयत्न करा';
+        detachWelcomeGestureListeners();
+        if (st) st.textContent = '⚠️ स्वागत ऑडिओ लोड झाला नाही — "पुन्हा ऐका" दाबून पुन्हा प्रयत्न करा';
       } else {
         welcomePlayedSuccess = true;
+        detachWelcomeGestureListeners();
         if (st) st.textContent = "✅ स्वागत पूर्ण — नोंदणी करून हॉट-सीटवर या";
       }
     }
@@ -1374,17 +1405,24 @@
     function runAppStartWelcome() {
       triggerWelcomeNow(false);
 
-      const unlockOnFirstTap = (ev) => {
-        if (gameStarted || welcomePlayedSuccess || welcomeInProgress) return;
+      welcomeGestureHandler = (ev) => {
+        if (gameStarted || welcomePlayedSuccess || welcomeInProgress) {
+          if (gameStarted || welcomePlayedSuccess) detachWelcomeGestureListeners();
+          return;
+        }
         const target = ev && ev.target;
-        if (target && target.closest && (target.closest("#btnStartHotseat") || target.closest("#btnReplayWelcome") || target.closest("#btnToggleAudio") || target.closest("[onclick*='openProtectedParticipantsModal']"))) return;
+        if (target && target.closest && (target.closest("#btnStartHotseat") || target.closest("#btnReplayWelcome") || target.closest("#btnToggleAudio") || target.closest("[onclick*='openProtectedParticipantsModal']"))) {
+          return;
+        }
         if (document.getElementById("screenHome")?.classList.contains("active")) {
           triggerWelcomeNow(false);
+        } else {
+          detachWelcomeGestureListeners();
         }
       };
 
       ["pointerdown", "touchstart", "click", "keydown"].forEach(evt => {
-        document.addEventListener(evt, unlockOnFirstTap, { capture: true, passive: true });
+        document.addEventListener(evt, welcomeGestureHandler, { capture: true, passive: true });
       });
     }
 
@@ -1392,6 +1430,20 @@
       document.addEventListener("DOMContentLoaded", runAppStartWelcome, { once: true });
     } else {
       runAppStartWelcome();
+    }
+
+    // Admin Password-Protected Participant Storage ("Aura1211")
+    const PARTICIPANT_STORAGE_KEY = "krishithon_2026_participants_v1";
+    const ADMIN_DATA_PASSWORD = "Aura1211";
+
+    function getStoredParticipants() {
+      try {
+        const raw = localStorage.getItem(PARTICIPANT_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
     }
 
     function recordParticipantRegistration(entry) {
@@ -1510,6 +1562,7 @@
 
     async function startQuiz() {
       gameStarted = true;
+      detachWelcomeGestureListeners();
       welcomeInProgress = false;
       welcomePlayedSuccess = true;
       stopCurrentAudio();

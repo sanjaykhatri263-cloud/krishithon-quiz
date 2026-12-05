@@ -2,39 +2,37 @@
 <html lang="mr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KRISHITHON Grapes Audio Mapping</title>
+<title>KRISHITHON Grapes Audio & 60 Questions Mapper</title>
 <style>
 :root{color-scheme:dark;--bg:#080d20;--panel:#121d3c;--gold:#f5c542;--muted:#aab6d3;--line:#304064}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#080d20,#14224a);color:#f7f8ff;font:16px system-ui,sans-serif}
-header{padding:18px 14px;background:#080d20;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
-h1{font-size:20px;margin:0 0 6px;color:var(--gold)}p{margin:5px 0;color:var(--muted);font-size:14px}
+header{padding:16px 14px;background:#080d20;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+h1{font-size:19px;margin:0 0 6px;color:var(--gold)}h2{font-size:17px;color:var(--gold);margin:18px 0 8px}p{margin:5px 0;color:var(--muted);font-size:14px}
 main{max-width:900px;margin:auto;padding:12px}.notice{background:#182747;border:1px solid #52678d;padding:12px;border-radius:12px;margin-bottom:14px}
-.tabs{display:flex;gap:8px;margin:12px 0}.tabs button,.action{border:0;border-radius:9px;padding:11px 14px;font-weight:700;background:#26385e;color:white}
-.tabs button.active,.action.primary{background:var(--gold);color:#171717}
 .clip{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}
 .cliptop{display:flex;justify-content:space-between;gap:10px;align-items:center}.key{font-weight:800;color:var(--gold)}
 .filename{font-size:12px;color:var(--muted);overflow-wrap:anywhere;margin:8px 0}
-.question{font-size:14px;line-height:1.55;margin:8px 0;color:#f3f5ff}
-audio{width:100%;height:40px;margin:6px 0}
-select{width:100%;padding:12px;border-radius:8px;background:#081329;color:white;border:1px solid #61749a;font-size:15px}
-.actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.action{cursor:pointer}
-#output{width:100%;min-height:170px;background:#050a18;color:#b9f7d7;border:1px solid var(--line);border-radius:9px;padding:10px;font:12px monospace}
-small{color:var(--muted)}
+audio{width:100%;height:40px;margin:6px 0}select{width:100%;padding:12px;border-radius:8px;background:#081329;color:white;border:1px solid #61749a;font-size:14px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.action{border:0;border-radius:9px;padding:11px 14px;font-weight:700;background:#26385e;color:white;cursor:pointer}.primary{background:var(--gold);color:#171717}
+#output{width:100%;min-height:150px;background:#050a18;color:#b9f7d7;border:1px solid var(--line);border-radius:9px;padding:10px;font:12px monospace}
+details{background:#101a35;border:1px solid var(--line);border-radius:10px;padding:10px;margin:10px 0}summary{font-weight:700;color:var(--gold);cursor:pointer}
+.qbank{padding-left:24px;color:#e8edff;font-size:14px;line-height:1.55}.qbank li{padding:4px 0}
+small{color:var(--muted)}.count{color:#b9f7d7;font-size:13px}
 </style></head>
 <body>
-<header><h1>KRISHITHON – Audio Mapping Checker</h1><p>प्रत्येक रेकॉर्डिंग ऐका आणि त्यात बोलला जाणारा प्रश्न निवडा.</p></header>
+<header><h1>KRISHITHON – Grapes Audio & Question Mapper</h1><p>🍇 सर्व द्राक्ष ऑडिओ ऐका आणि 60 प्रश्नांमधून योग्य प्रश्न निवडा.</p></header>
 <main>
-<div class="notice"><b>कसे वापरायचे:</b><p>रेकॉर्डिंग Play करा. आवाजातील प्रश्न खालील 15 मूळ प्रश्नांशी जुळवा. खात्री नसेल किंवा प्रश्न ओळखता येत नसेल तर <b>Unmapped / अजून ओळखले नाही</b> निवडा. सर्व तपासणी झाल्यावर Export करा. यामुळे Live Quiz किंवा Manifest आपोआप बदलत नाही.</p></div>
-<div class="tabs"><button id="grapesTab" class="active" onclick="showCrop('grp')">🍇 द्राक्षे (Grapes)</button></div>
-<div id="status">रेकॉर्डिंग यादी लोड होत आहे…</div><div id="clips"></div>
-<div class="actions"><button class="action primary" onclick="exportMap()">Export verified mapping</button><button class="action" onclick="resetCrop()">Reset Grapes</button></div>
+<div class="notice"><b>या पेजमध्ये काय आहे?</b><p>15 मूळ रेकॉर्डिंग प्रश्न + 15 सध्याच्या Live Quiz मधील प्रश्न + 30 अतिरिक्त द्राक्ष प्रश्न = <b>एकूण 60 प्रश्न</b>. प्रत्येक ऑडिओ ऐकून योग्य प्रश्न निवडा. खात्री नसेल तर Unmapped ठेवा.</p><p><b>महत्त्वाचे:</b> निवडी या ब्राउझरमध्ये आपोआप सेव्ह होतील. Export verified mapping करून JSON कॉपी/सेव्ह करा. हे पेज Live Quiz किंवा manifest बदलत नाही.</p></div>
+<h2>द्राक्ष ऑडिओ रेकॉर्डिंग</h2><div id="status">रेकॉर्डिंग यादी लोड होत आहे…</div><div id="clips"></div>
+<div class="actions"><button class="action primary" onclick="exportMap()">Export verified mapping</button><button class="action" onclick="copyMap()">Copy JSON</button><button class="action" onclick="resetCrop()">Reset all selections</button></div>
 <textarea id="output" placeholder="Export केलेले mapping येथे दिसेल…"></textarea>
-<p><small>नोंद: फाइलचे नाव पाहून प्रश्न ठरवलेला नाही. अंतिम निवड प्रत्यक्ष रेकॉर्डिंग ऐकूनच करा.</small></p>
+<h2>सर्व 60 द्राक्ष प्रश्न – संदर्भ यादी</h2>
+<div id="bank"></div>
+<p><small>टीप: फाइलचे नाव पाहून प्रश्न ठरवलेला नाही. अंतिम mapping प्रत्यक्ष ऑडिओ ऐकूनच करा. प्रश्न संच हा ओळखण्यासाठी candidate list आहे; प्रत्येक ऑडिओ याच 60 पैकी असेल याची हमी नाही.</small></p>
 </main>
 <script>
-let manifest={},crop='grp',assignments={};
-const labels={grp:'द्राक्षे'};
-const questions=[
+let manifest={},assignments={};
+const original=[
 'नाशिकच्या द्राक्ष बागेत घड निर्मितीसाठी एप्रिलमध्ये केल्या जाणाऱ्या छाटणीला काय म्हणतात?',
 'निफाड, दिंडोरी व पिंपळगाव बसवंत पट्ट्यात निर्यातीसाठी सर्वाधिक लावला जाणारा बिनबियांचा हिरवा द्राक्ष वाण कोणता?',
 'द्राक्ष छाटणीदरम्यान कात्री व साधनांचे निर्जंतुकीकरण करणे का आवश्यक असते?',
@@ -51,34 +49,79 @@ const questions=[
 'द्राक्षापासून उच्च दर्जाचे हिरवे मनुके तयार करताना द्राक्षांमध्ये किमान किती Brix साखर असणे फायदेशीर ठरते?',
 'निर्यातक्षम द्राक्ष बागेत औषध फवारणीचे वेळापत्रक ठरवताना MRL चाचणी पास होण्यासाठी काय तपासणे बंधनकारक आहे?'
 ];
-function key(n){return 'q_grp'+String(n).padStart(2,'0')}
+const live=[
+'महाराष्ट्रात निर्यातक्षम द्राक्ष उत्पादनासाठी प्रामुख्याने कोणती छाटणी केली जाते?',
+'द्राक्ष वेलींवर घड जिरणे ही समस्या टाळण्यासाठी कोणते व्यवस्थापन सर्वात महत्त्वाचे ठरते?',
+'द्राक्ष छाटणीदरम्यान कात्री व साधनांचे निर्जंतुकीकरण करणे का आवश्यक असते?',
+'द्राक्षाचे घड काढणीनंतर प्रतवारी व पॅकिंगपूर्वी प्री-कूलिंग का केले जाते?',
+'खरड छाटणीनंतर सुदृढ व एकसमान घड निर्मितीसाठी कोणती क्रिया अत्यंत महत्त्वाची मानली जाते?',
+'द्राक्ष मण्यांमध्ये साखर भरण्याच्या अवस्थेत कोणते अन्नद्रव्य सर्वात महत्त्वाचे ठरते?',
+'द्राक्ष बागेत डाऊनी मिल्ड्यू व भुरी रोगाच्या नियंत्रणासाठी कोणती बाब महत्त्वाची असते?',
+'द्राक्ष घडांची विरळणी (थिनिंग) प्रामुख्याने कशासाठी केली जाते?',
+'निर्यातक्षम द्राक्षांची काढणी करताना कोणती काळजी घेणे गरजेचे असते?',
+'द्राक्ष बागेत ठिबक सिंचनासोबत विद्राव्य खते देण्याचा मुख्य फायदा कोणता?',
+'द्राक्ष बागेत मण्यांचा आकार व गोडी टिकवण्यासाठी घडांतील अतिरिक्त व विकृत मणी काढून टाकण्याच्या प्रक्रियेला काय म्हणतात?',
+'द्राक्ष बागेत सेंद्रिय किंवा प्लास्टिक मल्चिंग वापरल्यास प्रामुख्याने कोणता फायदा होतो?',
+'द्राक्ष बागेत फवारणी करताना योग्य परिणाम आणि सुरक्षिततेसाठी कोणती बाब पाळणे गरजेचे आहे?',
+'द्राक्षे काढणीस तयार झाली आहेत हे ठरवताना कोणते निकष प्रामुख्याने तपासले जातात?',
+'काढणीनंतर द्राक्षांचा दर्जा व ताजेपणा दीर्घकाळ टिकवण्यासाठी कोल्ड स्टोरेजमध्ये योग्य तापमान व आर्द्रता राखणे का आवश्यक आहे?'
+];
+const extra=[
+'द्राक्ष बागेत खरड छाटणी आणि फळ छाटणी यामध्ये मुख्य फरक काय असतो?',
+'द्राक्ष वेलीवरील काडीची परिपक्वता कशी ओळखली जाते?',
+'द्राक्ष बागेत सब-केन पद्धतीचा उपयोग कशासाठी केला जातो?',
+'द्राक्ष वेलीवर योग्य डोळे राखणे उत्पादनासाठी का महत्त्वाचे असते?',
+'द्राक्ष बागेत घड निर्मिती कमी होण्यामागे कोणती कारणे असू शकतात?',
+'द्राक्ष वेलीच्या कॅनोपी मॅनेजमेंटचा मुख्य उद्देश काय असतो?',
+'थॉम्पसन सीडलेस द्राक्ष वाणाची प्रमुख वैशिष्ट्ये कोणती?',
+'द्राक्षांच्या रंग, आकार आणि गोडीवर कोणत्या घटकांचा प्रभाव पडतो?',
+'द्राक्ष मण्यांचा आकार एकसमान ठेवण्यासाठी कोणते व्यवस्थापन केले जाते?',
+'द्राक्षांमध्ये मण्यांची गोडी मोजण्यासाठी कोणते उपकरण वापरले जाते?',
+'द्राक्षांमध्ये TSS आणि Brix यांचा संबंध काय आहे?',
+'निर्यातीसाठी द्राक्षांचे ग्रेडिंग करताना कोणते निकष तपासले जातात?',
+'द्राक्ष बागेत मिलीबगचा प्रादुर्भाव ओळखण्यासाठी कोणती लक्षणे पाहावीत?',
+'द्राक्षावरील थ्रिप्स किडीमुळे मण्यांवर कोणत्या प्रकारचे नुकसान होते?',
+'द्राक्ष बागेत पानांवरील डाग दिसल्यास रोगाचे निदान कसे करावे?',
+'द्राक्ष बागेत रोगांचा प्रसार रोखण्यासाठी बागेतील स्वच्छता का महत्त्वाची आहे?',
+'द्राक्षावरील भुरी आणि डाऊनी मिल्ड्यू रोग यांमध्ये फरक कसा ओळखावा?',
+'द्राक्ष बागेत कीड नियंत्रणासाठी फेरोमोन ट्रॅपचा उपयोग कशासाठी केला जातो?',
+'द्राक्ष बागेत ठिबक सिंचनाद्वारे खते देण्याच्या पद्धतीला काय म्हणतात?',
+'द्राक्ष मण्यांच्या वाढीच्या काळात पाण्याचे योग्य व्यवस्थापन का महत्त्वाचे असते?',
+'द्राक्ष बागेत माती परीक्षण केल्याने खत व्यवस्थापनात काय फायदा होतो?',
+'द्राक्ष वेलीमध्ये पालाश या अन्नद्रव्याचे महत्त्व काय आहे?',
+'द्राक्ष बागेत पाण्याचा ताण नियंत्रित ठेवणे का आवश्यक असते?',
+'द्राक्षांची काढणी करताना घड थेट उन्हात ठेवणे टाळावे असे का सांगितले जाते?',
+'द्राक्ष पॅकिंगमध्ये सल्फर डायऑक्साइड पॅडचा उपयोग कशासाठी केला जातो?',
+'द्राक्षांच्या निर्यातीत MRL म्हणजे काय?',
+'द्राक्षांच्या निर्यातीपूर्वी नमुना तपासणी का केली जाते?',
+'द्राक्ष बागेपासून पॅकहाऊसपर्यंत ट्रेसिबिलिटी राखणे का आवश्यक असते?',
+'द्राक्षांच्या साठवणुकीत तापमानातील चढउतार टाळणे का महत्त्वाचे आहे?',
+'द्राक्षांची वाहतूक करताना घडांना यांत्रिक इजा होऊ नये यासाठी कोणती काळजी घ्यावी?'
+];
+const groups=[{id:'original',label:'मूळ 15 रेकॉर्डिंग प्रश्न',items:original},{id:'live',label:'सध्याच्या Live Quiz मधील 15 प्रश्न',items:live},{id:'supp',label:'अतिरिक्त 30 द्राक्ष प्रश्न',items:extra}];
+function qid(g,i){return g.id==='original'?'q_grp'+String(i+1).padStart(2,'0'):g.id+'_'+String(i+1).padStart(2,'0')}
+function loadSaved(){try{const s=JSON.parse(localStorage.getItem('krishithon_grapes_mapping_v2')||'{}');if(s&&typeof s==='object')assignments=s}catch(e){assignments={}}}
+function save(){try{localStorage.setItem('krishithon_grapes_mapping_v2',JSON.stringify(assignments))}catch(e){}}
+function addOptions(sel){const none=document.createElement('option');none.value='unmapped';none.textContent='— Unmapped / अजून ओळखले नाही —';sel.append(none);groups.forEach(g=>{const og=document.createElement('optgroup');og.label=g.label;g.items.forEach((q,i)=>{const op=document.createElement('option');op.value=qid(g,i);op.textContent=String(i+1).padStart(2,'0')+' — '+q;og.append(op)});sel.append(og)})}
 function render(){
  const host=document.getElementById('clips');host.innerHTML='';
  const keys=Object.keys(manifest.files||{}).filter(k=>/^q_grp\d+$/.test(k)).sort();
- document.getElementById('status').textContent='द्राक्षे — '+keys.length+' रेकॉर्डिंग';
+ document.getElementById('status').textContent='द्राक्षे — '+keys.length+' ऑडिओ फाइल्स | 60 उमेदवार प्रश्न | निवडी auto-save होतात';
  keys.forEach(k=>{
-  const path=manifest.files[k],saved=assignments[k]||'unmapped';
-  const card=document.createElement('section');card.className='clip';
-  const top=document.createElement('div');top.className='cliptop';
-  const title=document.createElement('span');title.className='key';title.textContent='Source audio key: '+k;
-  const assigned=document.createElement('span');assigned.textContent='निवड: '+(saved==='unmapped'?'Unmapped':saved.toUpperCase());assigned.style.fontSize='12px';assigned.style.color='#b9f7d7';
-  top.append(title,assigned);card.append(top);
+  const path=manifest.files[k],saved=assignments[k]||'unmapped',card=document.createElement('section');card.className='clip';
+  const top=document.createElement('div');top.className='cliptop';const title=document.createElement('span');title.className='key';title.textContent='Audio: '+k;
+  const assigned=document.createElement('span');assigned.className='count';assigned.textContent=saved==='unmapped'?'Unmapped':'Mapped';top.append(title,assigned);card.append(top);
   const file=document.createElement('div');file.className='filename';file.textContent=path.split('/').pop();card.append(file);
-  const audio=document.createElement('audio');audio.controls=true;audio.preload='none';audio.src=path;card.append(audio);
-  const select=document.createElement('select');
-  const none=document.createElement('option');none.value='unmapped';none.textContent='— Unmapped / अजून ओळखले नाही —';select.append(none);
-  questions.forEach((q,i)=>{const opt=document.createElement('option');opt.value=key(i+1);opt.textContent='प्रश्न '+String(i+1).padStart(2,'0')+' — '+q;select.append(opt)});
-  select.value=saved;select.addEventListener('change',()=>{assignments[k]=select.value;assigned.textContent='निवड: '+(select.value==='unmapped'?'Unmapped':select.value.toUpperCase())});
-  card.append(select);host.append(card);
+  const a=document.createElement('audio');a.controls=true;a.preload='none';a.src=path;card.append(a);
+  const sel=document.createElement('select');addOptions(sel);sel.value=saved;sel.addEventListener('change',()=>{assignments[k]=sel.value;assigned.textContent=sel.value==='unmapped'?'Unmapped':'Mapped';save()});card.append(sel);host.append(card);
  });
+ if(!keys.length)document.getElementById('status').textContent='manifest.json मध्ये q_grp ऑडिओ फाइल्स सापडल्या नाहीत.';
 }
-function showCrop(){render()}
-function resetCrop(){Object.keys(assignments).filter(k=>k.startsWith('q_grp')).forEach(k=>delete assignments[k]);render();document.getElementById('output').value=''}
-function exportMap(){
- const out={crop:'grapes',note:'Each source key is the existing manifest key; value is the verified logical question key, or unmapped if not identified.',assignments};
- document.getElementById('output').value=JSON.stringify(out,null,2);
- document.getElementById('output').scrollIntoView({behavior:'smooth',block:'center'});
-}
+function renderBank(){const host=document.getElementById('bank');host.innerHTML='';groups.forEach(g=>{const d=document.createElement('details');d.open=true;const s=document.createElement('summary');s.textContent=g.label+' ('+g.items.length+')';d.append(s);const ol=document.createElement('ol');ol.className='qbank';g.items.forEach(q=>{const li=document.createElement('li');li.textContent=q;ol.append(li)});d.append(ol);host.append(d)})}
+function exportMap(){const out={crop:'grapes',total_candidate_questions:60,note:'Map each source audio key to a verified question ID; unmapped means not identified.',assignments};document.getElementById('output').value=JSON.stringify(out,null,2);document.getElementById('output').scrollIntoView({behavior:'smooth',block:'center'})}
+async function copyMap(){exportMap();const t=document.getElementById('output').value;try{await navigator.clipboard.writeText(t);alert('Mapping JSON copied.')}catch(e){alert('JSON खाली दिसत आहे. Long-press करून Copy करा.')} }
+function resetCrop(){if(!confirm('सर्व Grapes mapping निवडी reset करायच्या?'))return;assignments={};save();render();document.getElementById('output').value=''}
+loadSaved();renderBank();
 fetch('./manifest.json?mappingcheck='+Date.now()).then(r=>{if(!r.ok)throw Error('manifest not found');return r.json()}).then(m=>{manifest=m;render()}).catch(e=>{document.getElementById('status').textContent='manifest.json लोड झाले नाही: '+e.message});
 </script>
 </body></html>

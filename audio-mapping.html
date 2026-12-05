@@ -2,7 +2,7 @@
 <html lang="mr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KRISHITHON Grapes Audio & 60 Questions Mapper</title>
+<title>KRISHITHON Grapes Audio & 63 Questions Mapper</title>
 <style>
 :root{color-scheme:dark;--bg:#080d20;--panel:#121d3c;--gold:#f5c542;--muted:#aab6d3;--line:#304064}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#080d20,#14224a);color:#f7f8ff;font:16px system-ui,sans-serif}
@@ -22,11 +22,11 @@ small{color:var(--muted)}.count{color:#b9f7d7;font-size:13px}
 <body>
 <header><h1>KRISHITHON – Grapes Audio & Question Mapper</h1><p>🍇 सर्व द्राक्ष ऑडिओ ऐका आणि 63 प्रश्नांमधून योग्य प्रश्न निवडा.</p></header>
 <main>
-<div class="notice"><b>या पेजमध्ये काय आहे?</b><p>15 मूळ रेकॉर्डिंग प्रश्न + 15 सध्याच्या Live Quiz मधील प्रश्न + 31 अतिरिक्त द्राक्ष प्रश्न = <b>एकूण 63 प्रश्न</b>. प्रत्येक ऑडिओ ऐकून योग्य प्रश्न निवडा. खात्री नसेल तर Unmapped ठेवा.</p><p><b>महत्त्वाचे:</b> निवडी या ब्राउझरमध्ये आपोआप सेव्ह होतील. Export verified mapping करून JSON कॉपी/सेव्ह करा. हे पेज Live Quiz किंवा manifest बदलत नाही.</p></div>
+<div class="notice"><b>या पेजमध्ये काय आहे?</b><p>15 मूळ रेकॉर्डिंग प्रश्न + 15 सध्याच्या Live Quiz मधील प्रश्न + 33 अतिरिक्त द्राक्ष प्रश्न = <b>एकूण 63 प्रश्न</b>. प्रत्येक ऑडिओ ऐकून योग्य प्रश्न निवडा. खात्री नसेल तर Unmapped ठेवा.</p><p><b>महत्त्वाचे:</b> निवडी या ब्राउझरमध्ये आपोआप सेव्ह होतील. Export verified mapping करून JSON कॉपी/सेव्ह करा. हे पेज Live Quiz किंवा manifest बदलत नाही.</p></div>
 <h2>द्राक्ष ऑडिओ रेकॉर्डिंग</h2><div id="status">रेकॉर्डिंग यादी लोड होत आहे…</div><div id="clips"></div>
 <div class="actions"><button class="action primary" onclick="exportMap()">Export verified mapping</button><button class="action" onclick="copyMap()">Copy JSON</button><button class="action" onclick="resetCrop()">Reset all selections</button></div>
 <textarea id="output" placeholder="Export केलेले mapping येथे दिसेल…"></textarea>
-<h2>सर्व 61 द्राक्ष प्रश्न – संदर्भ यादी</h2>
+<h2>सर्व 63 द्राक्ष प्रश्न – संदर्भ यादी</h2>
 <div id="bank"></div>
 <p><small>टीप: फाइलचे नाव पाहून प्रश्न ठरवलेला नाही. अंतिम mapping प्रत्यक्ष ऑडिओ ऐकूनच करा. प्रश्न संच हा ओळखण्यासाठी candidate list आहे; प्रत्येक ऑडिओ याच 60 पैकी असेल याची हमी नाही.</small></p>
 </main>
@@ -42,8 +42,8 @@ const defaultAssignments={
   "q_grp11":"live_11",
   "q_grp10":"live_10",
   "q_grp09":"q_grp01",
-  "q_grp06":"supp_31",
-  "q_grp07":"supp_32",
+  "q_grp06":"live_06",
+  "q_grp07":"live_07",
   "q_grp08":"supp_33",
   "q_grp12":"live_12",
   "q_grp13":"live_13",

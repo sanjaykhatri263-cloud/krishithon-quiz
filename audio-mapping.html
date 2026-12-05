@@ -20,9 +20,9 @@ details{background:#101a35;border:1px solid var(--line);border-radius:10px;paddi
 small{color:var(--muted)}.count{color:#b9f7d7;font-size:13px}
 </style></head>
 <body>
-<header><h1>KRISHITHON – Grapes Audio & Question Mapper</h1><p>🍇 सर्व द्राक्ष ऑडिओ ऐका आणि 65 प्रश्नांमधून योग्य प्रश्न निवडा.</p></header>
+<header><h1>KRISHITHON – Grapes Audio & Question Mapper</h1><p>🍇 सर्व द्राक्ष ऑडिओ ऐका आणि 63 प्रश्नांमधून योग्य प्रश्न निवडा.</p></header>
 <main>
-<div class="notice"><b>या पेजमध्ये काय आहे?</b><p>15 मूळ रेकॉर्डिंग प्रश्न + 15 सध्याच्या Live Quiz मधील प्रश्न + 31 अतिरिक्त द्राक्ष प्रश्न = <b>एकूण 65 प्रश्न</b>. प्रत्येक ऑडिओ ऐकून योग्य प्रश्न निवडा. खात्री नसेल तर Unmapped ठेवा.</p><p><b>महत्त्वाचे:</b> निवडी या ब्राउझरमध्ये आपोआप सेव्ह होतील. Export verified mapping करून JSON कॉपी/सेव्ह करा. हे पेज Live Quiz किंवा manifest बदलत नाही.</p></div>
+<div class="notice"><b>या पेजमध्ये काय आहे?</b><p>15 मूळ रेकॉर्डिंग प्रश्न + 15 सध्याच्या Live Quiz मधील प्रश्न + 31 अतिरिक्त द्राक्ष प्रश्न = <b>एकूण 63 प्रश्न</b>. प्रत्येक ऑडिओ ऐकून योग्य प्रश्न निवडा. खात्री नसेल तर Unmapped ठेवा.</p><p><b>महत्त्वाचे:</b> निवडी या ब्राउझरमध्ये आपोआप सेव्ह होतील. Export verified mapping करून JSON कॉपी/सेव्ह करा. हे पेज Live Quiz किंवा manifest बदलत नाही.</p></div>
 <h2>द्राक्ष ऑडिओ रेकॉर्डिंग</h2><div id="status">रेकॉर्डिंग यादी लोड होत आहे…</div><div id="clips"></div>
 <div class="actions"><button class="action primary" onclick="exportMap()">Export verified mapping</button><button class="action" onclick="copyMap()">Copy JSON</button><button class="action" onclick="resetCrop()">Reset all selections</button></div>
 <textarea id="output" placeholder="Export केलेले mapping येथे दिसेल…"></textarea>
@@ -45,8 +45,8 @@ const defaultAssignments={
   "q_grp06":"supp_31",
   "q_grp07":"supp_32",
   "q_grp08":"supp_33",
-  "q_grp12":"q_grp12",
-  "q_grp13":"supp_34",
+  "q_grp12":"live_12",
+  "q_grp13":"live_13",
   "q_grp14":"live_14"
 };
 const original=[
@@ -116,11 +116,9 @@ const extra=[
 'द्राक्षांची वाहतूक करताना घडांना यांत्रिक इजा होऊ नये यासाठी कोणती काळजी घ्यावी?',
 'द्राक्षमळ्यांचा रंग आणि साखरेचे प्रमाण योग्य राखण्यासाठी मण्यांच्या वाढीच्या टप्प्यावर कोणते व्यवस्थापन महत्त्वाचे असते?',
 'द्राक्षबागेत जास्त आर्द्रता किंवा पावसाळी वातावरणात डाऊनी मिल्ड्यू व भुरीसारख्या रोगांचा धोका टाळण्यासाठी काय केले जाते?',
-'निर्यातक्षम द्राक्षांची निवड करताना घडांच्या बाबतीत प्रामुख्याने कोणती काळजी घेतली जाते?',
-'द्राक्ष बागेत फवारणी करताना योग्य परिणाम आणि सुरक्षिततेसाठी कोणती बाब पाळणे गरजेचे आहे?',
-'द्राक्षे काढणीस तयार झाली आहेत हे ठरवताना कोणते निकष प्रामुख्याने तपासले जातात?'
+'निर्यातक्षम द्राक्षांची निवड करताना घडांच्या बाबतीत प्रामुख्याने कोणती काळजी घेतली जाते?'
 ];
-const groups=[{id:'original',label:'मूळ 15 रेकॉर्डिंग प्रश्न',items:original},{id:'live',label:'सध्याच्या Live Quiz मधील 15 प्रश्न',items:live},{id:'supp',label:'अतिरिक्त 35 द्राक्ष प्रश्न',items:extra}];
+const groups=[{id:'original',label:'मूळ 15 रेकॉर्डिंग प्रश्न',items:original},{id:'live',label:'सध्याच्या Live Quiz मधील 15 प्रश्न',items:live},{id:'supp',label:'अतिरिक्त 33 द्राक्ष प्रश्न',items:extra}];
 function qid(g,i){return g.id==='original'?'q_grp'+String(i+1).padStart(2,'0'):g.id+'_'+String(i+1).padStart(2,'0')}
 function loadSaved(){assignments={...defaultAssignments};try{const s=JSON.parse(localStorage.getItem('krishithon_grapes_mapping_v2')||'{}');if(s&&typeof s==='object')assignments={...assignments,...s}}catch(e){}}
 function save(){try{localStorage.setItem('krishithon_grapes_mapping_v2',JSON.stringify(assignments))}catch(e){}}
@@ -128,7 +126,7 @@ function addOptions(sel){const none=document.createElement('option');none.value=
 function render(){
  const host=document.getElementById('clips');host.innerHTML='';
  const keys=Object.keys(manifest.files||{}).filter(k=>/^q_grp\d+$/.test(k)).sort();
- document.getElementById('status').textContent='द्राक्षे — '+keys.length+' ऑडिओ फाइल्स | 65 उमेदवार प्रश्न | निवडी auto-save होतात';
+ document.getElementById('status').textContent='द्राक्षे — '+keys.length+' ऑडिओ फाइल्स | 63 उमेदवार प्रश्न | निवडी auto-save होतात';
  keys.forEach(k=>{
   const path=manifest.files[k],saved=assignments[k]||'unmapped',card=document.createElement('section');card.className='clip';
   const top=document.createElement('div');top.className='cliptop';const title=document.createElement('span');title.className='key';title.textContent='Audio: '+k;

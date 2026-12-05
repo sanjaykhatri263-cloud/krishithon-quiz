@@ -32,6 +32,17 @@ small{color:var(--muted)}.count{color:#b9f7d7;font-size:13px}
 </main>
 <script>
 let manifest={},assignments={};
+const defaultAssignments={
+  "q_grp01":"q_grp02",
+  "q_grp02":"q_grp01",
+  "q_grp03":"live_05",
+  "q_grp04":"q_grp03",
+  "q_grp05":"q_grp04",
+  "q_grp15":"live_15",
+  "q_grp11":"live_11",
+  "q_grp10":"live_10",
+  "q_grp09":"q_grp01"
+};
 const original=[
 'नाशिकच्या द्राक्ष बागेत घड निर्मितीसाठी एप्रिलमध्ये केल्या जाणाऱ्या छाटणीला काय म्हणतात?',
 'निफाड, दिंडोरी व पिंपळगाव बसवंत पट्ट्यात निर्यातीसाठी सर्वाधिक लावला जाणारा बिनबियांचा हिरवा द्राक्ष वाण कोणता?',
@@ -100,7 +111,7 @@ const extra=[
 ];
 const groups=[{id:'original',label:'मूळ 15 रेकॉर्डिंग प्रश्न',items:original},{id:'live',label:'सध्याच्या Live Quiz मधील 15 प्रश्न',items:live},{id:'supp',label:'अतिरिक्त 30 द्राक्ष प्रश्न',items:extra}];
 function qid(g,i){return g.id==='original'?'q_grp'+String(i+1).padStart(2,'0'):g.id+'_'+String(i+1).padStart(2,'0')}
-function loadSaved(){try{const s=JSON.parse(localStorage.getItem('krishithon_grapes_mapping_v2')||'{}');if(s&&typeof s==='object')assignments=s}catch(e){assignments={}}}
+function loadSaved(){assignments={...defaultAssignments};try{const s=JSON.parse(localStorage.getItem('krishithon_grapes_mapping_v2')||'{}');if(s&&typeof s==='object')assignments={...assignments,...s}}catch(e){}}
 function save(){try{localStorage.setItem('krishithon_grapes_mapping_v2',JSON.stringify(assignments))}catch(e){}}
 function addOptions(sel){const none=document.createElement('option');none.value='unmapped';none.textContent='— Unmapped / अजून ओळखले नाही —';sel.append(none);groups.forEach(g=>{const og=document.createElement('optgroup');og.label=g.label;g.items.forEach((q,i)=>{const op=document.createElement('option');op.value=qid(g,i);op.textContent=String(i+1).padStart(2,'0')+' — '+q;og.append(op)});sel.append(og)})}
 function render(){

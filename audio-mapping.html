@@ -1,66 +1,84 @@
 <!doctype html>
-<html lang="en">
+<html lang="mr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KRISHITHON Audio Mapping Checker</title>
+<title>KRISHITHON Grapes Audio Mapping</title>
 <style>
 :root{color-scheme:dark;--bg:#080d20;--panel:#121d3c;--gold:#f5c542;--muted:#aab6d3;--line:#304064}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#080d20,#14224a);color:#f7f8ff;font:16px system-ui,sans-serif}
-header{padding:20px 16px;background:#080d20;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
-h1{font-size:21px;margin:0 0 6px;color:var(--gold)}p{margin:5px 0;color:var(--muted);font-size:14px}
-main{max-width:850px;margin:auto;padding:14px}
-.notice{background:#182747;border:1px solid #52678d;padding:12px;border-radius:12px;margin-bottom:14px}
+header{padding:18px 14px;background:#080d20;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+h1{font-size:20px;margin:0 0 6px;color:var(--gold)}p{margin:5px 0;color:var(--muted);font-size:14px}
+main{max-width:900px;margin:auto;padding:12px}.notice{background:#182747;border:1px solid #52678d;padding:12px;border-radius:12px;margin-bottom:14px}
 .tabs{display:flex;gap:8px;margin:12px 0}.tabs button,.action{border:0;border-radius:9px;padding:11px 14px;font-weight:700;background:#26385e;color:white}
 .tabs button.active,.action.primary{background:var(--gold);color:#171717}
 .clip{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}
 .cliptop{display:flex;justify-content:space-between;gap:10px;align-items:center}.key{font-weight:800;color:var(--gold)}
 .filename{font-size:12px;color:var(--muted);overflow-wrap:anywhere;margin:8px 0}
+.question{font-size:14px;line-height:1.55;margin:8px 0;color:#f3f5ff}
 audio{width:100%;height:40px;margin:6px 0}
-select{width:100%;padding:12px;border-radius:8px;background:#081329;color:white;border:1px solid #61749a;font-size:16px}
+select{width:100%;padding:12px;border-radius:8px;background:#081329;color:white;border:1px solid #61749a;font-size:15px}
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.action{cursor:pointer}
 #output{width:100%;min-height:170px;background:#050a18;color:#b9f7d7;border:1px solid var(--line);border-radius:9px;padding:10px;font:12px monospace}
-small{color:var(--muted)}.hidden{display:none}
+small{color:var(--muted)}
 </style></head>
 <body>
-<header><h1>KRISHITHON – Audio Mapping Checker</h1><p>Listen to each recording and select the question it actually speaks.</p></header>
+<header><h1>KRISHITHON – Audio Mapping Checker</h1><p>प्रत्येक रेकॉर्डिंग ऐका आणि त्यात बोलला जाणारा प्रश्न निवडा.</p></header>
 <main>
-<div class="notice"><b>How to use:</b><p>Tap Play on a recording. Listen to the spoken question, then select its correct question number. Do this for Grapes and Onion. At the end, tap <b>Export verified mapping</b> and send the text to ChatGPT. This page does not change your live quiz.</p></div>
-<div class="tabs"><button id="grapesTab" class="active" onclick="showCrop('grp')">🍇 Grapes</button><button id="onionTab" onclick="showCrop('oni')">🧅 Onion</button></div>
-<div id="status">Loading audio list…</div><div id="clips"></div>
-<div class="actions"><button class="action primary" onclick="exportMap()">Export verified mapping</button><button class="action" onclick="resetCrop()">Reset this crop</button></div>
-<textarea id="output" placeholder="Your verified mapping will appear here…"></textarea>
-<p><small>Tip: The filename is shown only to help distinguish recordings. It is not assumed to indicate the spoken question.</small></p>
+<div class="notice"><b>कसे वापरायचे:</b><p>रेकॉर्डिंग Play करा. आवाजातील प्रश्न खालील 15 मूळ प्रश्नांशी जुळवा. खात्री नसेल किंवा प्रश्न ओळखता येत नसेल तर <b>Unmapped / अजून ओळखले नाही</b> निवडा. सर्व तपासणी झाल्यावर Export करा. यामुळे Live Quiz किंवा Manifest आपोआप बदलत नाही.</p></div>
+<div class="tabs"><button id="grapesTab" class="active" onclick="showCrop('grp')">🍇 द्राक्षे (Grapes)</button></div>
+<div id="status">रेकॉर्डिंग यादी लोड होत आहे…</div><div id="clips"></div>
+<div class="actions"><button class="action primary" onclick="exportMap()">Export verified mapping</button><button class="action" onclick="resetCrop()">Reset Grapes</button></div>
+<textarea id="output" placeholder="Export केलेले mapping येथे दिसेल…"></textarea>
+<p><small>नोंद: फाइलचे नाव पाहून प्रश्न ठरवलेला नाही. अंतिम निवड प्रत्यक्ष रेकॉर्डिंग ऐकूनच करा.</small></p>
 </main>
 <script>
 let manifest={},crop='grp',assignments={};
-const labels={grp:'Grapes',oni:'Onion'};
-function key(c,n){return 'q_'+c+String(n).padStart(2,'0')}
-function showCrop(c){crop=c;document.getElementById('grapesTab').classList.toggle('active',c==='grp');document.getElementById('onionTab').classList.toggle('active',c==='oni');render()}
+const labels={grp:'द्राक्षे'};
+const questions=[
+'नाशिकच्या द्राक्ष बागेत घड निर्मितीसाठी एप्रिलमध्ये केल्या जाणाऱ्या छाटणीला काय म्हणतात?',
+'निफाड, दिंडोरी व पिंपळगाव बसवंत पट्ट्यात निर्यातीसाठी सर्वाधिक लावला जाणारा बिनबियांचा हिरवा द्राक्ष वाण कोणता?',
+'द्राक्ष छाटणीदरम्यान कात्री व साधनांचे निर्जंतुकीकरण करणे का आवश्यक असते?',
+'द्राक्षाचे घड काढणीनंतर प्रतवारी व पॅकिंगपूर्वी कसे हाताळावेत?',
+'खरड छाटणीनंतर सुदृढ व एकसमान घड निर्मितीसाठी द्राक्ष काडीवर कोणते तंत्र वापरले जाते?',
+'द्राक्ष बागेत डाऊनी मिल्ड्यू रोगाचा प्रादुर्भाव कोणत्या हवामानात झपाट्याने वाढतो?',
+'द्राक्षातील भुरी रोगाची सुरुवातीची मुख्य खूण कोणती?',
+'निर्यातक्षम द्राक्ष उत्पादनात घड विरळणी करण्याचा प्रमुख उद्देश कोणता?',
+'द्राक्ष मणी पक्वतेच्या अवस्थेत अचानक जास्त पाणी मिळाल्यास मणी का तडकतात?',
+'हिरव्या द्राक्ष वाणांमध्ये काढणीपूर्वी मण्यांवर गुलाबी छटा येण्याचे मुख्य कारण काय असते?',
+'युरोपियन युनियनला द्राक्षे निर्यात करण्यासाठी APEDA च्या कोणत्या ऑनलाइन ट्रेसिबिलिटी प्रणालीवर बागेची नोंदणी अनिवार्य आहे?',
+'निर्यातक्षम द्राक्षांसाठी साखरेची अचूक आवश्यकता कशी ठरवावी?',
+'पॅकहाऊसमध्ये द्राक्ष पेट्यांचे पूर्व-शीतकरण तात्काळ करण्याचा मुख्य उद्देश कोणता?',
+'द्राक्षापासून उच्च दर्जाचे हिरवे मनुके तयार करताना द्राक्षांमध्ये किमान किती Brix साखर असणे फायदेशीर ठरते?',
+'निर्यातक्षम द्राक्ष बागेत औषध फवारणीचे वेळापत्रक ठरवताना MRL चाचणी पास होण्यासाठी काय तपासणे बंधनकारक आहे?'
+];
+function key(n){return 'q_grp'+String(n).padStart(2,'0')}
 function render(){
  const host=document.getElementById('clips');host.innerHTML='';
- const keys=Object.keys(manifest.files||{}).filter(k=>k.startsWith('q_'+crop)).sort();
- document.getElementById('status').textContent=labels[crop]+' — '+keys.length+' recordings';
+ const keys=Object.keys(manifest.files||{}).filter(k=>/^q_grp\d+$/.test(k)).sort();
+ document.getElementById('status').textContent='द्राक्षे — '+keys.length+' रेकॉर्डिंग';
  keys.forEach(k=>{
-  const path=manifest.files[k],saved=assignments[k]||k;
+  const path=manifest.files[k],saved=assignments[k]||'unmapped';
   const card=document.createElement('section');card.className='clip';
   const top=document.createElement('div');top.className='cliptop';
-  const title=document.createElement('span');title.className='key';title.textContent='Current key: '+k;
-  const assigned=document.createElement('span');assigned.textContent='Maps to: '+(assignments[k]||'not changed');assigned.style.fontSize='12px';assigned.style.color='#b9f7d7';
+  const title=document.createElement('span');title.className='key';title.textContent='Source audio key: '+k;
+  const assigned=document.createElement('span');assigned.textContent='निवड: '+(saved==='unmapped'?'Unmapped':saved.toUpperCase());assigned.style.fontSize='12px';assigned.style.color='#b9f7d7';
   top.append(title,assigned);card.append(top);
   const file=document.createElement('div');file.className='filename';file.textContent=path.split('/').pop();card.append(file);
   const audio=document.createElement('audio');audio.controls=true;audio.preload='none';audio.src=path;card.append(audio);
   const select=document.createElement('select');
-  for(let n=1;n<=15;n++){const opt=document.createElement('option');opt.value=key(crop,n);opt.textContent=labels[crop]+' question '+n;select.append(opt)}
-  select.value=saved;select.addEventListener('change',()=>{assignments[k]=select.value;assigned.textContent='Maps to: '+select.value;});
+  const none=document.createElement('option');none.value='unmapped';none.textContent='— Unmapped / अजून ओळखले नाही —';select.append(none);
+  questions.forEach((q,i)=>{const opt=document.createElement('option');opt.value=key(i+1);opt.textContent='प्रश्न '+String(i+1).padStart(2,'0')+' — '+q;select.append(opt)});
+  select.value=saved;select.addEventListener('change',()=>{assignments[k]=select.value;assigned.textContent='निवड: '+(select.value==='unmapped'?'Unmapped':select.value.toUpperCase())});
   card.append(select);host.append(card);
  });
 }
-function resetCrop(){Object.keys(assignments).filter(k=>k.startsWith('q_'+crop)).forEach(k=>delete assignments[k]);render()}
+function showCrop(){render()}
+function resetCrop(){Object.keys(assignments).filter(k=>k.startsWith('q_grp')).forEach(k=>delete assignments[k]);render();document.getElementById('output').value=''}
 function exportMap(){
- const out={note:'Each source key is the existing manifest key; value is the verified logical question key.',assignments};
+ const out={crop:'grapes',note:'Each source key is the existing manifest key; value is the verified logical question key, or unmapped if not identified.',assignments};
  document.getElementById('output').value=JSON.stringify(out,null,2);
  document.getElementById('output').scrollIntoView({behavior:'smooth',block:'center'});
 }
-fetch('./manifest.json?mappingcheck='+Date.now()).then(r=>{if(!r.ok)throw Error('manifest not found');return r.json()}).then(m=>{manifest=m;render()}).catch(e=>{document.getElementById('status').textContent='Could not load manifest.json: '+e.message});
+fetch('./manifest.json?mappingcheck='+Date.now()).then(r=>{if(!r.ok)throw Error('manifest not found');return r.json()}).then(m=>{manifest=m;render()}).catch(e=>{document.getElementById('status').textContent='manifest.json लोड झाले नाही: '+e.message});
 </script>
 </body></html>

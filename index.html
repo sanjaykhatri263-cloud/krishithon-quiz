@@ -853,6 +853,11 @@
 
         <div class="form-grid">
           <div>
+            <label for="inpMobile">मोबाईल क्रमांक *</label>
+            <input type="tel" id="inpMobile" inputmode="numeric" autocomplete="tel-national" maxlength="10" pattern="[6-9][0-9]{9}" required placeholder="१० अंकी मोबाईल क्रमांक" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10)" aria-describedby="mobilePrivacyNote" />
+            <small id="mobilePrivacyNote" style="display:block;color:#cbd5e1;margin-top:5px;">नोंदणी व स्पर्धेसंबंधी संपर्कासाठी. माहिती या डिव्हाइसच्या ब्राउझरमध्ये जतन होईल.</small>
+          </div>
+          <div>
             <label for="inpFirm">संस्था / कंपनी / फर्म / FPO नाव (ऐच्छिक)</label>
             <input type="text" id="inpFirm" placeholder="उदा. सह्याद्री / फर्म किंवा संस्थेचे नाव" />
           </div>
@@ -1562,6 +1567,8 @@
         if (!ok) return;
       }
       clearInterval(timerInterval);
+      quizRunToken++;
+      questionLoadToken++;
       stopCurrentAudio();
       canAnswer = false;
       welcomeInProgress = false;
@@ -1721,7 +1728,8 @@
         village: entry.village || "—",
         role: entry.role || "—",
         firm: entry.firm || "—",
-        crop: entry.crop || "—"
+        crop: entry.crop || "—",
+        mobile: entry.mobile || ""
       };
       list.push(record);
       try {
@@ -1760,6 +1768,7 @@
                 <td style="padding:8px;">${records.length - i}</td>
                 <td style="padding:8px;white-space:nowrap;">${r.timestamp || ""}</td>
                 <td style="padding:8px;font-weight:700;color:#f5c542;">${r.name || ""}</td>
+                <td style="padding:8px;white-space:nowrap;">${r.mobile || ""}</td>
                 <td style="padding:8px;">${r.village || ""}</td>
                 <td style="padding:8px;">${r.role || ""}</td>
                 <td style="padding:8px;">${r.firm || ""}</td>
@@ -1767,7 +1776,7 @@
               </tr>`
             )
             .join("")
-        : `<tr><td colspan="7" style="padding:16px;text-align:center;color:#94a3b8;">अद्याप कोणतीही नोंदणी जतन केलेली नाही.</td></tr>`;
+        : `<tr><td colspan="8" style="padding:16px;text-align:center;color:#94a3b8;">अद्याप कोणतीही नोंदणी जतन केलेली नाही.</td></tr>`;
 
       modal.innerHTML = `
         <div style="background:#10193a;border:2px solid #00f5d4;border-radius:16px;max-width:960px;width:100%;max-height:85vh;overflow:auto;padding:20px;box-shadow:0 0 28px rgba(0,245,212,0.35);">
@@ -1785,6 +1794,7 @@
                   <th style="padding:8px;">#</th>
                   <th style="padding:8px;">वेळ</th>
                   <th style="padding:8px;">नाव</th>
+                  <th style="padding:8px;">मोबाईल</th>
                   <th style="padding:8px;">गाव / तालुका / जिल्हा</th>
                   <th style="padding:8px;">व्यवसाय / भूमिका</th>
                   <th style="padding:8px;">संस्था / फर्म</th>
@@ -1806,10 +1816,10 @@
 
     function downloadParticipantsCsv() {
       const records = getStoredParticipants();
-      const headers = ["Timestamp", "Name", "Village", "Role", "Firm", "Crop"];
+      const headers = ["Timestamp", "Name", "Mobile", "Village", "Role", "Firm", "Crop"];
       const lines = [headers.join(",")];
       records.forEach(r => {
-        const vals = [r.timestamp, r.name, r.village, r.role, r.firm, r.crop].map(
+        const vals = [r.timestamp, r.name, r.mobile, r.village, r.role, r.firm, r.crop].map(
           v => `"${String(v ?? "").replace(/"/g, '""')}"`
         );
         lines.push(vals.join(","));
@@ -1832,6 +1842,13 @@
 
     async function startQuiz() {
       if (startInProgress) return;
+      const mobileInput = document.getElementById("inpMobile");
+      const mobileVal = (mobileInput?.value || "").trim();
+      if (!/^[6-9][0-9]{9}$/.test(mobileVal)) {
+        alert("कृपया वैध १० अंकी भारतीय मोबाईल क्रमांक भरा.");
+        mobileInput?.focus();
+        return;
+      }
       startInProgress = true;
       const startButtons = ["btnStartHotseat", "btnRestart", "btnSummaryRestart"]
         .map(id => document.getElementById(id)).filter(Boolean);
@@ -1868,7 +1885,8 @@
         village: villageVal,
         role: roleVal,
         firm: firmVal,
-        crop: cropObj.name
+        crop: cropObj.name,
+        mobile: mobileVal
       });
 
       // Strictly lock Grapes to q_grp01..q_grp15 (and Onion to q_oni01..q_oni15) in exact 0..14 order
@@ -1879,7 +1897,7 @@
           ...q,
           options: { ...q.options },
           qKey: `q_${prefix}${num2}`,
-          rKey: `r_${prefix}${num2}`
+          rKey: q.rKey || `r_${prefix}${num2}`
         };
       });
 

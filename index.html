@@ -1363,6 +1363,20 @@
       .catch(error => {
         console.warn("Using embedded audio map; manifest load failed:", error);
         return false;
+      })
+      .then(() => {
+        // Warm the welcome and both crop-specific Q1 clips before the player presses Hot Seat.
+        ["welcome", "q_grp01", "q_oni01"].forEach(key => {
+          try {
+            const warm = new Audio();
+            warm.preload = "auto";
+            warm.src = getAudioPath(key);
+            warm.load();
+          } catch (e) {
+            console.warn("Could not preload audio:", key, e);
+          }
+        });
+        return true;
       });
 
     function getAudioPath(key) {
@@ -1396,49 +1410,61 @@
     }
 
     function playClip(key) {
-      stopCurrentAudio();
-      const myToken = audioPlayToken;
       return new Promise((resolve) => {
         if (isMuted || !key) {
-          setTimeout(() => resolve("muted"), 200);
+          resolve("muted");
           return;
         }
+
         const player = document.getElementById("globalAudioPlayer") || new Audio();
         const srcUrl = getAudioPath(key);
+
+        // Cancel only the previous clip; do not unload/reset the shared media element
+        // between every consecutive recording. Repeated load()/src removal caused
+        // avoidable buffering and audible gaps on mobile browsers.
+        audioPlayToken++;
+        const myToken = audioPlayToken;
+        if (currentAudio && currentAudio !== player) {
+          try { currentAudio.pause(); currentAudio.currentTime = 0; } catch (e) {}
+        }
+        if (player.onended) player.onended = null;
+        if (player.onerror) player.onerror = null;
+        try { player.pause(); } catch (e) {}
+
         currentAudio = player;
         let settled = false;
         const finish = (status = "ended") => {
-          if (!settled && myToken === audioPlayToken) {
-            settled = true;
-            player.onended = null;
-            player.onerror = null;
-            if (status !== "ended") {
-              try {
-                player.pause();
-                player.removeAttribute("src");
-                player.load();
-              } catch (e) {}
-            }
-            currentAudio = null;
-            resolve(status);
+          if (settled || myToken !== audioPlayToken) return;
+          settled = true;
+          player.onended = null;
+          player.onerror = null;
+          player.onplaying = null;
+          if (status !== "ended") {
+            try { player.pause(); } catch (e) {}
           }
+          if (currentAudio === player) currentAudio = null;
+          if (status !== "ended") console.warn("Audio clip did not complete:", key, status, srcUrl);
+          resolve(status);
         };
+
         player.onended = () => finish("ended");
-        player.onerror = () => {
-          console.warn("Audio load error for key:", key, srcUrl);
-          finish("error");
-        };
+        player.onerror = () => finish("error");
+        player.onplaying = () => console.info("Audio playing:", key);
         try {
+          player.preload = "auto";
           player.src = srcUrl;
+          player.load();
+          // Call play immediately after assigning the source. For Hot Seat this
+          // remains in the click-started async flow; the Q1 assets are preloaded.
           const playPromise = player.play();
           if (playPromise && typeof playPromise.then === "function") {
             playPromise.catch((err) => {
               console.warn("Audio play blocked/failed for key:", key, err);
-              finish("blocked");
+              finish(err && err.name === "NotAllowedError" ? "blocked" : "error");
             });
           }
         } catch (e) {
-          finish("blocked");
+          finish("error");
         }
       });
     }
@@ -1674,8 +1700,15 @@
     }
 
     function runAppStartWelcome() {
-      primeWelcomeAudioElement();
-      triggerWelcomeNow(false);
+      // Do not attempt autoplay during page construction. Mobile browsers block it
+      // and the failed attempt delayed the first real user-initiated audio.
+      const st = document.getElementById("autoWelcomeStatus");
+      if (st) st.textContent = "🔊 स्वागत निवेदन ऐकण्यासाठी स्क्रीनला स्पर्श करा";
+      manifestReady.then(() => {
+        if (document.getElementById("screenHome")?.classList.contains("active")) {
+          primeWelcomeAudioElement();
+        }
+      });
 
       welcomeGestureHandler = (ev) => {
         if (gameStarted || welcomePlayedSuccess || welcomeInProgress) {

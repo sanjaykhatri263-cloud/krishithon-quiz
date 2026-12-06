@@ -1331,6 +1331,7 @@
     let isMuted = false;
     let currentAudio = null;
     let audioPlayToken = 0;
+    let audioWatchdogTimer = null;
 
     // Game State
     let selectedCrop = "grapes";
@@ -1389,6 +1390,7 @@
 
     function stopCurrentAudio() {
       audioPlayToken++;
+      if (audioWatchdogTimer) { clearTimeout(audioWatchdogTimer); audioWatchdogTimer = null; }
       const player = document.getElementById("globalAudioPlayer");
       if (player) {
         try {
@@ -1423,6 +1425,7 @@
         // between every consecutive recording. Repeated load()/src removal caused
         // avoidable buffering and audible gaps on mobile browsers.
         audioPlayToken++;
+        if (audioWatchdogTimer) { clearTimeout(audioWatchdogTimer); audioWatchdogTimer = null; }
         const myToken = audioPlayToken;
         if (currentAudio && currentAudio !== player) {
           try { currentAudio.pause(); currentAudio.currentTime = 0; } catch (e) {}
@@ -1436,6 +1439,7 @@
         const finish = (status = "ended") => {
           if (settled || myToken !== audioPlayToken) return;
           settled = true;
+          if (audioWatchdogTimer) { clearTimeout(audioWatchdogTimer); audioWatchdogTimer = null; }
           player.onended = null;
           player.onerror = null;
           player.onplaying = null;
@@ -1450,6 +1454,13 @@
         player.onended = () => finish("ended");
         player.onerror = () => finish("error");
         player.onplaying = () => console.info("Audio playing:", key);
+        player.onstalled = () => console.warn("Audio stalled; waiting for recovery:", key);
+        // Never let a missing ended/error event freeze the answer flow or prevent Q2+.
+        // Current clips are short; this is a fail-safe for a stalled mobile/network stream.
+        audioWatchdogTimer = setTimeout(() => {
+          console.warn("Audio watchdog released the game flow:", key);
+          finish("timeout");
+        }, 60000);
         try {
           player.preload = "auto";
           player.src = srcUrl;
@@ -2174,15 +2185,17 @@
       }
     }
 
-    function nextQuestion() {
-      // Ignore stale, rapid or duplicate clicks; advance only after the answer flow unlocks Next.
+    async function nextQuestion() {
+      // One tap advances exactly one step. The Next button appears only after
+      // the correct-answer praise and explanation recording have completed.
       if (!canAdvanceQuestion || startInProgress) return;
       canAdvanceQuestion = false;
       const nextBtn = document.getElementById("btnNext");
       if (nextBtn) { nextBtn.disabled = true; nextBtn.style.display = "none"; }
       currentIdx++;
+      console.info("Quiz next step:", { crop: selectedCrop, question: currentIdx + 1, total: activeQuestions.length });
       if (currentIdx < activeQuestions.length) {
-        loadQuestion();
+        await loadQuestion();
       } else {
         endGame("grand_win");
       }

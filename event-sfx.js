@@ -7,6 +7,8 @@
 
   const state = {
     enabled: true,
+    volume: (() => { try { const v = Number(localStorage.getItem("krishiEventVolume")); return Number.isFinite(v) && v >= 0 && v <= 1 ? v : 0.85; } catch (_) { return 0.85; } })(),
+    cueSources: [],
     ctx: null,
     master: null,
     bed: null,
@@ -35,7 +37,7 @@
     if (!state.ctx) {
       state.ctx = new AudioContextClass();
       state.master = state.ctx.createGain();
-      state.master.gain.value = 0.92;
+      state.master.gain.value = state.volume;
       state.master.connect(state.ctx.destination);
       state.bed = state.ctx.createGain();
       state.bed.gain.value = 0;
@@ -68,6 +70,10 @@
     gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
     osc.connect(gain);
     gain.connect(destination);
+    if (destination === state.cues) {
+      state.cueSources.push(osc);
+      osc.addEventListener("ended", () => { state.cueSources = state.cueSources.filter((source) => source !== osc); }, { once: true });
+    }
     osc.start(start);
     osc.stop(start + duration + 0.03);
   }
@@ -152,7 +158,7 @@
   }
 
   function eventCue(kind) {
-    if (!state.enabled || !ensureAudio()) return;
+    if (!state.enabled || state.ducked || !ensureAudio()) return;
     const now = state.ctx.currentTime + 0.025;
     const cues = {
       welcome: [[392, 0, 0.42], [523.25, 0.22, 0.5], [659.25, 0.46, 0.72], [783.99, 0.72, 0.9]],
@@ -172,11 +178,13 @@
   function duckForHostAudio() {
     if (state.duckTimer) window.clearTimeout(state.duckTimer);
     state.ducked = true;
-    if (state.started) rampBed(0.0012, 0.18);
+    state.cueSources.forEach((source) => { try { source.stop(0); } catch (_) {} });
+    state.cueSources = [];
+    if (state.started) rampBed(0.0004, 0.035);
     if (state.cues && state.ctx) {
       const now = state.ctx.currentTime;
       state.cues.gain.cancelScheduledValues(now);
-      state.cues.gain.setTargetAtTime(0.001, now, 0.035);
+      state.cues.gain.setValueAtTime(0.0001, now);
     }
   }
 
@@ -184,7 +192,7 @@
     if (state.duckTimer) window.clearTimeout(state.duckTimer);
     state.duckTimer = window.setTimeout(() => {
       const player = $("globalAudioPlayer");
-      if (player && !player.paused && !player.ended) return;
+      if ((player && !player.paused && !player.ended) || ("speechSynthesis" in window && window.speechSynthesis.speaking)) return;
       state.ducked = false;
       if (state.enabled && state.started) rampBed(0.88, 1.0);
       if (state.enabled && state.cues && state.ctx) {
@@ -205,6 +213,26 @@
     ["pause", "ended", "error"].forEach((eventName) => {
       player.addEventListener(eventName, releaseDuckWhenQuiet);
     });
+  }
+
+  function setVolume(value) {
+    const next = Math.max(0, Math.min(1, Number(value)));
+    if (!Number.isFinite(next)) return;
+    state.volume = next;
+    try { localStorage.setItem("krishiEventVolume", String(next)); } catch (_) {}
+    if (state.master && state.ctx) state.master.gain.setTargetAtTime(next, state.ctx.currentTime, 0.025);
+    const slider = $("eventVolumeSlider");
+    const output = $("eventVolumeReadout");
+    if (slider) slider.value = String(Math.round(next * 100));
+    if (output) output.textContent = String(Math.round(next * 100)).replace(/\d/g, (d) => "०१२३४५६७८९"[Number(d)]) + "%";
+  }
+
+  function mountAddedControls() {
+    const atmosphere = $("btnEventAtmosphere");
+    if (!atmosphere || $("eventVolumeSlider")) return;
+    const markup = '<label class="krishi-volume-control" for="eventVolumeSlider">🎚️ <input id="eventVolumeSlider" type="range" min="0" max="100" step="1" value="' + Math.round(state.volume * 100) + '" aria-label="कार्यक्रम संगीत आवाज पातळी"><output id="eventVolumeReadout">' + Math.round(state.volume * 100) + '%</output></label> <button type="button" class="btn-sm krishi-lab-launch grape" data-open-lab="grape">🍇 GRAPES LAB</button> <button type="button" class="btn-sm krishi-lab-launch onion" data-open-lab="onion">🧅 ONION LAB</button>';
+    atmosphere.insertAdjacentHTML("afterend", markup);
+    $("eventVolumeSlider").addEventListener("input", (event) => { if (ensureAudio()) setVolume(Number(event.target.value) / 100); });
   }
 
   function toggle() {
@@ -280,11 +308,15 @@
   // lock/correct/wrong stingers whenever it is enabled; preserve legacy fallback.
   window.KrishiEventSfx = {
     cue: (kind) => eventCue(kind),
+    play: (kind) => eventCue(kind),
+    setVolume,
+    getVolume: () => state.volume,
     isEnabled: () => state.enabled
   };
 
   function init() {
     setButton();
+    mountAddedControls();
     watchHostPlayer();
     observeResults();
     // The audio element exists before this file is loaded; retry safely after DOM setup.

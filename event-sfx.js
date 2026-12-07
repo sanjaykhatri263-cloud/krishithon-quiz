@@ -10,6 +10,7 @@
     ctx: null,
     master: null,
     bed: null,
+    cues: null,
     drone: [],
     melodyTimer: null,
     ducked: false,
@@ -39,6 +40,9 @@
       state.bed = state.ctx.createGain();
       state.bed.gain.value = 0;
       state.bed.connect(state.master);
+      state.cues = state.ctx.createGain();
+      state.cues.gain.value = 0.78;
+      state.cues.connect(state.master);
     }
     if (state.ctx.state === "suspended") state.ctx.resume().catch(() => {});
     return true;
@@ -126,7 +130,7 @@
       finish: [[392, 0, 0.32], [523.25, 0.2, 0.48]]
     };
     (cues[kind] || []).forEach(([hz, offset, duration]) => {
-      tone(hz, now + offset, duration, kind === "victory" ? 0.075 : 0.045, "triangle");
+      tone(hz, now + offset, duration, kind === "victory" ? 0.075 : 0.045, "triangle", state.cues);
     });
   }
 
@@ -134,6 +138,11 @@
     if (state.duckTimer) window.clearTimeout(state.duckTimer);
     state.ducked = true;
     if (state.started) rampBed(0.0012, 0.18);
+    if (state.cues && state.ctx) {
+      const now = state.ctx.currentTime;
+      state.cues.gain.cancelScheduledValues(now);
+      state.cues.gain.setTargetAtTime(0.001, now, 0.035);
+    }
   }
 
   function releaseDuckWhenQuiet() {
@@ -143,6 +152,11 @@
       if (player && !player.paused && !player.ended) return;
       state.ducked = false;
       if (state.enabled && state.started) rampBed(0.035, 1.1);
+      if (state.enabled && state.cues && state.ctx) {
+        const now = state.ctx.currentTime;
+        state.cues.gain.cancelScheduledValues(now);
+        state.cues.gain.setTargetAtTime(0.78, now, 0.12);
+      }
     }, 280);
   }
 
@@ -164,8 +178,18 @@
     if (state.enabled) {
       if (!ensureAudio()) return;
       startAmbient();
+      if (state.cues && state.ctx && !state.ducked) {
+        const now = state.ctx.currentTime;
+        state.cues.gain.cancelScheduledValues(now);
+        state.cues.gain.setTargetAtTime(0.78, now, 0.06);
+      }
     } else {
       stopAmbient();
+      if (state.cues && state.ctx) {
+        const now = state.ctx.currentTime;
+        state.cues.gain.cancelScheduledValues(now);
+        state.cues.gain.setTargetAtTime(0.001, now, 0.06);
+      }
     }
   }
 

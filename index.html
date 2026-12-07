@@ -1484,6 +1484,11 @@
 
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     function playSynthStinger(type) {
+      // Prefer the independent event sound layer; retain the original synth as fallback.
+      if (window.KrishiEventSfx?.isEnabled?.()) {
+        window.KrishiEventSfx.cue(type);
+        return;
+      }
       if (isMuted) return;
       if (audioCtx.state === "suspended") audioCtx.resume();
       const now = audioCtx.currentTime;

@@ -76,11 +76,11 @@
     if (!state.enabled || !state.started || !state.ctx || state.ducked) return;
     const now = state.ctx.currentTime + 0.04;
     // A restrained pentatonic, Indian-inspired plucked phrase over a soft drone.
-    const notes = [392.00, 440.00, 523.25, 587.33, 523.25, 440.00];
+    const notes = [392.00, 440.00, 523.25, 587.33, 659.25, 587.33, 523.25, 440.00];
     notes.forEach((hz, index) => {
-      const at = now + index * 0.48;
-      tone(hz, at, 0.42, 0.085, "triangle", state.bed);
-      tone(hz * 2, at + 0.018, 0.25, 0.018, "sine", state.bed);
+      const at = now + index * 0.43;
+      tone(hz, at, 0.40, 0.11, "triangle", state.bed);
+      tone(hz * 2, at + 0.018, 0.24, 0.026, "sine", state.bed);
     });
   }
 
@@ -102,7 +102,7 @@
     });
     rampBed(state.ducked ? 0.001 : 0.72, 1.4);
     playAmbientPhrase();
-    state.melodyTimer = window.setInterval(playAmbientPhrase, 3600);
+    state.melodyTimer = window.setInterval(playAmbientPhrase, 3500);
   }
 
   function stopAmbient() {
@@ -127,7 +127,10 @@
       transition: [[293.66, 0, 0.22], [392, 0.12, 0.25], [523.25, 0.24, 0.36]],
       lifeline: [[587.33, 0, 0.14], [783.99, 0.1, 0.2]],
       victory: [[392, 0, 0.35], [493.88, 0.17, 0.4], [587.33, 0.34, 0.45], [783.99, 0.52, 0.8]],
-      finish: [[392, 0, 0.32], [523.25, 0.2, 0.48]]
+      finish: [[392, 0, 0.32], [523.25, 0.2, 0.48]],
+      lock: [[293.66, 0, 0.16], [392, 0.11, 0.22], [440, 0.22, 0.24]],
+      correct: [[523.25, 0, 0.22], [659.25, 0.16, 0.25], [783.99, 0.34, 0.52]],
+      wrong: [[293.66, 0, 0.22], [246.94, 0.2, 0.25], [196, 0.42, 0.42]]
     };
     (cues[kind] || []).forEach(([hz, offset, duration]) => {
       tone(hz, now + offset, duration, kind === "victory" ? 0.13 : 0.105, "triangle", state.cues);
@@ -238,6 +241,13 @@
       eventCue("lifeline");
     }
   }, true);
+
+  // Bridge for the existing quiz engine: use the independent event layer for
+  // lock/correct/wrong stingers whenever it is enabled; preserve legacy fallback.
+  window.KrishiEventSfx = {
+    cue: (kind) => eventCue(kind),
+    isEnabled: () => state.enabled
+  };
 
   function init() {
     setButton();

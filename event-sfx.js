@@ -1,0 +1,218 @@
+/* KRISHITHON 2026 — isolated event atmosphere layer.
+ * Original Web Audio synthesis; no existing recordings or quiz functions are modified.
+ * Host narration always has priority and automatically ducks this layer.
+ */
+(() => {
+  "use strict";
+
+  const state = {
+    enabled: true,
+    ctx: null,
+    master: null,
+    bed: null,
+    drone: [],
+    melodyTimer: null,
+    ducked: false,
+    duckTimer: null,
+    started: false,
+    observer: null,
+    lastSummaryCue: ""
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+
+  function setButton() {
+    const button = $("btnEventAtmosphere");
+    if (!button) return;
+    button.textContent = state.enabled ? "🎼 कार्यक्रम ध्वनी: चालू" : "🎼 कार्यक्रम ध्वनी: बंद";
+    button.setAttribute("aria-pressed", state.enabled ? "true" : "false");
+  }
+
+  function ensureAudio() {
+    if (!AudioContextClass) return false;
+    if (!state.ctx) {
+      state.ctx = new AudioContextClass();
+      state.master = state.ctx.createGain();
+      state.master.gain.value = 0.78;
+      state.master.connect(state.ctx.destination);
+      state.bed = state.ctx.createGain();
+      state.bed.gain.value = 0;
+      state.bed.connect(state.master);
+    }
+    if (state.ctx.state === "suspended") state.ctx.resume().catch(() => {});
+    return true;
+  }
+
+  function rampBed(target, seconds = 0.9) {
+    if (!state.ctx || !state.bed) return;
+    const now = state.ctx.currentTime;
+    const gain = state.bed.gain;
+    gain.cancelScheduledValues(now);
+    gain.setValueAtTime(gain.value, now);
+    gain.linearRampToValueAtTime(target, now + seconds);
+  }
+
+  function tone(frequency, start, duration, volume, wave = "sine", destination = state.master) {
+    if (!state.ctx || !destination) return;
+    const osc = state.ctx.createOscillator();
+    const gain = state.ctx.createGain();
+    osc.type = wave;
+    osc.frequency.setValueAtTime(frequency, start);
+    gain.gain.setValueAtTime(0.0001, start);
+    gain.gain.exponentialRampToValueAtTime(Math.max(0.0002, volume), start + 0.035);
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+    osc.connect(gain);
+    gain.connect(destination);
+    osc.start(start);
+    osc.stop(start + duration + 0.03);
+  }
+
+  function playAmbientPhrase() {
+    if (!state.enabled || !state.started || !state.ctx || state.ducked) return;
+    const now = state.ctx.currentTime + 0.04;
+    // A restrained pentatonic, Indian-inspired plucked phrase over a soft drone.
+    const notes = [392.00, 440.00, 523.25, 587.33, 523.25, 440.00];
+    notes.forEach((hz, index) => {
+      const at = now + index * 0.48;
+      tone(hz, at, 0.38, 0.012, "triangle", state.bed);
+      tone(hz * 2, at + 0.018, 0.22, 0.0035, "sine", state.bed);
+    });
+  }
+
+  function startAmbient() {
+    if (!state.enabled || !ensureAudio()) return;
+    if (state.started) return;
+    state.started = true;
+    const now = state.ctx.currentTime;
+    [110.00, 164.81].forEach((hz, index) => {
+      const osc = state.ctx.createOscillator();
+      const gain = state.ctx.createGain();
+      osc.type = index === 0 ? "sine" : "triangle";
+      osc.frequency.value = hz;
+      gain.gain.value = index === 0 ? 0.018 : 0.006;
+      osc.connect(gain);
+      gain.connect(state.bed);
+      osc.start(now);
+      state.drone.push({ osc, gain });
+    });
+    rampBed(state.ducked ? 0.001 : 0.035, 1.4);
+    playAmbientPhrase();
+    state.melodyTimer = window.setInterval(playAmbientPhrase, 5200);
+  }
+
+  function stopAmbient() {
+    state.started = false;
+    if (state.melodyTimer) window.clearInterval(state.melodyTimer);
+    state.melodyTimer = null;
+    if (state.ctx) {
+      rampBed(0, 0.5);
+      const now = state.ctx.currentTime;
+      state.drone.forEach(({ osc }) => {
+        try { osc.stop(now + 0.55); } catch (_) {}
+      });
+    }
+    state.drone = [];
+  }
+
+  function eventCue(kind) {
+    if (!state.enabled || !ensureAudio()) return;
+    const now = state.ctx.currentTime + 0.025;
+    const cues = {
+      welcome: [[392, 0, 0.34], [523.25, 0.18, 0.42], [659.25, 0.38, 0.62]],
+      transition: [[293.66, 0, 0.22], [392, 0.12, 0.25], [523.25, 0.24, 0.36]],
+      lifeline: [[587.33, 0, 0.14], [783.99, 0.1, 0.2]],
+      victory: [[392, 0, 0.35], [493.88, 0.17, 0.4], [587.33, 0.34, 0.45], [783.99, 0.52, 0.8]],
+      finish: [[392, 0, 0.32], [523.25, 0.2, 0.48]]
+    };
+    (cues[kind] || []).forEach(([hz, offset, duration]) => {
+      tone(hz, now + offset, duration, kind === "victory" ? 0.075 : 0.045, "triangle");
+    });
+  }
+
+  function duckForHostAudio() {
+    if (state.duckTimer) window.clearTimeout(state.duckTimer);
+    state.ducked = true;
+    if (state.started) rampBed(0.0012, 0.18);
+  }
+
+  function releaseDuckWhenQuiet() {
+    if (state.duckTimer) window.clearTimeout(state.duckTimer);
+    state.duckTimer = window.setTimeout(() => {
+      const player = $("globalAudioPlayer");
+      if (player && !player.paused && !player.ended) return;
+      state.ducked = false;
+      if (state.enabled && state.started) rampBed(0.035, 1.1);
+    }, 280);
+  }
+
+  function watchHostPlayer() {
+    const player = $("globalAudioPlayer");
+    if (!player || player.dataset.eventAtmosphereBound === "1") return;
+    player.dataset.eventAtmosphereBound = "1";
+    ["play", "playing", "seeking"].forEach((eventName) => {
+      player.addEventListener(eventName, duckForHostAudio);
+    });
+    ["pause", "ended", "error"].forEach((eventName) => {
+      player.addEventListener(eventName, releaseDuckWhenQuiet);
+    });
+  }
+
+  function toggle() {
+    state.enabled = !state.enabled;
+    setButton();
+    if (state.enabled) {
+      if (!ensureAudio()) return;
+      startAmbient();
+    } else {
+      stopAmbient();
+    }
+  }
+
+  function observeResults() {
+    const summary = $("screenSummary");
+    if (!summary || state.observer) return;
+    state.observer = new MutationObserver(() => {
+      if (!summary.classList.contains("active")) return;
+      const title = ($("sumTitle")?.textContent || "");
+      if (title === state.lastSummaryCue) return;
+      state.lastSummaryCue = title;
+      if (title.includes("महाविजेता")) eventCue("victory");
+      else eventCue("finish");
+    });
+    state.observer.observe(summary, { attributes: true, attributeFilter: ["class"] });
+  }
+
+  document.addEventListener("click", (event) => {
+    const target = event.target instanceof Element ? event.target.closest("button") : null;
+    if (target?.id === "btnEventAtmosphere") {
+      toggle();
+      return;
+    }
+    if (!state.enabled) return;
+    // Start/unlock only in response to a real participant gesture (mobile-safe).
+    if (ensureAudio()) startAmbient();
+    if (!target) return;
+    if (target.id === "btnStartHotseat" || target.id === "btnRestart" || target.id === "btnSummaryRestart") {
+      eventCue("welcome");
+    } else if (target.id === "btnNext") {
+      eventCue("transition");
+    } else if (["ll5050", "llPoll", "llExpert", "llFlip"].includes(target.id)) {
+      eventCue("lifeline");
+    }
+  }, true);
+
+  function init() {
+    setButton();
+    watchHostPlayer();
+    observeResults();
+    // The audio element exists before this file is loaded; retry safely after DOM setup.
+    window.setTimeout(watchHostPlayer, 0);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init, { once: true });
+  } else {
+    init();
+  }
+})();

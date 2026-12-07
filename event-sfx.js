@@ -17,6 +17,7 @@
     melodyTimer: null,
     ducked: false,
     duckTimer: null,
+    duckMonitor: null,
     started: false,
     observer: null,
     lastSummaryCue: ""
@@ -175,6 +176,13 @@
     });
   }
 
+  function hostAudioIsActive() {
+    const player = $("globalAudioPlayer");
+    const playerSpeaking = Boolean(player && !player.paused && !player.ended);
+    const ttsSpeaking = "speechSynthesis" in window && window.speechSynthesis.speaking;
+    return playerSpeaking || ttsSpeaking;
+  }
+
   function duckForHostAudio() {
     if (state.duckTimer) window.clearTimeout(state.duckTimer);
     state.ducked = true;
@@ -191,8 +199,7 @@
   function releaseDuckWhenQuiet() {
     if (state.duckTimer) window.clearTimeout(state.duckTimer);
     state.duckTimer = window.setTimeout(() => {
-      const player = $("globalAudioPlayer");
-      if ((player && !player.paused && !player.ended) || ("speechSynthesis" in window && window.speechSynthesis.speaking)) return;
+      if (hostAudioIsActive()) return;
       state.ducked = false;
       if (state.enabled && state.started) rampBed(0.88, 1.0);
       if (state.enabled && state.cues && state.ctx) {
@@ -210,9 +217,18 @@
     ["play", "playing", "seeking"].forEach((eventName) => {
       player.addEventListener(eventName, duckForHostAudio);
     });
-    ["pause", "ended", "error"].forEach((eventName) => {
+    ["pause", "ended", "error", "emptied"].forEach((eventName) => {
       player.addEventListener(eventName, releaseDuckWhenQuiet);
     });
+    // Also cover speechSynthesis and playback transitions that may not emit
+    // the expected media event on every mobile browser.
+    if (!state.duckMonitor) {
+      state.duckMonitor = window.setInterval(() => {
+        const speaking = hostAudioIsActive();
+        if (speaking && !state.ducked) duckForHostAudio();
+        else if (!speaking && state.ducked && !state.duckTimer) releaseDuckWhenQuiet();
+      }, 120);
+    }
   }
 
   function setVolume(value) {
@@ -278,16 +294,21 @@
     }
     if (target?.id === "btnEventSoundTest") {
       if (ensureAudio()) {
-        state.ducked = false;
-        if (state.cues) {
-          const now = state.ctx.currentTime;
-          state.cues.gain.cancelScheduledValues(now);
-          state.cues.gain.setTargetAtTime(0.92, now, 0.04);
+        // Never let a manual sound test cancel the narration duck.
+        if (hostAudioIsActive()) {
+          duckForHostAudio();
+          return;
+        }
+        if (state.ducked) {
+          releaseDuckWhenQuiet();
+          return;
         }
         eventCue("welcome");
         startAmbient();
-        // A second short flourish confirms the test even on small phone speakers.
-        window.setTimeout(() => { if (state.enabled && !state.ducked) eventCue("victory"); }, 950);
+        // Re-check narration before the follow-up flourish as well.
+        window.setTimeout(() => {
+          if (state.enabled && !state.ducked && !hostAudioIsActive()) eventCue("victory");
+        }, 950);
       }
       return;
     }

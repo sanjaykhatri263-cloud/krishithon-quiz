@@ -72,15 +72,47 @@
     osc.stop(start + duration + 0.03);
   }
 
+  function percussionHit(at, strength = 1) {
+    if (!state.ctx || !state.bed) return;
+    // Short, original low dhol-style pulse plus a bright tabla-like tap.
+    const kick = state.ctx.createOscillator();
+    const kickGain = state.ctx.createGain();
+    kick.type = "sine";
+    kick.frequency.setValueAtTime(118, at);
+    kick.frequency.exponentialRampToValueAtTime(48, at + 0.19);
+    kickGain.gain.setValueAtTime(0.0001, at);
+    kickGain.gain.exponentialRampToValueAtTime(0.22 * strength, at + 0.012);
+    kickGain.gain.exponentialRampToValueAtTime(0.0001, at + 0.23);
+    kick.connect(kickGain); kickGain.connect(state.bed);
+    kick.start(at); kick.stop(at + 0.25);
+
+    const tap = state.ctx.createOscillator();
+    const tapGain = state.ctx.createGain();
+    tap.type = "triangle";
+    tap.frequency.setValueAtTime(760 + (strength * 90), at + 0.025);
+    tapGain.gain.setValueAtTime(0.0001, at + 0.025);
+    tapGain.gain.exponentialRampToValueAtTime(0.075 * strength, at + 0.04);
+    tapGain.gain.exponentialRampToValueAtTime(0.0001, at + 0.13);
+    tap.connect(tapGain); tapGain.connect(state.bed);
+    tap.start(at + 0.025); tap.stop(at + 0.15);
+  }
+
   function playAmbientPhrase() {
     if (!state.enabled || !state.started || !state.ctx || state.ducked) return;
     const now = state.ctx.currentTime + 0.04;
-    // A restrained pentatonic, Indian-inspired plucked phrase over a soft drone.
+    // Fuller Indian-inspired event bed: melodic hook, warm bass and rhythmic dhol/tabla pulse.
     const notes = [392.00, 440.00, 523.25, 587.33, 659.25, 587.33, 523.25, 440.00];
     notes.forEach((hz, index) => {
       const at = now + index * 0.43;
-      tone(hz, at, 0.40, 0.11, "triangle", state.bed);
-      tone(hz * 2, at + 0.018, 0.24, 0.026, "sine", state.bed);
+      tone(hz, at, 0.39, 0.17, "triangle", state.bed);
+      tone(hz * 2, at + 0.018, 0.25, 0.045, "sine", state.bed);
+    });
+    [0, 0.86, 1.72, 2.58].forEach((beat, index) => {
+      percussionHit(now + beat, index === 0 ? 1.15 : 0.9);
+    });
+    // Warm chordal swell under the melody gives the phrase a fuller event feel.
+    [196, 246.94, 293.66].forEach((hz, index) => {
+      tone(hz, now + 0.02, 3.15, index === 0 ? 0.055 : 0.035, "sine", state.bed);
     });
   }
 
@@ -94,13 +126,13 @@
       const gain = state.ctx.createGain();
       osc.type = index === 0 ? "sine" : "triangle";
       osc.frequency.value = hz;
-      gain.gain.value = index === 0 ? 0.055 : 0.018;
+      gain.gain.value = index === 0 ? 0.085 : 0.032;
       osc.connect(gain);
       gain.connect(state.bed);
       osc.start(now);
       state.drone.push({ osc, gain });
     });
-    rampBed(state.ducked ? 0.001 : 0.72, 1.4);
+    rampBed(state.ducked ? 0.001 : 0.88, 1.0);
     playAmbientPhrase();
     state.melodyTimer = window.setInterval(playAmbientPhrase, 3500);
   }
@@ -154,7 +186,7 @@
       const player = $("globalAudioPlayer");
       if (player && !player.paused && !player.ended) return;
       state.ducked = false;
-      if (state.enabled && state.started) rampBed(0.72, 1.1);
+      if (state.enabled && state.started) rampBed(0.88, 1.0);
       if (state.enabled && state.cues && state.ctx) {
         const now = state.ctx.currentTime;
         state.cues.gain.cancelScheduledValues(now);
@@ -226,6 +258,8 @@
         }
         eventCue("welcome");
         startAmbient();
+        // A second short flourish confirms the test even on small phone speakers.
+        window.setTimeout(() => { if (state.enabled && !state.ducked) eventCue("victory"); }, 950);
       }
       return;
     }

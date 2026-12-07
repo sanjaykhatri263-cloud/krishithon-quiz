@@ -35,13 +35,13 @@
     if (!state.ctx) {
       state.ctx = new AudioContextClass();
       state.master = state.ctx.createGain();
-      state.master.gain.value = 0.78;
+      state.master.gain.value = 0.92;
       state.master.connect(state.ctx.destination);
       state.bed = state.ctx.createGain();
       state.bed.gain.value = 0;
       state.bed.connect(state.master);
       state.cues = state.ctx.createGain();
-      state.cues.gain.value = 0.78;
+      state.cues.gain.value = 0.92;
       state.cues.connect(state.master);
     }
     if (state.ctx.state === "suspended") state.ctx.resume().catch(() => {});
@@ -79,8 +79,8 @@
     const notes = [392.00, 440.00, 523.25, 587.33, 523.25, 440.00];
     notes.forEach((hz, index) => {
       const at = now + index * 0.48;
-      tone(hz, at, 0.38, 0.012, "triangle", state.bed);
-      tone(hz * 2, at + 0.018, 0.22, 0.0035, "sine", state.bed);
+      tone(hz, at, 0.42, 0.085, "triangle", state.bed);
+      tone(hz * 2, at + 0.018, 0.25, 0.018, "sine", state.bed);
     });
   }
 
@@ -94,15 +94,15 @@
       const gain = state.ctx.createGain();
       osc.type = index === 0 ? "sine" : "triangle";
       osc.frequency.value = hz;
-      gain.gain.value = index === 0 ? 0.018 : 0.006;
+      gain.gain.value = index === 0 ? 0.055 : 0.018;
       osc.connect(gain);
       gain.connect(state.bed);
       osc.start(now);
       state.drone.push({ osc, gain });
     });
-    rampBed(state.ducked ? 0.001 : 0.035, 1.4);
+    rampBed(state.ducked ? 0.001 : 0.72, 1.4);
     playAmbientPhrase();
-    state.melodyTimer = window.setInterval(playAmbientPhrase, 5200);
+    state.melodyTimer = window.setInterval(playAmbientPhrase, 3600);
   }
 
   function stopAmbient() {
@@ -123,14 +123,14 @@
     if (!state.enabled || !ensureAudio()) return;
     const now = state.ctx.currentTime + 0.025;
     const cues = {
-      welcome: [[392, 0, 0.34], [523.25, 0.18, 0.42], [659.25, 0.38, 0.62]],
+      welcome: [[392, 0, 0.42], [523.25, 0.22, 0.5], [659.25, 0.46, 0.72], [783.99, 0.72, 0.9]],
       transition: [[293.66, 0, 0.22], [392, 0.12, 0.25], [523.25, 0.24, 0.36]],
       lifeline: [[587.33, 0, 0.14], [783.99, 0.1, 0.2]],
       victory: [[392, 0, 0.35], [493.88, 0.17, 0.4], [587.33, 0.34, 0.45], [783.99, 0.52, 0.8]],
       finish: [[392, 0, 0.32], [523.25, 0.2, 0.48]]
     };
     (cues[kind] || []).forEach(([hz, offset, duration]) => {
-      tone(hz, now + offset, duration, kind === "victory" ? 0.075 : 0.045, "triangle", state.cues);
+      tone(hz, now + offset, duration, kind === "victory" ? 0.13 : 0.105, "triangle", state.cues);
     });
   }
 
@@ -151,11 +151,11 @@
       const player = $("globalAudioPlayer");
       if (player && !player.paused && !player.ended) return;
       state.ducked = false;
-      if (state.enabled && state.started) rampBed(0.035, 1.1);
+      if (state.enabled && state.started) rampBed(0.72, 1.1);
       if (state.enabled && state.cues && state.ctx) {
         const now = state.ctx.currentTime;
         state.cues.gain.cancelScheduledValues(now);
-        state.cues.gain.setTargetAtTime(0.78, now, 0.12);
+        state.cues.gain.setTargetAtTime(0.92, now, 0.12);
       }
     }, 280);
   }
@@ -181,7 +181,7 @@
       if (state.cues && state.ctx && !state.ducked) {
         const now = state.ctx.currentTime;
         state.cues.gain.cancelScheduledValues(now);
-        state.cues.gain.setTargetAtTime(0.78, now, 0.06);
+        state.cues.gain.setTargetAtTime(0.92, now, 0.06);
       }
     } else {
       stopAmbient();
@@ -211,6 +211,19 @@
     const target = event.target instanceof Element ? event.target.closest("button") : null;
     if (target?.id === "btnEventAtmosphere") {
       toggle();
+      return;
+    }
+    if (target?.id === "btnEventSoundTest") {
+      if (ensureAudio()) {
+        state.ducked = false;
+        if (state.cues) {
+          const now = state.ctx.currentTime;
+          state.cues.gain.cancelScheduledValues(now);
+          state.cues.gain.setTargetAtTime(0.92, now, 0.04);
+        }
+        eventCue("welcome");
+        startAmbient();
+      }
       return;
     }
     if (!state.enabled) return;

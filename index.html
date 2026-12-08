@@ -252,8 +252,24 @@
     }
 
     @media (max-width: 640px) {
-      header { padding: 10px 12px; }
-      h1 { font-size: 1.05rem; }
+      /* Keep only the branding row pinned; controls and step navigation scroll normally. */
+      header { display: contents; }
+      header .brand {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        width: 100%;
+        padding: 8px 12px;
+        gap: 8px;
+        background: rgba(4, 7, 21, 0.96);
+        border-bottom: 2px solid #00f5d4;
+        box-shadow: 0 2px 18px rgba(0, 245, 212, 0.28);
+        backdrop-filter: blur(8px);
+      }
+      header .badge { font-size: 0.72rem; padding: 4px 7px; white-space: nowrap; }
+      h1 { font-size: 0.95rem; line-height: 1.2; }
+      .header-controls { padding: 8px 12px 0; }
+      .main-nav { margin: 8px 12px 0; padding-top: 8px; }
       .nav-step { gap: 6px; padding: 8px 6px; }
       .nav-step .nav-text { font-size: 0.8rem; }
       .nav-step .nav-text small { display: none; }
